@@ -1,0 +1,108 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://kite.new/api/mcp": {
+          "custom_metadata": {
+            "author": "Kite",
+            "homepage": "https://kite.new",
+            "license": "MIT"
+          },
+          "overview": "## Kite (Remote)\n\nKite (kite.new) is a design tool your AI agents and your team share. Claude, ChatGPT, Cursor or Codex connect through Kite's hosted MCP server (OAuth) and draw real, editable layers (frames, text, components, auto layout) in the same file your team edits live. Agents can read and edit files, pages, components, design-system variables and styles, render layers to images, capture web pages as editable layers, and comment. Frames can be copied to Figma or as HTML, React or Tailwind.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "design",
+            "ui",
+            "figma",
+            "canvas",
+            "prototyping",
+            "design-system"
+          ],
+          "tier": "Community",
+          "tools": [
+            "comment_list",
+            "comment_new",
+            "comment_reply",
+            "component_combine",
+            "component_detach",
+            "component_make",
+            "component_place",
+            "component_properties",
+            "connector_call",
+            "editor_focus",
+            "file_archive",
+            "file_copy",
+            "file_edit",
+            "file_info",
+            "file_list",
+            "file_new",
+            "file_open",
+            "file_outline",
+            "file_search",
+            "file_settings",
+            "file_share",
+            "file_unarchive",
+            "finish_working",
+            "folder_edit",
+            "font_add",
+            "font_lookup",
+            "get_more_tools",
+            "guide_read",
+            "icon_search",
+            "instance_set",
+            "layer_copy",
+            "layer_draw",
+            "layer_edit",
+            "layer_export",
+            "layer_nest",
+            "layer_remove",
+            "layer_render",
+            "layer_search",
+            "layer_send",
+            "layer_source",
+            "library_list",
+            "library_publish",
+            "library_update",
+            "page_copy",
+            "page_edit",
+            "page_merge",
+            "page_move",
+            "page_new",
+            "page_remove",
+            "picture_add",
+            "request_list",
+            "skill_edit",
+            "skill_read",
+            "style_edit",
+            "system_apply",
+            "system_list",
+            "system_new",
+            "system_read",
+            "variable_edit",
+            "version_list",
+            "version_restore",
+            "version_save",
+            "video_add",
+            "web_capture"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Agent-first design canvas: agents draw editable frames, text, components and auto layout in shared files",
+  "name": "io.github.stacklok/kite-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kite.new/api/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/kitedotnew/kite-agent-plugins"
+  },
+  "title": "Kite (Remote)",
+  "version": "1.0.0"
+}
