@@ -1,0 +1,94 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://developer.playgama.com/api/mcp": {
+          "custom_metadata": {
+            "author": "Playgama",
+            "homepage": "https://playgama.com/mcp/",
+            "license": "MIT"
+          },
+          "overview": "## Playgama Developer Console\n\nPublish in minutes, get the audience, start monetization, improve the game from telemetry - without leaving your agent.\n\nPlaygama hosts HTML5 games. This first-party remote server, run by Playgama, puts the Playgama developer console behind MCP, so a coding agent can take a game from a local build to a public link without leaving the editor.\n\n**What it enables in ToolHive.** One agent session covers the whole path of a web game: the agent checks the build against Playgama's game requirements, uploads it with covers, screenshots and a trailer, publishes it for qualification - a public page anyone can play before moderation - starts a Playgama DSP campaign that brings the first players, then reads preaggregated telemetry and the errors the Bridge SDK caught while those players played, fixes the cause and checks the fix in the next version. Generic deploy servers stop at putting files on a URL; this one is a game publishing pipeline with real players, ad monetization and gameplay telemetry behind it.\n\n41 tools, 26 of them read-only; every write tool is annotated as destructive so the client asks first. Submitting to moderation and rolling a game back stay human actions in the console.\n\n**After the link is live.** The game takes its first players from the Playgama network, and Playgama DSP can send more the same day (beta). Once it clears the session threshold you can switch on advertising - Playgama Ad serves rewarded, interstitial and banner formats through one lightweight JavaScript SDK (access by request). Playgama Wrap turns the same game into a standalone site on your own domain with player accounts, in-game purchases and indexable SEO pages (early access), and Playgama Bridge SDK gives one API for ads, leaderboards, payments and platform SDKs when you publish across platforms. Payouts start at 100 USD.\n\n**Authentication.** OAuth 2.1 with dynamic client registration and PKCE (scope `mcp`): there is no token to copy. The client discovers the authorization server from the endpoint and opens a browser on first use; you sign in to the console and allow the agent. Connected agents are listed and revocable at https://developer.playgama.com/mcp. Sign-up is open to any developer.",
+          "status": "Active",
+          "tags": [
+            "games",
+            "game-development",
+            "html5-games",
+            "game-publishing",
+            "telemetry",
+            "oauth",
+            "remote"
+          ],
+          "tier": "Official",
+          "tools": [
+            "list_applications",
+            "create_application",
+            "get_application",
+            "update_application_form",
+            "get_game_categories",
+            "get_submission_state",
+            "list_moderation_comments",
+            "get_launch_steps",
+            "start_archive_upload",
+            "confirm_archive_upload",
+            "get_archive_status",
+            "start_cover_upload",
+            "confirm_cover_upload",
+            "start_media_upload",
+            "confirm_media_upload",
+            "list_in_app_products",
+            "replace_in_app_products",
+            "list_leaderboards",
+            "create_leaderboard",
+            "update_leaderboard",
+            "get_archive_qa_tool_link",
+            "get_local_game_qa_tool_link",
+            "get_bridge_sdk_docs",
+            "get_game_checklist",
+            "get_game_guides",
+            "get_game_telemetry_guide",
+            "get_game_telemetry_analytics",
+            "get_game_telemetry_event_analytics",
+            "get_game_telemetry_timeseries",
+            "get_game_telemetry_session_facts",
+            "get_game_errors",
+            "get_game_error",
+            "get_referral_program",
+            "apply_referral_code",
+            "get_qualification_state",
+            "get_publications",
+            "get_qualification_share",
+            "publish_for_qualification",
+            "get_qualification_traffic",
+            "start_qualification_traffic",
+            "send_playgama_catalog_update"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Manage Playgama HTML5 games, builds, telemetry, leaderboards, qualification, and catalog updates.",
+  "icons": [
+    {
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "src": "https://raw.githubusercontent.com/stacklok/toolhive-registry/main/registries/toolhive/servers/playgama-developer-cabinet/icon.svg"
+    }
+  ],
+  "name": "io.github.stacklok/playgama-developer-cabinet",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://developer.playgama.com/api/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Playgama/developer-cabinet-mcp"
+  },
+  "title": "Playgama Developer Console (Remote)",
+  "version": "1.13.0"
+}
