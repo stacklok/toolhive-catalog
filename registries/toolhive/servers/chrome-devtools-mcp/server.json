@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.13.0": {
+        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0": {
           "metadata": {
-            "last_updated": "2026-11-20T09:51:11Z",
+            "last_updated": "2026-12-04T01:09:05Z",
             "stars": 33303
           },
           "overview": "## Chrome DevTools MCP Server\n\nThe chrome-devtools-mcp server is a Model Context Protocol (MCP) server that lets AI assistants interact directly with Chrome DevTools via the Chrome DevTools Protocol (CDP). It enables AI-driven workflows to inspect pages, observe network activity, debug JavaScript, analyze performance, and audit rendering behavior — all from within an MCP-compatible assistant, without manually opening DevTools. This server is ideal for frontend debugging, performance analysis, web automation diagnostics, and assisted web development.",
@@ -401,11 +401,18 @@
                 "idempotentHint": false,
                 "readOnlyHint": true
               },
-              "description": "Retrieve matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nRules are ordered from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded].\nTreat the output as authoritative and complete.\nResults are paginated (10 rules per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
+              "description": "Retrieve computed styles, matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nComputed styles for the target element itself (not its pseudo-elements) appears as the first entry, showing display, width, height, and properties from matched or inherited rules; pass computedProperties to include additional CSS properties in Computed styles.\nMatched CSS rules follow from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded]. Declarations referencing custom properties via var() include their resolved token values as inline comments (e.g. color: var(--brand); /* #ff0000 */). Computed styles shows final browser-computed longhand values.\nTreat the matched cascade and computed values as authoritative.\nResults are paginated (10 entries per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
                 "properties": {
+                  "computedProperties": {
+                    "description": "Additional CSS property names (in kebab-case, e.g. \"position\", \"z-index\", \"overflow\") to include in Computed styles even when not matched by any CSS rule.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "pageId": {
                     "description": "Targets a specific page by ID.",
                     "type": "number"
@@ -616,10 +623,6 @@
                     "exclusiveMinimum": 0,
                     "maximum": 9007199254740991,
                     "type": "integer"
-                  },
-                  "serviceWorkerId": {
-                    "description": "Filter messages by the service worker ID shown by list_pages (sw-N).",
-                    "type": "string"
                   },
                   "types": {
                     "description": "Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages.",
@@ -967,7 +970,7 @@
                 "idempotentHint": false,
                 "readOnlyHint": false
               },
-              "description": "Resizes the page's window so that the page has specified dimension",
+              "description": "Requests the specified page dimensions. Chrome may enforce a minimum window size, so the resulting page dimensions can differ from the requested values.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
@@ -1155,6 +1158,10 @@
                   },
                   "fullPage": {
                     "description": "If set to true takes a screenshot of the full page instead of the currently visible viewport. Incompatible with uid.",
+                    "type": "boolean"
+                  },
+                  "omitBackground": {
+                    "description": "Hide the default white background, allowing transparent PNG and WebP screenshots. Does not remove CSS backgrounds. Ignored for JPEG.",
                     "type": "boolean"
                   },
                   "pageId": {
@@ -1375,7 +1382,7 @@
   "name": "io.github.stacklok/chrome-devtools-mcp",
   "packages": [
     {
-      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.13.0",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
