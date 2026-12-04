@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/handoff:0.4.6"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/handoff:0.4.7"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mattpocock/skills",
-      "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "subfolder": "skills/productivity/handoff"
     }
   ]

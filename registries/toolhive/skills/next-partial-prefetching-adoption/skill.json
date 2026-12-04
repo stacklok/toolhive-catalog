@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/next-partial-prefetching-adoption:0.6.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/next-partial-prefetching-adoption:0.6.1"
     },
     {
       "registryType": "git",
       "url": "https://github.com/vercel/next.js",
-      "ref": "9f632df7a7a15d832a1f4924da5a13ab3479b732",
+      "ref": "14884b3cbe697d0f2b7fbe63033913974d771ea5",
       "subfolder": "skills/next-partial-prefetching-adoption"
     }
   ]

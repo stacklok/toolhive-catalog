@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-email-service:0.5.1"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-email-service:0.5.2"
     },
     {
       "registryType": "git",
       "url": "https://github.com/cloudflare/skills",
-      "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+      "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
       "subfolder": "skills/cloudflare-email-service"
     }
   ]

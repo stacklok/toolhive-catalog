@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/expo-project-structure:0.1.4"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/expo-project-structure:0.2.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/expo/skills",
-      "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
       "subfolder": "plugins/expo/skills/expo-project-structure"
     }
   ]
