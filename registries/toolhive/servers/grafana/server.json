@@ -9,7 +9,7 @@
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-11-27T01:51:46Z",
+            "last_updated": "2026-12-04T01:03:32Z",
             "stars": 3239
           },
           "overview": "## Grafana MCP Server\n\nThe grafana MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Grafana dashboards, data sources, and observability resources through a structured, AI-friendly interface. It allows AI-driven workflows to explore metrics, logs, alerts, and dashboards without switching tools or manually navigating the Grafana UI. This server is ideal for observability, incident response, performance analysis, and operational workflows where real-time telemetry and monitoring context are essential.\n\n**Note:** the upstream container's entrypoint defaults to the SSE transport, so this entry passes `--transport stdio` via its registry args to force stdio mode. If you run this server with your own custom arguments (`thv run ... -- \u003cyour args\u003e`), those arguments replace the registry defaults, so be sure to include `--transport stdio` yourself or the server will silently fall back to SSE.",
@@ -1434,7 +1434,7 @@
                 "readOnlyHint": true,
                 "title": "Get dashboard panel queries"
               },
-              "description": "Retrieve panel queries from a Grafana dashboard. Supports all datasource types (Prometheus, Loki, CloudWatch, SQL, etc.), row-nested panels and library panels (resolved from their library element). A library panel that cannot be resolved returns an entry with a warning naming its uid. Optionally filter to a specific panel by ID with `panelId`. Provide `variables` (an empty object uses saved selections) or `start`/`end` to populate `processedQuery` and `requiredVariables`. Referenced All selections, and variables saved without a value, return `warnings` requesting explicit values. Returns an array of objects with fields: title, query (raw expression), datasource (object with uid and type), and optionally processedQuery, refId, requiredVariables, and target. Targets built in a visual editor (CloudWatch metric search, InfluxDB query builder) have no string expression: those return an empty query plus `target`, the panel's raw query JSON. They can be executed as panel queries but not as standalone expressions.",
+              "description": "Retrieve panel queries from a Grafana dashboard. Supports all datasource types (Prometheus, Loki, CloudWatch, SQL, etc.), row-nested panels and library panels (resolved from their library element). A library panel that cannot be resolved returns an entry with a warning naming its uid. Optionally filter to a specific panel by ID with `panelId`. Provide `variables` (an empty object uses saved selections) or `start`/`end` to populate `processedQuery` and `requiredVariables`. Referenced All selections, and variables saved without a value, return `warnings` requesting explicit values. Returns an array of objects with fields: title, query (raw expression), datasource (object with uid and type), and optionally legendFormat, processedQuery, refId, requiredVariables, and target. Pass legendFormat with the query to name the series as the panel does. Targets built in a visual editor (CloudWatch metric search, InfluxDB query builder) have no string expression: those return an empty query plus `target`, the panel's raw query JSON. They can be executed as panel queries but not as standalone expressions.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -1535,7 +1535,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "name": {
-                    "description": "The name of the datasource. Used if UID is not provided.",
+                    "description": "The name of the datasource. Used if UID is not provided. A UID given here also works.",
                     "type": "string"
                   },
                   "uid": {
@@ -2948,7 +2948,7 @@
                     "type": "string"
                   },
                   "endTime": {
-                    "description": "The end time. Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
+                    "description": "The end time (default: now). Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
                     "type": "string"
                   },
                   "expr": {
@@ -2974,8 +2974,7 @@
                 },
                 "required": [
                   "datasourceUid",
-                  "expr",
-                  "endTime"
+                  "expr"
                 ],
                 "type": "object"
               },
@@ -3109,6 +3108,47 @@
                 "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
+                "title": "Query Tempo exceptions"
+              },
+              "description": "Group exception messages on error spans by service, type and message, as the Traces Drilldown Exceptions tab does. Returns a markdown table with links. Counts are lower bounds when notes say so.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "datasourceUid": {
+                    "description": "UID of the tempo datasource to query",
+                    "type": "string"
+                  },
+                  "end": {
+                    "description": "End time in RFC3339. Default: now.",
+                    "type": "string"
+                  },
+                  "limit": {
+                    "default": 300,
+                    "description": "Traces to sample (1 to 300)",
+                    "type": "integer"
+                  },
+                  "query": {
+                    "description": "TraceQL spanset such as { resource.service.name = \"checkout\" }. Omit for all services. Pipelines are rejected.",
+                    "type": "string"
+                  },
+                  "start": {
+                    "description": "Start time in RFC3339. Default: 1 hour ago.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "datasourceUid"
+                ],
+                "type": "object"
+              },
+              "name": "query_tempo_exceptions"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
                 "title": "Query Tempo metrics"
               },
               "description": "Compute trace-derived metrics using a TraceQL metrics query. The syntax is unlike PromQL. Use type 'instant' for a single value or 'range' for a time series (default). Instant queries over large time ranges may timeout — keep the window under 15 minutes for instant, or use range instead. Returns each series with its labels and either its samples and exemplars (range) or a single value (instant).",
@@ -3172,7 +3212,7 @@
                             "type": "string"
                           },
                           "endTime": {
-                            "description": "The end time. Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
+                            "description": "The end time (default: now). Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
                             "type": "string"
                           },
                           "expr": {
@@ -3198,8 +3238,7 @@
                         },
                         "required": [
                           "datasourceUid",
-                          "expr",
-                          "endTime"
+                          "expr"
                         ],
                         "title": "query_prometheus",
                         "type": "object"
@@ -3859,6 +3898,7 @@
             "query_prometheus",
             "query_prometheus_histogram",
             "query_pyroscope",
+            "query_tempo_exceptions",
             "query_tempo_metrics",
             "render_grafana_app",
             "search_dashboards",
