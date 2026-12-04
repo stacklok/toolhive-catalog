@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-js-node-troubleshooting:0.1.4"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-js-node-troubleshooting:0.1.5"
     },
     {
       "registryType": "git",
       "url": "https://github.com/ClickHouse/agent-skills",
-      "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+      "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
       "subfolder": "skills/clickhouse-js-node-troubleshooting"
     }
   ]

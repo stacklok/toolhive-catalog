@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/neon-ai-gateway:0.1.5"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/neon-ai-gateway:0.1.6"
     },
     {
       "registryType": "git",
       "url": "https://github.com/neondatabase/agent-skills",
-      "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+      "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
       "subfolder": "skills/neon-ai-gateway"
     }
   ]

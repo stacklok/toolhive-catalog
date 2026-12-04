@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-mcp-setup:0.7.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-mcp-setup:0.8.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mongodb/agent-skills",
-      "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+      "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
       "subfolder": "skills/mongodb-mcp-setup"
     }
   ]
