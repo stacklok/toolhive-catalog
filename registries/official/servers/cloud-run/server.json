@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "docker.io/mcp/cloud-run-mcp:latest": {
           "metadata": {
-            "last_updated": "2026-12-04T02:19:04Z",
+            "last_updated": "2026-12-04T02:20:30Z",
             "stars": 643
           },
           "overview": "## Cloud Run MCP Server\n\nThe cloud-run MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Google Cloud Run services through a structured, AI-friendly interface. It enables AI-driven workflows to discover services, inspect configurations, deploy revisions, and manage runtime state without switching to the Google Cloud Console or writing custom integration code. This server is well suited for cloud operations, service management, deployment inspection, and DevOps workflows centered on Cloud Run.",
@@ -41,6 +41,8 @@
               "annotations": {},
               "description": "Creates a new GCP project and attempts to attach it to the first available billing account. A project ID can be optionally specified; otherwise it will be automatically generated.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "projectId": {
                     "description": "Optional. The desired ID for the new GCP project. If not provided, an ID will be auto-generated.",
@@ -56,6 +58,8 @@
               "annotations": {},
               "description": "Deploys a container image to Cloud Run. Use this tool if the user provides a container image URL.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "imageUrl": {
                     "description": "The URL of the container image to deploy (e.g. \"gcr.io/cloudrun/hello\")",
@@ -87,6 +91,8 @@
               "annotations": {},
               "description": "Deploy files to Cloud Run by providing their contents directly. Takes an array of file objects containing filename and content. Use this tool if the files only exist in the current chat context.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "files": {
                     "description": "Array of file objects containing filename and content",
@@ -135,6 +141,8 @@
               "annotations": {},
               "description": "Deploy a local folder to Cloud Run. Takes an absolute folder path from the local filesystem that will be deployed. Use this tool if the entire folder content needs to be deployed.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "folderPath": {
                     "description": "Absolute path to the folder to deploy (e.g. \"/home/user/project/src\")",
@@ -166,6 +174,8 @@
               "annotations": {},
               "description": "Gets details for a specific Cloud Run service.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "project": {
                     "description": "Google Cloud project ID containing the service",
@@ -193,6 +203,8 @@
               "annotations": {},
               "description": "Gets Logs and Error Messages for a specific Cloud Run service.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "project": {
                     "description": "Google Cloud project ID containing the service",
@@ -220,6 +232,7 @@
               "annotations": {},
               "description": "Lists available GCP projects",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
                 "properties": {},
                 "required": [],
                 "type": "object"
@@ -230,6 +243,8 @@
               "annotations": {},
               "description": "Lists all Cloud Run services in a given project.",
               "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "additionalProperties": false,
                 "properties": {
                   "project": {
                     "description": "Google Cloud project ID",
