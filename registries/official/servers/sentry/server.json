@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:0.51.0": {
           "metadata": {
-            "last_updated": "2026-11-27T01:52:45Z",
+            "last_updated": "2026-12-04T01:08:08Z",
             "stars": 619
           },
           "overview": "## Sentry MCP Server\n\nThe sentry MCP server is a Model Context Protocol (MCP) service for human-in-the-loop coding agents and developer workflow debugging. The server enables comprehensive Sentry project and organization management, real-time error tracking with event search and issue monitoring, AI-powered issue analysis through Sentry Seer integration, and integrated documentation search for platform guidance.",
@@ -2562,7 +2562,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the threads when the selector matches none or several.",
+              "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the threads when the selector matches none or several. For an event with no threads, returns its event-level stacktrace.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -3525,7 +3525,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, dashboards, preprod snapshots, and snapshot images. Start here for any Sentry URL or issue, event, trace, or replay ID; the type is detected from the URL. To list agent conversations, use search_agent_conversations.",
+              "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, metric alerts, dashboards, preprod snapshots, and snapshot images. Start here for any Sentry URL or issue, event, trace, or replay ID; the type is detected from the URL. To list agent conversations, use search_agent_conversations.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -4240,6 +4240,224 @@
                 "type": "object"
               },
               "name": "remove_team_from_project"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true,
+                "readOnlyHint": true
+              },
+              "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page. Returns every bucket of both series, and MCP Apps hosts show it as an interactive chart.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "end": {
+                    "default": null,
+                    "description": "Absolute end, ISO 8601; requires start.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fresh": {
+                    "description": "Bypass cached reads.",
+                    "type": "boolean"
+                  },
+                  "issueId": {
+                    "description": "The issue short ID, e.g. `PROJECT-1Z43`.",
+                    "type": "string"
+                  },
+                  "issueUrl": {
+                    "description": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43",
+                    "format": "uri",
+                    "type": "string"
+                  },
+                  "organizationSlug": {
+                    "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                    "type": "string"
+                  },
+                  "period": {
+                    "anyOf": [
+                      {
+                        "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                        "pattern": "^\\d+[mhdw]$",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Relative time window, e.g. `24h`, `7d`; defaults to 14d."
+                  },
+                  "regionUrl": {
+                    "anyOf": [
+                      {
+                        "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  },
+                  "start": {
+                    "default": null,
+                    "description": "Absolute start, ISO 8601; requires end.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "name": "render_issue_chart"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true,
+                "readOnlyHint": true
+              },
+              "description": "Chart a count, rate, duration, or other aggregate of Sentry errors, logs, spans, metrics, or profiles over time, optionally split by one attribute into the 5 values with the most events. Returns every bucket of each series, with each group's event count when split, and MCP Apps hosts show it as an interactive chart. To find individual events, use the dataset search tools.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "dataset": {
+                    "description": "Data to chart.",
+                    "enum": [
+                      "spans",
+                      "errors",
+                      "logs",
+                      "metrics",
+                      "profiles"
+                    ],
+                    "type": "string"
+                  },
+                  "end": {
+                    "default": null,
+                    "description": "Absolute end, ISO 8601; requires start.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fresh": {
+                    "description": "Bypass cached reads.",
+                    "type": "boolean"
+                  },
+                  "groupBy": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Attribute to split by, such as `release` or `transaction`; plots its 5 values with the most events. Not supported for profiles."
+                  },
+                  "interval": {
+                    "anyOf": [
+                      {
+                        "pattern": "^\\d+[mhd]$",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Bucket size such as 5m or 1h. Omit to let Sentry pick."
+                  },
+                  "organizationSlug": {
+                    "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                    "type": "string"
+                  },
+                  "period": {
+                    "anyOf": [
+                      {
+                        "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                        "pattern": "^\\d+[mhdw]$",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Relative time window, e.g. `1h`, `24h`, `7d`; defaults to 24h. Do not combine with start and end."
+                  },
+                  "projectSlug": {
+                    "anyOf": [
+                      {
+                        "description": "The project slug. In `org/project` notation, the part after the slash.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  },
+                  "query": {
+                    "default": "",
+                    "description": "Sentry search syntax filter, such as `level:error environment:production`. Empty matches everything.",
+                    "type": "string"
+                  },
+                  "regionUrl": {
+                    "anyOf": [
+                      {
+                        "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  },
+                  "start": {
+                    "default": null,
+                    "description": "Absolute start, ISO 8601; requires end.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Chart heading, such as `Checkout errors`; defaults to the aggregate. Leave out the time range: the chart shows it, and the user can change it."
+                  },
+                  "yAxis": {
+                    "description": "Aggregate to plot, such as `count()`, `p95(span.duration)`, or `count_unique(user)`.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dataset",
+                  "yAxis"
+                ],
+                "type": "object"
+              },
+              "name": "render_sentry_chart"
             },
             {
               "annotations": {
@@ -6429,6 +6647,8 @@
             "link_issue",
             "onboarding_status_update",
             "remove_team_from_project",
+            "render_issue_chart",
+            "render_sentry_chart",
             "search_agent_conversations",
             "search_docs",
             "search_errors",
