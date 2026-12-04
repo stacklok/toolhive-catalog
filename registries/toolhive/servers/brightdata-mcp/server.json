@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.9.0": {
+        "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.10.0": {
           "metadata": {
             "last_updated": "2026-11-27T01:52:40Z",
             "stars": 2551
@@ -1425,7 +1425,7 @@
           "name": "TOOLS"
         }
       ],
-      "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.9.0",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.10.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
