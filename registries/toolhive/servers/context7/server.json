@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/context7:4.7.3": {
+        "ghcr.io/stacklok/dockyard/npx/context7:4.9.2": {
           "metadata": {
             "last_updated": "2026-11-20T09:49:05Z",
             "stars": 52568
@@ -124,7 +124,7 @@
           "name": "CONTEXT7_API_KEY"
         }
       ],
-      "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.7.3",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.9.2",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
