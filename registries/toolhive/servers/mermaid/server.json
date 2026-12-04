@@ -9,7 +9,7 @@
             "homepage": "https://docs.mermaidchart.com/ai/mcp-server"
           },
           "metadata": {
-            "last_updated": "2026-06-19T03:23:16Z"
+            "last_updated": "2026-12-04T02:19:04Z"
           },
           "overview": "## Mermaid MCP Server\n\nThe mermaid MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to generate and work with Mermaid diagrams through a structured, AI-friendly interface. It facilitates the creation of visual representations including systems, processes, architectures, and relationships using Mermaid's text-based diagram syntax within AI environments. This server is particularly valuable for documentation, architecture design, system explanation, and workflows where visual clarity enhances understanding and communication.",
           "status": "Active",

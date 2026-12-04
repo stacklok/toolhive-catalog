@@ -10,8 +10,8 @@
             "license": "Apache-2.0"
           },
           "metadata": {
-            "last_updated": "2026-05-29T03:21:49Z",
-            "stars": 484
+            "last_updated": "2026-12-04T02:19:04Z",
+            "stars": 1231
           },
           "overview": "## Cloudflare API (Remote)\n\nThe Cloudflare API remote MCP server is Cloudflare's official managed Model Context Protocol server providing token-efficient access to the entire Cloudflare API. Powered by Code Mode, it exposes over 2,500 API endpoints across Workers, KV, R2, D1, Pages, DNS, Firewall, Load Balancers, Stream, Images, AI Gateway, Vectorize, Access, Zero Trust, and more through just two tools in approximately 1,000 tokens. It supports OAuth and API token authentication via Streamable HTTP transport.",
           "status": "Active",

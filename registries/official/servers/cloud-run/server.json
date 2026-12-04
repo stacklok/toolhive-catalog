@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "docker.io/mcp/cloud-run-mcp:latest": {
           "metadata": {
-            "last_updated": "2026-06-12T03:23:51Z",
-            "stars": 615
+            "last_updated": "2026-12-04T02:19:04Z",
+            "stars": 643
           },
           "overview": "## Cloud Run MCP Server\n\nThe cloud-run MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Google Cloud Run services through a structured, AI-friendly interface. It enables AI-driven workflows to discover services, inspect configurations, deploy revisions, and manage runtime state without switching to the Google Cloud Console or writing custom integration code. This server is well suited for cloud operations, service management, deployment inspection, and DevOps workflows centered on Cloud Run.",
           "permissions": {
