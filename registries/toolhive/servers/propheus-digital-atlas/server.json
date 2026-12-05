@@ -1,0 +1,76 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.propheus.com/mcp": {
+          "custom_metadata": {
+            "author": "Propheus",
+            "homepage": "https://propheus.com/digital-atlas/mcp",
+            "license": "MIT"
+          },
+          "metadata": {
+            "last_updated": "2026-12-05T00:00:00Z"
+          },
+          "overview": "## Propheus Digital Atlas\n\nPropheus Digital Atlas is an official remote MCP server providing real-world US location intelligence over Streamable HTTP with OAuth 2.1 sign-in or optional Bearer API keys. Across 20 tools, AI assistants can profile any US geography from H3-9 hexes and census tracts to ZIPs, cities, counties, and metros; screen and rank markets; compute drive/walk catchments and routes; score residential livability; find lookalike neighborhoods; search US places; and generate site scorecards.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "geospatial",
+            "location-intelligence",
+            "demographics",
+            "maps",
+            "site-selection",
+            "oauth"
+          ],
+          "tier": "Official",
+          "tools": [
+            "atlas_profile",
+            "atlas_compare",
+            "atlas_screen",
+            "atlas_catchment",
+            "atlas_route",
+            "atlas_spatial",
+            "atlas_lookalikes",
+            "atlas_livability",
+            "atlas_pulse",
+            "atlas_market_potential",
+            "atlas_site_scorecard",
+            "atlas_metadata",
+            "places",
+            "geography",
+            "sites",
+            "site_sales",
+            "sales_analysis",
+            "jobs",
+            "catalog",
+            "account"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Real-world intelligence for AI agents: US people, spending, places, trade areas and site scores.",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "src": "https://propheus.com/icon-512.png"
+    }
+  ],
+  "name": "com.propheus/digital-atlas",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.propheus.com/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/Propheus/digital-atlas"
+  },
+  "title": "Propheus Digital Atlas",
+  "version": "2026.12.1"
+}
