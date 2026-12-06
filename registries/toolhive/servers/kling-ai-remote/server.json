@@ -1,0 +1,83 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://kling.ai/mcp/plugin": {
+          "custom_metadata": {
+            "author": "KLING AI Pte Ltd",
+            "homepage": "https://kling.ai",
+            "license": "MIT"
+          },
+          "oauth_config": {
+            "authorize_url": "https://kling.ai/auth/authorize",
+            "scopes": [
+              "generation.create",
+              "generation.read",
+              "account.credit.read"
+            ],
+            "token_url": "https://kling.ai/auth/token",
+            "use_pkce": true
+          },
+          "overview": "## Kling AI Remote MCP Server\n\nThe kling-ai-remote MCP server is the official hosted Model Context Protocol (MCP) endpoint from KLING AI Pte Ltd (`https://kling.ai/mcp/plugin`) for AI video and image generation. It enables MCP-compatible agents and IDEs to plan visual prompts, check account credit balances, create reusable character or product Element subjects, submit text-to-video, image-to-video, omni-reference video, motion-control, text-to-image, and image-to-image jobs, and poll asynchronous generation tasks over Streamable HTTP.\n\nAuthentication uses OAuth 2.1 with RFC 9728 Protected Resource Metadata, Dynamic Client Registration (`https://kling.ai/auth/register`), and S256 PKCE so users never need to manage static API keys.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "kling-ai",
+            "video-generation",
+            "image-generation",
+            "multimodal",
+            "media",
+            "motion-control",
+            "creative"
+          ],
+          "tier": "Official",
+          "tools": [
+            "element_create",
+            "element_delete",
+            "element_get",
+            "element_list",
+            "element_update",
+            "feedback",
+            "file_upload",
+            "image_to_image",
+            "image_to_video",
+            "logout",
+            "motion_control",
+            "motion_library_list",
+            "omni_ref_video",
+            "query_membership_and_credits",
+            "query_tasks",
+            "skill_catalog",
+            "text_to_image",
+            "text_to_video",
+            "who_am_i"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Official Kling AI remote MCP server for video, image, motion-control, and Element generation",
+  "icons": [
+    {
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "src": "https://raw.githubusercontent.com/stacklok/toolhive-registry/main/registries/toolhive/servers/kling-ai-remote/icon.svg"
+    }
+  ],
+  "name": "io.github.stacklok/kling-ai-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kling.ai/mcp/plugin"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/klingai-tech/claude-plugin"
+  },
+  "title": "Kling AI (Remote)",
+  "version": "1.4.0"
+}
