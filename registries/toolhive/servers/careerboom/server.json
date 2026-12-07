@@ -1,0 +1,62 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.careerboom.ai": {
+          "custom_metadata": {
+            "author": "CareerBoom",
+            "homepage": "https://careerboom.ai/en/us/features/mcp-connect"
+          },
+          "metadata": {
+            "last_updated": "2026-12-07T00:00:00Z"
+          },
+          "overview": "## CareerBoom Remote MCP Server\n\nCareerBoom is an AI-powered job search workspace exposing 93 tools across 10 domains: career profile management, application preferences, Apply Tracker, interview calendar, job search, ATS resume and cover letter tailoring, dedicated `@inbox.careers` job-search mailbox, Auto Apply, and account & billing. Authentication uses OAuth 2.1 with PKCE S256 and RFC 7591 Dynamic Client Registration.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "career",
+            "job-search",
+            "resume",
+            "cover-letter",
+            "productivity",
+            "oauth"
+          ],
+          "tier": "Official",
+          "tools": [
+            "get_career_profile",
+            "search_jobs",
+            "get_job_details",
+            "get_job_match_score",
+            "list_tracked_jobs",
+            "add_tracked_job",
+            "create_resume",
+            "create_cover_letter",
+            "list_calendar_events",
+            "list_job_emails",
+            "start_auto_apply"
+          ]
+        }
+      }
+    }
+  },
+  "description": "CareerBoom's official remote MCP server for job search, ATS resume and cover letter tailoring, application tracking, interview calendars, job-search mailbox, and Auto Apply",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ],
+      "src": "https://careerboom.ai/images/logo/logo-1024.png"
+    }
+  ],
+  "name": "ai.careerboom/careerboom",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.careerboom.ai"
+    }
+  ],
+  "title": "CareerBoom",
+  "version": "1.0.0"
+}
