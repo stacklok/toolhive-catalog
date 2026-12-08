@@ -1,0 +1,57 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.intelliliving.a2a/intellicore-a2a",
+  "title": "intellicore-a2a",
+  "description": "Hosted MCP gateway to three metered IntelliCore skills: AI-disclosure checks on a web page, payment-gateway configuration scans, and localised document rendering.",
+  "version": "1.0.0",
+  "websiteUrl": "https://a2a.intelliliving.kr",
+  "repository": {
+    "url": "https://github.com/295rdptvsm-netizen/intellicore-a2a-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://a2a.intelliliving.kr/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://a2a.intelliliving.kr/mcp": {
+          "tier": "Community",
+          "status": "Active",
+          "tags": [
+            "mcp",
+            "a2a",
+            "metering",
+            "payments",
+            "compliance"
+          ],
+          "tools": [
+            "disclosure_inspect",
+            "pg_scan",
+            "localizer_render"
+          ],
+          "permissions": {
+            "network": {
+              "outbound": {
+                "allow_host": [
+                  "a2a.intelliliving.kr"
+                ],
+                "allow_port": [
+                  443
+                ]
+              }
+            }
+          },
+          "custom_metadata": {
+            "author": "Intelli living",
+            "homepage": "https://a2a.intelliliving.kr",
+            "license": "MIT"
+          }
+        }
+      }
+    }
+  }
+}
