@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/stacklok/toolhive-core/main/registry/types/data/upstream-registry.schema.json",
   "version": "1.0.0",
   "meta": {
-    "last_updated": "2026-11-30T18:14:07Z"
+    "last_updated": "2026-12-08T16:50:20Z"
   },
   "data": {
     "servers": [
@@ -307,7 +307,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/apollographql/apollo-mcp-server:v2.3.0",
+            "identifier": "ghcr.io/apollographql/apollo-mcp-server:v2.3.1",
             "transport": {
               "type": "streamable-http",
               "url": "http://localhost:5000"
@@ -328,7 +328,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/apollographql/apollo-mcp-server:v2.3.0": {
+              "ghcr.io/apollographql/apollo-mcp-server:v2.3.1": {
                 "metadata": {
                   "last_updated": "2026-09-18T02:27:38Z",
                   "stars": 309
@@ -2007,7 +2007,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/uvx/aws-documentation:1.2.6",
+            "identifier": "ghcr.io/stacklok/dockyard/uvx/aws-documentation:1.2.8",
             "transport": {
               "type": "stdio"
             },
@@ -2028,9 +2028,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/uvx/aws-documentation:1.2.6": {
+              "ghcr.io/stacklok/dockyard/uvx/aws-documentation:1.2.8": {
                 "metadata": {
-                  "last_updated": "2026-10-05T03:36:15Z",
+                  "last_updated": "2026-12-04T01:31:45Z",
                   "stars": 8776
                 },
                 "overview": "## AWS Documentation MCP Server\n\nThe aws-documentation MCP server is a Model Context Protocol (MCP) server that provides AI assistants and agents with direct access to AWS's official documentation content through a structured MCP interface. It enables workflows that search, fetch, and recommend AWS documentation pages — returning markdown-formatted content and relevant recommendations — so models can cite accurate AWS technical details and best practices on-demand without manual lookup.",
@@ -2068,7 +2068,7 @@
                 "tool_definitions": [
                   {
                     "annotations": {},
-                    "description": "Fetch and convert an AWS documentation page to markdown format.\n\n## Usage\n\nThis tool retrieves the content of an AWS documentation page and converts it to markdown format.\nFor long documents, you can make multiple calls with different start_index values to retrieve\nthe entire content in chunks.\n\n## URL Requirements\n\n- Must be from the docs.aws.amazon.com domain\n- Must end with .html\n\n## Example URLs\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html\n- https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html\n\n## Output Format\n\nThe output is formatted as markdown text with:\n- Preserved headings and structure\n- Code blocks for examples\n- Lists and tables converted to markdown format\n\n## Large Tables\n\nTables with more than 20 rows are automatically truncated to show only the header and 5 sample rows,\nalong with a hint to use the `search_table` tool. Use `search_table` to filter and retrieve specific\nrows from large tables (e.g., service quotas, IAM actions).\n\n## Handling Long Documents\n\nIf the response indicates the document was truncated, you have several options:\n\n1. **Continue Reading**: Make another call with start_index set to the end of the previous response\n2. **Stop Early**: For very long documents (\u003e30,000 characters), if you've already found the specific information needed, you can stop reading\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to read\n    max_length: Maximum number of characters to return\n    start_index: On return output starting at this character index\n\nReturns:\n    Markdown content of the AWS documentation\n",
+                    "description": "Fetch and convert an AWS documentation page to markdown format.\n\n## Usage\n\nThis tool retrieves the content of an AWS documentation page and converts it to markdown format.\nFor long documents, you can make multiple calls with different start_index values to retrieve\nthe entire content in chunks.\n\n## URL Requirements\n\n- Must be from the docs.aws.amazon.com domain\n- Must end with .html or .md\n\n## Example URLs\n\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html\n- https://docs.aws.amazon.com/lambda/latest/dg/lambda-invocation.html\n\n## Output Format\n\nThe output is formatted as markdown text with:\n- Preserved headings and structure\n- Code blocks for examples\n- Lists and tables converted to markdown format\n- Links to other pages kept as published, often relative (e.g. `invocation-sync.md`);\n  resolve a relative link against the page URL before reading it\n\n## Large Tables\n\nTables with more than 20 rows are automatically truncated to show only the header and 5 sample rows,\nalong with a hint to use the `search_table` tool. Use `search_table` to filter and retrieve specific\nrows from large tables (e.g., service quotas, IAM actions).\n\n## Handling Long Documents\n\nIf the response indicates the document was truncated, you have several options:\n\n1. **Continue Reading**: Make another call with start_index set to the end of the previous response\n2. **Stop Early**: For very long documents (\u003e30,000 characters), if you've already found the specific information needed, you can stop reading\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to read\n    max_length: Maximum number of characters to return\n    start_index: On return output starting at this character index\n\nReturns:\n    Markdown content of the AWS documentation\n",
                     "inputSchema": {
                       "properties": {
                         "max_length": {
@@ -2095,13 +2095,14 @@
                       "required": [
                         "url"
                       ],
+                      "title": "read_documentationArguments",
                       "type": "object"
                     },
                     "name": "read_documentation"
                   },
                   {
                     "annotations": {},
-                    "description": "Extract specific sections from AWS documentation pages by title.\n\nRetrieves a page, converts to markdown, and returns only matching sections.\nSection matching is case-insensitive and handles whitespace differences.\n\n## URL Requirements\n- Must end with .html\n\n## Large Tables\n\nTables with more than 20 rows are automatically truncated to show only the header and 5 sample rows,\nalong with a hint to use the `search_table` tool. Use `search_table` to filter and retrieve specific\nrows from large tables (e.g., service quotas, IAM actions).\n\n## Read Sections Tips\n\n- Use exact section titles from search results 'sections' field when available\n- Section matching is case-insensitive and handles whitespace differences\n- Include multiple related sections in one call for comprehensive coverage\n\n## Example Usage\n\n```\n# If query is about S3 bucket naming rules:\n# Available sections: ['General purpose buckets naming rules', 'Example general purpose bucket names', 'Best practices', 'Creating a bucket that uses a GUID in the bucket name']\n# Read these specific sections:\nread_sections(\n    url='https://docs.aws.amazon.com/s3/latest/userguide/bucketnamingrules.html',\n    section_titles=['General purpose buckets naming rules', 'Best practices'],\n)\n\n# If query is about Python Lambda function examples:\n# Available sections: ['Example Python Lambda function code', 'Handler naming conventions', 'Using the Lambda event object', 'Accessing and using the Lambda context object'. 'Valid handler signatures for Python handlers', 'Returning a value', 'Using the AWS SDK for Python (Boto3) in your handler', 'Accessing environment variables, 'Code best practices for Python Lambda functions']\n# Read these specific sections:\nread_sections(\n    url='https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html',\n    section_titles=[\n        'Example Python Lambda function code',\n        'Code best practices for Python Lambda functions',\n    ],\n)\n```\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to read\n    section_titles: List of section titles to extract\n\nReturns:\n    Filtered markdown content containing only the requested sections\n",
+                    "description": "Extract specific sections from AWS documentation pages by title.\n\nRetrieves a page, converts to markdown, and returns only matching sections.\nSection matching is case-insensitive and handles whitespace differences.\n\nA title can be a heading at any level. Each section runs to the next heading at the same or\na higher level, so it includes its subsections. A title that names only the page returns\nthe whole page, paginated like read_documentation; if the page title is also a section\nheading, those sections are returned instead.\n\n## URL Requirements\n- Must end with .html or .md\n\n## Large Tables\n\nTables with more than 20 rows are automatically truncated to show only the header and 5 sample rows,\nalong with a hint to use the `search_table` tool. Use `search_table` to filter and retrieve specific\nrows from large tables (e.g., service quotas, IAM actions).\n\n## Read Sections Tips\n\n- Use exact section titles from search results 'sections' field when available\n- Section matching is case-insensitive and handles whitespace differences\n- Include multiple related sections in one call for comprehensive coverage\n- Links to other pages are kept as published, often relative (e.g. `invocation-sync.md`);\n  resolve a relative link against the page URL before reading it\n\n## Example Usage\n\n```\n# If query is about S3 bucket naming rules:\n# Available sections: ['General purpose buckets naming rules', 'Example general purpose bucket names', 'Best practices', 'Creating a bucket that uses a GUID in the bucket name']\n# Read these specific sections:\nread_sections(\n    url='https://docs.aws.amazon.com/s3/latest/userguide/bucketnamingrules.html',\n    section_titles=['General purpose buckets naming rules', 'Best practices'],\n)\n\n# If query is about Python Lambda function examples:\n# Available sections: ['Example Python Lambda function code', 'Handler naming conventions', 'Using the Lambda event object', 'Accessing and using the Lambda context object'. 'Valid handler signatures for Python handlers', 'Returning a value', 'Using the AWS SDK for Python (Boto3) in your handler', 'Accessing environment variables, 'Code best practices for Python Lambda functions']\n# Read these specific sections:\nread_sections(\n    url='https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html',\n    section_titles=[\n        'Example Python Lambda function code',\n        'Code best practices for Python Lambda functions',\n    ],\n)\n```\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to read\n    section_titles: List of section titles to extract\n\nReturns:\n    Filtered markdown content containing only the requested sections\n",
                     "inputSchema": {
                       "properties": {
                         "section_titles": {
@@ -2122,13 +2123,14 @@
                         "url",
                         "section_titles"
                       ],
+                      "title": "read_sectionsArguments",
                       "type": "object"
                     },
                     "name": "read_sections"
                   },
                   {
                     "annotations": {},
-                    "description": "Get content recommendations for an AWS documentation page.\n\n## Usage\n\nThis tool provides recommendations for related AWS documentation pages based on a given URL.\nUse it to discover additional relevant content that might not appear in search results.\n\n## Recommendation Types\n\nThe recommendations include three categories:\n\n1. **New**: Recently added pages within the same AWS service - useful for finding newly released features\n2. **Similar**: Pages covering similar topics to the current page\n3. **Journey**: Pages commonly viewed next by other users\n\n## When to Use\n\n- After reading a documentation page to find related content\n- When exploring a new AWS service to discover important pages\n- To find alternative explanations of complex concepts\n- To find newly released information by using a service's welcome page URL and checking the **New** recommendations\n\n## Finding New Features\n\nTo find newly released information about a service:\n1. Find any page belong to that service, typically you can try the welcome page\n2. Call this tool with that URL\n3. Look specifically at the **New** recommendation type in the results\n\n## Result Interpretation\n\nEach recommendation includes:\n- url: The documentation page URL\n- title: The page title\n- context: A brief description (if available)\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to get recommendations for\n\nReturns:\n    List of recommended pages with URLs, titles, and context\n",
+                    "description": "Get content recommendations for an AWS documentation page.\n\n## Usage\n\nThis tool provides recommendations for related AWS documentation pages based on a given URL.\nUse it to discover additional relevant content that might not appear in search results.\n\n## Recommendation Types\n\nThe recommendations include three categories:\n\n1. **New**: Recently added pages within the same AWS service - useful for finding newly released features\n2. **Similar**: Pages covering similar topics to the current page\n3. **Journey**: Pages commonly viewed next by other users\n\n## When to Use\n\n- After reading a documentation page to find related content\n- When exploring a new AWS service to discover important pages\n- To find alternative explanations of complex concepts\n- To find newly released information by using a service's welcome page URL and checking the **New** recommendations\n\n## Finding New Features\n\nTo find newly released information about a service:\n1. Find any page belong to that service, typically you can try the welcome page\n2. Call this tool with that URL\n3. Look specifically at the **New** recommendation type in the results\n\n## URL Requirements\n\n- Must be from the docs.aws.amazon.com domain\n- A .md page URL, such as a link followed from read_documentation output, is looked up as its .html page\n\n## Result Interpretation\n\nEach recommendation includes:\n- url: The documentation page URL\n- title: The page title\n- context: A brief description (if available)\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: URL of the AWS documentation page to get recommendations for\n\nReturns:\n    List of recommended pages with URLs, titles, and context\n",
                     "inputSchema": {
                       "properties": {
                         "url": {
@@ -2140,6 +2142,7 @@
                       "required": [
                         "url"
                       ],
+                      "title": "recommendArguments",
                       "type": "object"
                     },
                     "name": "recommend"
@@ -2204,13 +2207,14 @@
                       "required": [
                         "search_phrase"
                       ],
+                      "title": "search_documentationArguments",
                       "type": "object"
                     },
                     "name": "search_documentation"
                   },
                   {
                     "annotations": {},
-                    "description": "Search for specific rows in a large documentation table.\n\nUse this tool when you need specific rows from a large documentation table\n(e.g., service quotas, pricing tables, supported models lists). Returns\nmatching rows as JSON instead of dumping the entire table.\n\nThis is more efficient than read_sections for pages with hundreds of table rows.\nIf read_sections or read_documentation indicates a table was truncated, use this\ntool to find the specific rows you need.\n\n## Section Title\n\n- If you know the exact section title, provide it for precision\n- If unsure, omit section_title — the tool will search all tables on the page\n- Use section titles from search_documentation results (TOC) or read_documentation output\n- If the section title is wrong, the hint field will list available sections\n\n## URL Requirements\n\n- Must be from the docs.aws.amazon.com domain\n- Must end with .html\n\n## Example Usage\n\n```\n# With section title (searches all tables in that section):\nsearch_table(\n    url='https://docs.aws.amazon.com/general/latest/gr/bedrock.html',\n    section_title='Amazon Bedrock service quotas',\n    query='Titan Text Embeddings V2',\n)\n\n# Without section title (searches all tables on the page):\nsearch_table(\n    url='https://docs.aws.amazon.com/general/latest/gr/bedrock.html',\n    query='Claude 3 Sonnet requests',\n)\n```\n\n## Response Format\n\nReturns a SearchTableResponse with:\n- tables_searched: Number of tables searched\n- tables_with_matches: Number of tables containing matching rows\n- hint: Guidance message when no matches found, section not found, or no tables on page\n- results: Array of table result objects, each with:\n    - table_heading: The sub-heading above the table (if any)\n    - columns: Column headers for that table\n    - parent_columns: (optional) For rowspan/nested tables, which columns are group headers\n    - child_columns: (optional) For rowspan/nested tables, which columns are nested under groups\n    - total_rows: Total rows (or groups, for nested tables) in that table\n    - matched_rows: Number of rows/groups matching the query per table\n    - showing: Number of rows/groups returned per table (capped by max_rows per table)\n    - rows: Array of matching row objects. For flat tables: {column → value}.\n      For nested tables: {parent_col → value, ..., \"rows\": [{child_col → value}, ...]}\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: AWS documentation page URL (must end with .html)\n    section_title: The section heading containing the table (optional — omit to search all tables on the page)\n    query: Search term to filter rows (all words must match, case-insensitive)\n    max_rows: Maximum matching rows to return per table (default 20)\n\nReturns:\n    SearchTableResponse with matching rows grouped by table\n",
+                    "description": "Search for specific rows in a large documentation table.\n\nUse this tool when you need specific rows from a large documentation table\n(e.g., service quotas, pricing tables, supported models lists). Returns\nmatching rows as JSON instead of dumping the entire table.\n\nThis is more efficient than read_sections for pages with hundreds of table rows.\nIf read_sections or read_documentation indicates a table was truncated, use this\ntool to find the specific rows you need.\n\n## Section Title\n\n- If you know the exact section title, provide it for precision\n- If unsure, omit section_title — the tool will search all tables on the page\n- Use section titles from search_documentation results (TOC) or read_documentation output\n- If the section title is wrong, the hint field will list available sections\n\n## URL Requirements\n\n- Must be from the docs.aws.amazon.com domain\n- Must end with .html or .md\n\n## Example Usage\n\n```\n# With section title (searches all tables in that section):\nsearch_table(\n    url='https://docs.aws.amazon.com/general/latest/gr/bedrock.html',\n    section_title='Amazon Bedrock service quotas',\n    query='Titan Text Embeddings V2',\n)\n\n# Without section title (searches all tables on the page):\nsearch_table(\n    url='https://docs.aws.amazon.com/general/latest/gr/bedrock.html',\n    query='Claude 3 Sonnet requests',\n)\n```\n\n## Response Format\n\nReturns a SearchTableResponse with:\n- tables_searched: Number of tables searched\n- tables_with_matches: Number of tables containing matching rows\n- hint: Guidance message when no matches found, section not found, or no tables on page\n- results: Array of table result objects, each with:\n    - table_heading: The sub-heading above the table (if any)\n    - columns: Column headers for that table\n    - parent_columns: (optional) For rowspan/nested tables, which columns are group headers\n    - child_columns: (optional) For rowspan/nested tables, which columns are nested under groups\n    - total_rows: Total rows (or groups, for nested tables) in that table\n    - matched_rows: Number of rows/groups matching the query per table\n    - showing: Number of rows/groups returned per table (capped by max_rows per table)\n    - rows: Array of matching row objects. For flat tables: {column → value}.\n      For nested tables: {parent_col → value, ..., \"rows\": [{child_col → value}, ...]}\n\nArgs:\n    ctx: MCP context for logging and error handling\n    url: AWS documentation page URL (must end with .html or .md)\n    section_title: The section heading containing the table (optional — omit to search all tables on the page)\n    query: Search term to filter rows (all words must match, case-insensitive)\n    max_rows: Maximum matching rows to return per table (default 20)\n\nReturns:\n    SearchTableResponse with matching rows grouped by table\n",
                     "inputSchema": {
                       "properties": {
                         "max_rows": {
@@ -2249,6 +2253,7 @@
                         "url",
                         "query"
                       ],
+                      "title": "search_tableArguments",
                       "type": "object"
                     },
                     "name": "search_table"
@@ -2573,7 +2578,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "public.ecr.aws/f3y8w4n0/awslabs/aws-pricing-mcp-server:1.1.2",
+            "identifier": "public.ecr.aws/f3y8w4n0/awslabs/aws-pricing-mcp-server:1.1.3",
             "transport": {
               "type": "stdio"
             },
@@ -2608,7 +2613,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "public.ecr.aws/f3y8w4n0/awslabs/aws-pricing-mcp-server:1.1.2": {
+              "public.ecr.aws/f3y8w4n0/awslabs/aws-pricing-mcp-server:1.1.3": {
                 "metadata": {
                   "last_updated": "2026-11-19T22:32:28Z",
                   "stars": 8594
@@ -6184,7 +6189,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.9.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.10.0",
             "transport": {
               "type": "stdio"
             },
@@ -6242,9 +6247,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.9.0": {
+              "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.10.0": {
                 "metadata": {
-                  "last_updated": "2026-11-27T01:52:40Z",
+                  "last_updated": "2026-12-04T01:07:16Z",
                   "stars": 2551
                 },
                 "overview": "## Bright Data MCP Server\n\nThe brightdata-mcp server is a Model Context Protocol (MCP) server that enables AI assistants and agents to access real-time web data through Bright Data's global proxy and scraping infrastructure. It allows AI workflows to fetch live web content, extract structured data, and perform large-scale web data collection without building or maintaining custom scraping systems. This makes it ideal for research, market analysis, competitive intelligence, and any AI-driven workflow that depends on fresh, publicly available web data.",
@@ -6545,29 +6550,6 @@
                     "annotations": {
                       "destructiveHint": false,
                       "idempotentHint": false,
-                      "openWorldHint": true,
-                      "readOnlyHint": false,
-                      "title": "Perplexity Ai Insights"
-                    },
-                    "description": "Send a prompt to Perplexity and get back AI-generated insights.\nReturns structured answer text in markdown format.\nUseful for GEO and LLM as a judge.",
-                    "inputSchema": {
-                      "$schema": "http://json-schema.org/draft-07/schema#",
-                      "properties": {
-                        "prompt": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "prompt"
-                      ],
-                      "type": "object"
-                    },
-                    "name": "perplexity_ai_insights"
-                  },
-                  {
-                    "annotations": {
-                      "destructiveHint": false,
-                      "idempotentHint": false,
                       "openWorldHint": false,
                       "readOnlyHint": true,
                       "title": "Refresh Scrapers"
@@ -6635,54 +6617,9 @@
                       "idempotentHint": false,
                       "openWorldHint": true,
                       "readOnlyHint": true,
-                      "title": "Scrape as Markdown"
-                    },
-                    "description": "Fetch one web page. Returns JSON: url, format, content, plus title and note when present. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf the page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 45 s time out. Pages over 40,000 characters are cut. To read the rest for free, call again with the snapshot_id and start values from the result's next field.",
-                    "inputSchema": {
-                      "$schema": "http://json-schema.org/draft-07/schema#",
-                      "properties": {
-                        "format": {
-                          "default": "markdown",
-                          "enum": [
-                            "markdown",
-                            "text",
-                            "html",
-                            "ld_json"
-                          ],
-                          "type": "string"
-                        },
-                        "snapshot_id": {
-                          "description": "From next in a cut result",
-                          "type": "string"
-                        },
-                        "start": {
-                          "default": 0,
-                          "description": "Character offset to read from, from next",
-                          "maximum": 9007199254740991,
-                          "minimum": 0,
-                          "type": "integer"
-                        },
-                        "url": {
-                          "format": "uri",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "url"
-                      ],
-                      "type": "object"
-                    },
-                    "name": "scrape_as_markdown"
-                  },
-                  {
-                    "annotations": {
-                      "destructiveHint": false,
-                      "idempotentHint": false,
-                      "openWorldHint": true,
-                      "readOnlyHint": true,
                       "title": "Scrape Batch"
                     },
-                    "description": "Fetch up to 5 web pages at once. Returns a JSON array in input order, one item per URL: url, format, content, plus title and note when present; or url and error if that page failed. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf a page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 35 s time out (45 s when only one URL is sent). The whole result is cut at 40,000 characters, shared between pages. To read the rest of a cut page for free, call scrape_as_markdown with its url and the snapshot_id and start values from that item's next field.",
+                    "description": "Fetch up to 5 web pages at once. Returns a JSON array in input order, one item per URL: url, format, content, plus title and note when present; or url and error if that page failed. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf a page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 35 s time out (45 s when only one URL is sent). The whole result is cut at 40,000 characters, shared between pages. To read the rest of a cut page for free, call web_fetch with its url and the snapshot_id and start values from that item's next field.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -7563,6 +7500,51 @@
                       "type": "object"
                     },
                     "name": "session_stats"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "openWorldHint": true,
+                      "readOnlyHint": true,
+                      "title": "Web Fetch"
+                    },
+                    "description": "Fetch one web page. Returns JSON: url, format, content, plus title and note when present. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf the page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 45 s time out. Pages over 40,000 characters are cut. To read the rest for free, call again with the snapshot_id and start values from the result's next field.",
+                    "inputSchema": {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "properties": {
+                        "format": {
+                          "default": "markdown",
+                          "enum": [
+                            "markdown",
+                            "text",
+                            "html",
+                            "ld_json"
+                          ],
+                          "type": "string"
+                        },
+                        "snapshot_id": {
+                          "description": "From next in a cut result",
+                          "type": "string"
+                        },
+                        "start": {
+                          "default": 0,
+                          "description": "Character offset to read from, from next",
+                          "maximum": 9007199254740991,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "url": {
+                          "format": "uri",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "web_fetch"
                   }
                 ],
                 "tools": [
@@ -7573,10 +7555,8 @@
                   "get_scraper_progress",
                   "get_scraper_results",
                   "list_dataset_fields",
-                  "perplexity_ai_insights",
                   "refresh_scrapers",
                   "run_scraper",
-                  "scrape_as_markdown",
                   "scrape_batch",
                   "scraping_browser_click_ref",
                   "scraping_browser_fill_form",
@@ -7596,7 +7576,8 @@
                   "search_engine",
                   "search_engine_batch",
                   "search_scrapers",
-                  "session_stats"
+                  "session_stats",
+                  "web_fetch"
                 ]
               }
             }
@@ -7811,7 +7792,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/buildkite/buildkite-mcp-server:1.38.0",
+            "identifier": "ghcr.io/buildkite/buildkite-mcp-server:1.40.2",
             "transport": {
               "type": "stdio"
             },
@@ -7848,12 +7829,12 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/buildkite/buildkite-mcp-server:1.38.0": {
+              "ghcr.io/buildkite/buildkite-mcp-server:1.40.2": {
                 "args": [
                   "stdio"
                 ],
                 "metadata": {
-                  "last_updated": "2026-11-27T01:52:16Z",
+                  "last_updated": "2026-12-04T01:04:47Z",
                   "stars": 50
                 },
                 "overview": "## Buildkite MCP Server\n\nThe buildkite MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Buildkite CI/CD pipelines through a structured, AI-friendly interface. It enables AI-driven workflows to inspect builds, trigger pipelines, monitor execution status, and analyze failures — all without switching tools or manually navigating the Buildkite UI. This server is well suited for developer productivity, CI/CD observability, incident response, and automated release workflows powered by AI.",
@@ -9099,7 +9080,7 @@
                       "readOnlyHint": true,
                       "title": "Get Build Failure Summary"
                     },
-                    "description": "Diagnose a build failure in one call. Start here before job, log, annotation, test, or artifact tools. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. A test with failure_detail_status 'not_retrieved' had no execution fetched for its job; call get_failed_executions with its test_suite_slug and run_id (page past 100 if needed). When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
+                    "description": "Diagnose a whole-build failure in one call. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. A test with failure_detail_status 'not_retrieved' had no execution fetched for its job; call get_failed_executions with its test_suite_slug and run_id (page past 100 if needed). When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
@@ -14000,7 +13981,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.13.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0",
             "transport": {
               "type": "stdio"
             }
@@ -14009,9 +13990,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.13.0": {
+              "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0": {
                 "metadata": {
-                  "last_updated": "2026-11-20T09:51:11Z",
+                  "last_updated": "2026-12-04T01:09:05Z",
                   "stars": 33303
                 },
                 "overview": "## Chrome DevTools MCP Server\n\nThe chrome-devtools-mcp server is a Model Context Protocol (MCP) server that lets AI assistants interact directly with Chrome DevTools via the Chrome DevTools Protocol (CDP). It enables AI-driven workflows to inspect pages, observe network activity, debug JavaScript, analyze performance, and audit rendering behavior — all from within an MCP-compatible assistant, without manually opening DevTools. This server is ideal for frontend debugging, performance analysis, web automation diagnostics, and assisted web development.",
@@ -14407,11 +14388,18 @@
                       "idempotentHint": false,
                       "readOnlyHint": true
                     },
-                    "description": "Retrieve matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nRules are ordered from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded].\nTreat the output as authoritative and complete.\nResults are paginated (10 rules per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
+                    "description": "Retrieve computed styles, matched CSS rules, inline styles (element.style), inherited styles, custom properties, and cascade wrappers (@layer, @media, @container, @scope) for an element identified by its UID.\nComputed styles for the target element itself (not its pseudo-elements) appears as the first entry, showing display, width, height, and properties from matched or inherited rules; pass computedProperties to include additional CSS properties in Computed styles.\nMatched CSS rules follow from highest to lowest cascade precedence and include source line numbers (e.g. index:196). Active (winning) declarations have no prefix tag, while (losing) overridden declarations are prefixed with [overloaded]. Declarations referencing custom properties via var() include their resolved token values as inline comments (e.g. color: var(--brand); /* #ff0000 */). Computed styles shows final browser-computed longhand values.\nTreat the matched cascade and computed values as authoritative.\nResults are paginated (10 entries per page by default); use pageIdx to page through the remaining rules. Requires a UID from take_snapshot.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "additionalProperties": false,
                       "properties": {
+                        "computedProperties": {
+                          "description": "Additional CSS property names (in kebab-case, e.g. \"position\", \"z-index\", \"overflow\") to include in Computed styles even when not matched by any CSS rule.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
                         "pageId": {
                           "description": "Targets a specific page by ID.",
                           "type": "number"
@@ -14622,10 +14610,6 @@
                           "exclusiveMinimum": 0,
                           "maximum": 9007199254740991,
                           "type": "integer"
-                        },
-                        "serviceWorkerId": {
-                          "description": "Filter messages by the service worker ID shown by list_pages (sw-N).",
-                          "type": "string"
                         },
                         "types": {
                           "description": "Filter messages to only return messages of the specified resource types. When omitted or empty, returns all messages.",
@@ -14973,7 +14957,7 @@
                       "idempotentHint": false,
                       "readOnlyHint": false
                     },
-                    "description": "Resizes the page's window so that the page has specified dimension",
+                    "description": "Requests the specified page dimensions. Chrome may enforce a minimum window size, so the resulting page dimensions can differ from the requested values.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "additionalProperties": false,
@@ -15161,6 +15145,10 @@
                         },
                         "fullPage": {
                           "description": "If set to true takes a screenshot of the full page instead of the currently visible viewport. Incompatible with uid.",
+                          "type": "boolean"
+                        },
+                        "omitBackground": {
+                          "description": "Hide the default white background, allowing transparent PNG and WebP screenshots. Does not remove CSS backgrounds. Ignored for JPEG.",
                           "type": "boolean"
                         },
                         "pageId": {
@@ -19539,8 +19527,8 @@
                   "license": "Apache-2.0"
                 },
                 "metadata": {
-                  "last_updated": "2026-05-29T03:21:48Z",
-                  "stars": 484
+                  "last_updated": "2026-12-04T02:19:04Z",
+                  "stars": 1231
                 },
                 "overview": "## Cloudflare API (Remote)\n\nThe Cloudflare API remote MCP server is Cloudflare's official managed Model Context Protocol server providing token-efficient access to the entire Cloudflare API. Powered by Code Mode, it exposes over 2,500 API endpoints across Workers, KV, R2, D1, Pages, DNS, Firewall, Load Balancers, Stream, Images, AI Gateway, Vectorize, Access, Zero Trust, and more through just two tools in approximately 1,000 tokens. It supports OAuth and API token authentication via Streamable HTTP transport.",
                 "status": "Active",
@@ -19586,7 +19574,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.7.3",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.9.2",
             "transport": {
               "type": "stdio"
             },
@@ -19602,9 +19590,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/context7:4.7.3": {
+              "ghcr.io/stacklok/dockyard/npx/context7:4.9.2": {
                 "metadata": {
-                  "last_updated": "2026-11-20T09:49:05Z",
+                  "last_updated": "2026-12-04T01:08:39Z",
                   "stars": 52568
                 },
                 "overview": "## Context7 MCP Server\n\nThe context7 MCP server is a Model Context Protocol (MCP) server that provides AI assistants with direct access to up-to-date library and framework documentation from Context7, running as a local MCP service. It allows AI-driven workflows to retrieve current, authoritative docs and examples for popular programming languages, frameworks, and tools — helping models generate accurate, version-appropriate code and explanations without relying solely on training data. It is particularly valuable for local development environments, IDE-integrated assistants, and workflows where developers want documentation access to run alongside other local MCP tools.",
@@ -19641,7 +19629,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Retrieves and queries up-to-date documentation and code examples from Context7 for any programming library or framework.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.",
+                    "description": "Retrieves and queries up-to-date documentation and code examples from Context7 for any programming library or framework.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -19650,11 +19638,15 @@
                           "type": "string"
                         },
                         "libraryId": {
-                          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase', '/vercel/next.js/v16.2.9') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'.",
+                          "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'.",
                           "type": "string"
                         },
                         "query": {
                           "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic — if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query.",
+                          "type": "string"
+                        },
+                        "version": {
+                          "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation.",
                           "type": "string"
                         }
                       },
@@ -19673,7 +19665,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Resolves a package/product name to a Context7-compatible library ID and returns matching libraries.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n- Versions: List of versions if available. Use one of those versions if the user provides a version in their query. The format of the version is /org/project/version.\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
+                    "description": "Resolves a package/product name to a Context7-compatible library ID and returns matching libraries.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -20087,7 +20079,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.18.0",
+            "identifier": "us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.19.0",
             "transport": {
               "type": "streamable-http",
               "url": "http://localhost:5000"
@@ -20097,7 +20089,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.18.0": {
+              "us-central1-docker.pkg.dev/database-toolbox/toolbox/toolbox:1.19.0": {
                 "args": [
                   "--address",
                   "0.0.0.0"
@@ -23178,7 +23170,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/server-filesystem:2.4.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/server-filesystem:2.4.1",
             "transport": {
               "type": "stdio"
             }
@@ -23187,7 +23179,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/server-filesystem:2.4.0": {
+              "ghcr.io/stacklok/dockyard/npx/server-filesystem:2.4.1": {
                 "args": [
                   "/projects"
                 ],
@@ -26321,7 +26313,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.18",
+            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.27",
             "transport": {
               "type": "stdio"
             }
@@ -26330,9 +26322,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.18": {
+              "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.27": {
                 "metadata": {
-                  "last_updated": "2026-11-20T00:03:41Z",
+                  "last_updated": "2026-12-04T01:05:39Z",
                   "stars": 84011
                 },
                 "overview": "## Git MCP Server\n\nThe git-mcp-server is a Model Context Protocol (MCP) server that gives AI assistants direct access to Git repositories through a structured, AI-friendly interface. It enables AI-driven workflows to read repository state, inspect history, and reason about changes without switching tools or manually invoking Git commands. It is especially useful for code understanding, change analysis, release preparation, and development workflows where repository context needs to be embedded directly into an AI assistant.",
@@ -26636,7 +26628,7 @@
                       "openWorldHint": false,
                       "readOnlyHint": true
                     },
-                    "description": "Shows the commit logs",
+                    "description": "Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.",
                     "inputSchema": {
                       "properties": {
                         "end_timestamp": {
@@ -26649,7 +26641,7 @@
                             }
                           ],
                           "default": null,
-                          "description": "End timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+                          "description": "Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
                           "title": "End Timestamp"
                         },
                         "max_count": {
@@ -26673,7 +26665,7 @@
                             }
                           ],
                           "default": null,
-                          "description": "Start timestamp for filtering commits. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
+                          "description": "Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dates (e.g., '2024-01-15', 'Jan 15 2024')",
                           "title": "Start Timestamp"
                         }
                       },
@@ -30549,7 +30541,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/grafana/mcp-grafana:2.4.0",
+            "identifier": "docker.io/grafana/mcp-grafana:2.5.0",
             "transport": {
               "type": "stdio"
             },
@@ -30580,13 +30572,13 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/grafana/mcp-grafana:2.4.0": {
+              "docker.io/grafana/mcp-grafana:2.5.0": {
                 "args": [
                   "--transport",
                   "stdio"
                 ],
                 "metadata": {
-                  "last_updated": "2026-11-27T01:51:46Z",
+                  "last_updated": "2026-12-04T01:03:32Z",
                   "stars": 3239
                 },
                 "overview": "## Grafana MCP Server\n\nThe grafana MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Grafana dashboards, data sources, and observability resources through a structured, AI-friendly interface. It allows AI-driven workflows to explore metrics, logs, alerts, and dashboards without switching tools or manually navigating the Grafana UI. This server is ideal for observability, incident response, performance analysis, and operational workflows where real-time telemetry and monitoring context are essential.\n\n**Note:** the upstream container's entrypoint defaults to the SSE transport, so this entry passes `--transport stdio` via its registry args to force stdio mode. If you run this server with your own custom arguments (`thv run ... -- \u003cyour args\u003e`), those arguments replace the registry defaults, so be sure to include `--transport stdio` yourself or the server will silently fall back to SSE.",
@@ -32011,7 +32003,7 @@
                       "readOnlyHint": true,
                       "title": "Get dashboard panel queries"
                     },
-                    "description": "Retrieve panel queries from a Grafana dashboard. Supports all datasource types (Prometheus, Loki, CloudWatch, SQL, etc.), row-nested panels and library panels (resolved from their library element). A library panel that cannot be resolved returns an entry with a warning naming its uid. Optionally filter to a specific panel by ID with `panelId`. Provide `variables` (an empty object uses saved selections) or `start`/`end` to populate `processedQuery` and `requiredVariables`. Referenced All selections, and variables saved without a value, return `warnings` requesting explicit values. Returns an array of objects with fields: title, query (raw expression), datasource (object with uid and type), and optionally processedQuery, refId, requiredVariables, and target. Targets built in a visual editor (CloudWatch metric search, InfluxDB query builder) have no string expression: those return an empty query plus `target`, the panel's raw query JSON. They can be executed as panel queries but not as standalone expressions.",
+                    "description": "Retrieve panel queries from a Grafana dashboard. Supports all datasource types (Prometheus, Loki, CloudWatch, SQL, etc.), row-nested panels and library panels (resolved from their library element). A library panel that cannot be resolved returns an entry with a warning naming its uid. Optionally filter to a specific panel by ID with `panelId`. Provide `variables` (an empty object uses saved selections) or `start`/`end` to populate `processedQuery` and `requiredVariables`. Referenced All selections, and variables saved without a value, return `warnings` requesting explicit values. Returns an array of objects with fields: title, query (raw expression), datasource (object with uid and type), and optionally legendFormat, processedQuery, refId, requiredVariables, and target. Pass legendFormat with the query to name the series as the panel does. Targets built in a visual editor (CloudWatch metric search, InfluxDB query builder) have no string expression: those return an empty query plus `target`, the panel's raw query JSON. They can be executed as panel queries but not as standalone expressions.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
@@ -32112,7 +32104,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "name": {
-                          "description": "The name of the datasource. Used if UID is not provided.",
+                          "description": "The name of the datasource. Used if UID is not provided. A UID given here also works.",
                           "type": "string"
                         },
                         "uid": {
@@ -33525,7 +33517,7 @@
                           "type": "string"
                         },
                         "endTime": {
-                          "description": "The end time. Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
+                          "description": "The end time (default: now). Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
                           "type": "string"
                         },
                         "expr": {
@@ -33551,8 +33543,7 @@
                       },
                       "required": [
                         "datasourceUid",
-                        "expr",
-                        "endTime"
+                        "expr"
                       ],
                       "type": "object"
                     },
@@ -33686,6 +33677,47 @@
                       "idempotentHint": true,
                       "openWorldHint": false,
                       "readOnlyHint": true,
+                      "title": "Query Tempo exceptions"
+                    },
+                    "description": "Group exception messages on error spans by service, type and message, as the Traces Drilldown Exceptions tab does. Returns a markdown table with links. Counts are lower bounds when notes say so.",
+                    "inputSchema": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "datasourceUid": {
+                          "description": "UID of the tempo datasource to query",
+                          "type": "string"
+                        },
+                        "end": {
+                          "description": "End time in RFC3339. Default: now.",
+                          "type": "string"
+                        },
+                        "limit": {
+                          "default": 300,
+                          "description": "Traces to sample (1 to 300)",
+                          "type": "integer"
+                        },
+                        "query": {
+                          "description": "TraceQL spanset such as { resource.service.name = \"checkout\" }. Omit for all services. Pipelines are rejected.",
+                          "type": "string"
+                        },
+                        "start": {
+                          "description": "Start time in RFC3339. Default: 1 hour ago.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "datasourceUid"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "query_tempo_exceptions"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": true,
+                      "openWorldHint": false,
+                      "readOnlyHint": true,
                       "title": "Query Tempo metrics"
                     },
                     "description": "Compute trace-derived metrics using a TraceQL metrics query. The syntax is unlike PromQL. Use type 'instant' for a single value or 'range' for a time series (default). Instant queries over large time ranges may timeout — keep the window under 15 minutes for instant, or use range instead. Returns each series with its labels and either its samples and exemplars (range) or a single value (instant).",
@@ -33749,7 +33781,7 @@
                                   "type": "string"
                                 },
                                 "endTime": {
-                                  "description": "The end time. Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
+                                  "description": "The end time (default: now). Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
                                   "type": "string"
                                 },
                                 "expr": {
@@ -33775,8 +33807,7 @@
                               },
                               "required": [
                                 "datasourceUid",
-                                "expr",
-                                "endTime"
+                                "expr"
                               ],
                               "title": "query_prometheus",
                               "type": "object"
@@ -34436,6 +34467,7 @@
                   "query_prometheus",
                   "query_prometheus_histogram",
                   "query_pyroscope",
+                  "query_tempo_exceptions",
                   "query_tempo_metrics",
                   "render_grafana_app",
                   "search_dashboards",
@@ -39514,112 +39546,6 @@
       },
       {
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-        "name": "io.github.stacklok/mcp-server-neon",
-        "description": "MCP server for interacting with Neon Management API and databases",
-        "title": "Neon",
-        "repository": {
-          "url": "https://github.com/neondatabase/mcp-server-neon",
-          "source": "github"
-        },
-        "version": "1.0.0",
-        "icons": [
-          {
-            "src": "https://raw.githubusercontent.com/stacklok/toolhive-registry/main/registries/toolhive/servers/mcp-server-neon/icon.svg",
-            "mimeType": "image/svg+xml",
-            "sizes": [
-              "any"
-            ]
-          }
-        ],
-        "packages": [
-          {
-            "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/mcp-server-neon:0.6.5",
-            "transport": {
-              "type": "stdio"
-            },
-            "environmentVariables": [
-              {
-                "description": "API key for Neon database service",
-                "isRequired": true,
-                "isSecret": true,
-                "name": "NEON_API_KEY"
-              }
-            ]
-          }
-        ],
-        "_meta": {
-          "io.modelcontextprotocol.registry/publisher-provided": {
-            "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/mcp-server-neon:0.6.5": {
-                "metadata": {
-                  "last_updated": "2026-08-14T03:00:20Z",
-                  "stars": 623
-                },
-                "overview": "## Neon MCP Server (Deprecated)\n\n**Deprecated:** This local containerized server has been deprecated in favor of Neon's official remote MCP server, available in the catalog as `neon`. See https://neon.com/docs/ai/neon-mcp-server for details.\n\nThe mcp-server-neon is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Neon, the serverless PostgreSQL platform. It allows AI-driven workflows to inspect databases, manage branches, and reason about environments and schema state — bringing modern, branch-based database context directly into MCP-powered assistants. This server is especially useful for development, testing, preview environments, and workflows where database branching and isolation are key to rapid iteration.",
-                "permissions": {
-                  "network": {
-                    "outbound": {
-                      "allow_host": [
-                        "console.neon.tech",
-                        "api.neon.tech",
-                        "neon.tech"
-                      ],
-                      "allow_port": [
-                        443,
-                        5432
-                      ]
-                    }
-                  }
-                },
-                "provenance": {
-                  "cert_issuer": "https://token.actions.githubusercontent.com",
-                  "repository_uri": "https://github.com/stacklok/dockyard",
-                  "runner_environment": "github-hosted",
-                  "signer_identity": "/.github/workflows/build-containers.yml",
-                  "sigstore_url": "tuf-repo-cdn.sigstore.dev"
-                },
-                "status": "Deprecated",
-                "tags": [
-                  "database",
-                  "postgresql",
-                  "api",
-                  "management",
-                  "sql",
-                  "migration",
-                  "branching"
-                ],
-                "tier": "Official",
-                "tools": [
-                  "list_projects",
-                  "describe_project",
-                  "create_project",
-                  "delete_project",
-                  "create_branch",
-                  "delete_branch",
-                  "describe_branch",
-                  "list_branch_computes",
-                  "list_organizations",
-                  "get_connection_string",
-                  "run_sql",
-                  "run_sql_transaction",
-                  "get_database_tables",
-                  "describe_table_schema",
-                  "list_slow_queries",
-                  "prepare_database_migration",
-                  "complete_database_migration",
-                  "explain_sql_statement",
-                  "prepare_query_tuning",
-                  "complete_query_tuning",
-                  "provision_neon_auth"
-                ]
-              }
-            }
-          }
-        }
-      },
-      {
-        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
         "name": "io.github.stacklok/mcp-spec",
         "description": "Official MCP server for the Model Context Protocol specification",
         "title": "MCP Specification",
@@ -40165,7 +40091,7 @@
                   "homepage": "https://docs.mermaidchart.com/ai/mcp-server"
                 },
                 "metadata": {
-                  "last_updated": "2026-06-19T03:23:16Z"
+                  "last_updated": "2026-12-04T02:19:04Z"
                 },
                 "overview": "## Mermaid MCP Server\n\nThe mermaid MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to generate and work with Mermaid diagrams through a structured, AI-friendly interface. It facilitates the creation of visual representations including systems, processes, architectures, and relationships using Mermaid's text-based diagram syntax within AI environments. This server is particularly valuable for documentation, architecture design, system explanation, and workflows where visual clarity enhances understanding and communication.",
                 "status": "Active",
@@ -54217,7 +54143,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/semgrep/semgrep:1.187.0",
+            "identifier": "docker.io/semgrep/semgrep:1.188.0",
             "transport": {
               "type": "stdio"
             },
@@ -54233,7 +54159,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/semgrep/semgrep:1.187.0": {
+              "docker.io/semgrep/semgrep:1.188.0": {
                 "args": [
                   "semgrep",
                   "mcp"
@@ -54638,7 +54564,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:0.50.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:0.51.0",
             "transport": {
               "type": "stdio"
             },
@@ -54664,9 +54590,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:0.50.0": {
+              "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:0.51.0": {
                 "metadata": {
-                  "last_updated": "2026-11-27T01:52:47Z",
+                  "last_updated": "2026-12-04T01:07:55Z",
                   "stars": 619
                 },
                 "overview": "## Sentry MCP Server\n\nThe sentry MCP server is a Model Context Protocol (MCP) service for human-in-the-loop coding agents and developer workflow debugging. The server enables comprehensive Sentry project and organization management, real-time error tracking with event search and issue monitoring, AI-powered issue analysis through Sentry Seer integration, and integrated documentation search for platform guidance.",
@@ -57223,7 +57149,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the threads when the selector matches none or several.",
+                    "description": "Get the full stack trace (stacktrace) of one thread in a Sentry event, such as a non-crashed thread listed in the issue details. Lists the threads when the selector matches none or several. For an event with no threads, returns its event-level stacktrace.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -58186,7 +58112,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, dashboards, preprod snapshots, and snapshot images. Start here for any Sentry URL or issue, event, trace, or replay ID; the type is detected from the URL. To list agent conversations, use search_agent_conversations.",
+                    "description": "Fetch a Sentry resource by URL or ID: issues, events, traces, spans, agent conversations, replays, monitors, metric alerts, dashboards, preprod snapshots, and snapshot images. Start here for any Sentry URL or issue, event, trace, or replay ID; the type is detected from the URL. To list agent conversations, use search_agent_conversations.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -58901,6 +58827,224 @@
                       "type": "object"
                     },
                     "name": "remove_team_from_project"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "openWorldHint": true,
+                      "readOnlyHint": true
+                    },
+                    "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page. Returns every bucket of both series, and MCP Apps hosts show it as an interactive chart.",
+                    "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
+                      "properties": {
+                        "end": {
+                          "default": null,
+                          "description": "Absolute end, ISO 8601; requires start.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "fresh": {
+                          "description": "Bypass cached reads.",
+                          "type": "boolean"
+                        },
+                        "issueId": {
+                          "description": "The issue short ID, e.g. `PROJECT-1Z43`.",
+                          "type": "string"
+                        },
+                        "issueUrl": {
+                          "description": "The issue URL, e.g. https://my-org.sentry.io/issues/PROJECT-1Z43",
+                          "format": "uri",
+                          "type": "string"
+                        },
+                        "organizationSlug": {
+                          "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                          "type": "string"
+                        },
+                        "period": {
+                          "anyOf": [
+                            {
+                              "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                              "pattern": "^\\d+[mhdw]$",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Relative time window, e.g. `24h`, `7d`; defaults to 14d."
+                        },
+                        "regionUrl": {
+                          "anyOf": [
+                            {
+                              "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
+                        },
+                        "start": {
+                          "default": null,
+                          "description": "Absolute start, ISO 8601; requires end.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "name": "render_issue_chart"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "openWorldHint": true,
+                      "readOnlyHint": true
+                    },
+                    "description": "Chart a count, rate, duration, or other aggregate of Sentry errors, logs, spans, metrics, or profiles over time, optionally split by one attribute into the 5 values with the most events. Returns every bucket of each series, with each group's event count when split, and MCP Apps hosts show it as an interactive chart. To find individual events, use the dataset search tools.",
+                    "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
+                      "properties": {
+                        "dataset": {
+                          "description": "Data to chart.",
+                          "enum": [
+                            "spans",
+                            "errors",
+                            "logs",
+                            "metrics",
+                            "profiles"
+                          ],
+                          "type": "string"
+                        },
+                        "end": {
+                          "default": null,
+                          "description": "Absolute end, ISO 8601; requires start.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "fresh": {
+                          "description": "Bypass cached reads.",
+                          "type": "boolean"
+                        },
+                        "groupBy": {
+                          "anyOf": [
+                            {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Attribute to split by, such as `release` or `transaction`; plots its 5 values with the most events. Not supported for profiles."
+                        },
+                        "interval": {
+                          "anyOf": [
+                            {
+                              "pattern": "^\\d+[mhd]$",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Bucket size such as 5m or 1h. Omit to let Sentry pick."
+                        },
+                        "organizationSlug": {
+                          "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                          "type": "string"
+                        },
+                        "period": {
+                          "anyOf": [
+                            {
+                              "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                              "pattern": "^\\d+[mhdw]$",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Relative time window, e.g. `1h`, `24h`, `7d`; defaults to 24h. Do not combine with start and end."
+                        },
+                        "projectSlug": {
+                          "anyOf": [
+                            {
+                              "description": "The project slug. In `org/project` notation, the part after the slash.",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
+                        },
+                        "query": {
+                          "default": "",
+                          "description": "Sentry search syntax filter, such as `level:error environment:production`. Empty matches everything.",
+                          "type": "string"
+                        },
+                        "regionUrl": {
+                          "anyOf": [
+                            {
+                              "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
+                        },
+                        "start": {
+                          "default": null,
+                          "description": "Absolute start, ISO 8601; requires end.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "title": {
+                          "anyOf": [
+                            {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null,
+                          "description": "Chart heading, such as `Checkout errors`; defaults to the aggregate. Leave out the time range: the chart shows it, and the user can change it."
+                        },
+                        "yAxis": {
+                          "description": "Aggregate to plot, such as `count()`, `p95(span.duration)`, or `count_unique(user)`.",
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "dataset",
+                        "yAxis"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "render_sentry_chart"
                   },
                   {
                     "annotations": {
@@ -61090,6 +61234,8 @@
                   "link_issue",
                   "onboarding_status_update",
                   "remove_team_from_project",
+                  "render_issue_chart",
+                  "render_sentry_chart",
                   "search_agent_conversations",
                   "search_docs",
                   "search_errors",
@@ -61425,7 +61571,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/snyk/snyk:alpine@sha256:c280d12c1cc686d140742f3355454d72fb955595034c9a36cc23e83bc29a6989",
+            "identifier": "docker.io/snyk/snyk:alpine@sha256:49242680ec80b34a7e459c7ba736527984fbe720c89cd718f8fbee63bd1dc7d3",
             "transport": {
               "type": "stdio"
             },
@@ -61450,7 +61596,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/snyk/snyk:alpine@sha256:c280d12c1cc686d140742f3355454d72fb955595034c9a36cc23e83bc29a6989": {
+              "docker.io/snyk/snyk:alpine@sha256:49242680ec80b34a7e459c7ba736527984fbe720c89cd718f8fbee63bd1dc7d3": {
                 "args": [
                   "snyk",
                   "mcp",
@@ -63354,7 +63500,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.19.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.21.0",
             "transport": {
               "type": "stdio"
             },
@@ -63371,9 +63517,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.19.0": {
+              "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.21.0": {
                 "metadata": {
-                  "last_updated": "2026-11-20T09:51:26Z",
+                  "last_updated": "2026-12-04T01:19:37Z",
                   "stars": 2612
                 },
                 "overview": "## Supabase MCP Server\n\nThe supabase MCP server connects Supabase projects to AI assistants for managing tables, fetching config, and querying data. The server enables MCP-based access to Supabase platform capabilities through the Management API, database operations, Edge Functions deployment, and branch management features, authenticated via environment variables.",
@@ -64073,6 +64219,15 @@
                       "properties": {
                         "project_id": {
                           "type": "string"
+                        },
+                        "schemas": {
+                          "description": "Database schemas to generate types for, e.g. [\"public\", \"private\"]. Defaults to [\"public\"] when omitted.",
+                          "items": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "minItems": 1,
+                          "type": "array"
                         }
                       },
                       "required": [
@@ -64090,7 +64245,7 @@
                       "readOnlyHint": true,
                       "title": "Get project advisors"
                     },
-                    "description": "Gets a list of advisory notices for the Supabase project. Use this to check for security vulnerabilities, performance improvements, or health issues. Include the remediation URL as a clickable link so that the user can reference the issue themselves. It's recommended to run this tool regularly, especially after making DDL changes to the database since it will catch things like missing RLS policies.",
+                    "description": "Planned for future deprecation in favor of get_issues; remains available. Gets a list of advisory notices for the Supabase project. Use this to check for security vulnerabilities, performance improvements, or health issues. Include the remediation URL as a clickable link so that the user can reference the issue themselves.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "additionalProperties": false,
@@ -64176,6 +64331,52 @@
                       "type": "object"
                     },
                     "name": "get_edge_function"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": true,
+                      "openWorldHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get project issues"
+                    },
+                    "description": "Gets current project issues grouped by check, with security, performance, and health check coverage. Start here when debugging or after DDL changes. IDs identify checks within this project, not persistent incidents. An unavailable check is not a clean assessment. Include docs_url as a clickable remediation link.",
+                    "inputSchema": {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "additionalProperties": false,
+                      "properties": {
+                        "project_id": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "default": "info",
+                          "description": "Minimum issue severity; each issue includes up to 20 findings, highest severity first, and affected_count gives the total",
+                          "enum": [
+                            "info",
+                            "warning",
+                            "critical"
+                          ],
+                          "type": "string"
+                        },
+                        "type": {
+                          "default": "all",
+                          "enum": [
+                            "all",
+                            "security",
+                            "performance",
+                            "health"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "project_id",
+                        "type",
+                        "severity"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "get_issues"
                   },
                   {
                     "annotations": {
@@ -64787,6 +64988,7 @@
                   "get_advisors",
                   "get_cost",
                   "get_edge_function",
+                  "get_issues",
                   "get_notebook",
                   "get_organization",
                   "get_project",
@@ -68182,7 +68384,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.18",
+            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.27",
             "transport": {
               "type": "stdio"
             }
@@ -68191,7 +68393,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.18": {
+              "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.27": {
                 "metadata": {
                   "last_updated": "2026-11-20T09:49:39Z",
                   "stars": 84011
@@ -69335,12 +69537,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-eval-bootstrap:0.6.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-eval-bootstrap:0.6.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "agent-observability/agent-observability-eval-bootstrap"
           }
         ]
@@ -69365,12 +69567,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-experiment-analyzer:0.6.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-experiment-analyzer:0.6.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "agent-observability/agent-observability-experiment-analyzer"
           }
         ]
@@ -69395,12 +69597,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-session-classify:0.6.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-session-classify:0.6.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "agent-observability/agent-observability-session-classify"
           }
         ]
@@ -69425,12 +69627,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-trace-rca:0.5.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/agent-observability-trace-rca:0.5.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "agent-observability/agent-observability-trace-rca"
           }
         ]
@@ -69518,12 +69720,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/agents-sdk:0.5.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/agents-sdk:0.5.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/agents-sdk"
           }
         ]
@@ -69578,12 +69780,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/ask-matt:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/ask-matt:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/ask-matt"
           }
         ]
@@ -69670,12 +69872,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/chdb-datastore:0.1.12"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/chdb-datastore:0.1.13"
           },
           {
             "registryType": "git",
             "url": "https://github.com/ClickHouse/agent-skills",
-            "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+            "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
             "subfolder": "skills/chdb-datastore"
           }
         ]
@@ -69701,12 +69903,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/chdb-sql:0.1.12"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/chdb-sql:0.1.13"
           },
           {
             "registryType": "git",
             "url": "https://github.com/ClickHouse/agent-skills",
-            "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+            "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
             "subfolder": "skills/chdb-sql"
           }
         ]
@@ -69852,12 +70054,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-architecture-advisor:0.1.12"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-architecture-advisor:0.1.13"
           },
           {
             "registryType": "git",
             "url": "https://github.com/ClickHouse/agent-skills",
-            "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+            "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
             "subfolder": "skills/clickhouse-architecture-advisor"
           }
         ]
@@ -69883,12 +70085,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-best-practices:0.2.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-best-practices:0.2.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/ClickHouse/agent-skills",
-            "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+            "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
             "subfolder": "skills/clickhouse-best-practices"
           }
         ]
@@ -69913,12 +70115,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-js-node-troubleshooting:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-js-node-troubleshooting:0.1.5"
           },
           {
             "registryType": "git",
             "url": "https://github.com/ClickHouse/agent-skills",
-            "ref": "1008fd74c0912e2f4819d52324af8a2fac2b74c1",
+            "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
             "subfolder": "skills/clickhouse-js-node-troubleshooting"
           }
         ]
@@ -70006,12 +70208,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/cloudflare"
           }
         ]
@@ -70037,12 +70239,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-email-service:0.5.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-email-service:0.5.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/cloudflare-email-service"
           }
         ]
@@ -70067,12 +70269,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-one:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-one:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/cloudflare-one"
           }
         ]
@@ -70097,12 +70299,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-one-migrations:0.2.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare-one-migrations:0.2.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/cloudflare-one-migrations"
           }
         ]
@@ -70191,12 +70393,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/codebase-design:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/codebase-design:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/codebase-design"
           }
         ]
@@ -70314,12 +70516,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/context7-cli:0.4.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/context7-cli:0.4.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/upstash/context7",
-            "ref": "b1e3611e32a8b1369ae526cacdf335ddfd6e5fbb",
+            "ref": "dd443f807fb8d4d54ed05ffde176b21c159530ae",
             "subfolder": "skills/context7-cli"
           }
         ]
@@ -70344,12 +70546,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/context7-mcp:0.3.8"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/context7-mcp:0.3.9"
           },
           {
             "registryType": "git",
             "url": "https://github.com/upstash/context7",
-            "ref": "b1e3611e32a8b1369ae526cacdf335ddfd6e5fbb",
+            "ref": "dd443f807fb8d4d54ed05ffde176b21c159530ae",
             "subfolder": "skills/context7-mcp"
           }
         ]
@@ -70406,12 +70608,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-apm:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-apm:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "dd-apm"
           }
         ]
@@ -70437,12 +70639,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-docs:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-docs:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "dd-docs"
           }
         ]
@@ -70589,12 +70791,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-logs:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-logs:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "dd-logs"
           }
         ]
@@ -70620,12 +70822,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-monitors:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-monitors:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "dd-monitors"
           }
         ]
@@ -70651,12 +70853,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-pup:0.7.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/dd-pup:0.7.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/datadog-labs/agent-skills",
-            "ref": "1a0cdd0fc239e1fe14d6d4e561aca767d6fecafd",
+            "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
             "subfolder": "dd-pup"
           }
         ]
@@ -70834,12 +71036,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/diagnosing-bugs:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/diagnosing-bugs:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/diagnosing-bugs"
           }
         ]
@@ -70988,12 +71190,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/domain-modeling:0.5.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/domain-modeling:0.5.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/domain-modeling"
           }
         ]
@@ -71019,12 +71221,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/durable-objects:0.4.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/durable-objects:0.4.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/durable-objects"
           }
         ]
@@ -71049,12 +71251,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elastic-k8s-investigation:0.1.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elastic-k8s-investigation:0.1.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/observability/k8s-investigation"
           }
         ]
@@ -71079,12 +71281,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elastic-sre-triage:0.1.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elastic-sre-triage:0.1.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/observability/sre-triage"
           }
         ]
@@ -71109,12 +71311,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-esql:0.2.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-esql:0.2.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/elasticsearch/elasticsearch-esql"
           }
         ]
@@ -71139,12 +71341,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-index-design:0.1.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-index-design:0.1.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/elasticsearch/elasticsearch-index-design"
           }
         ]
@@ -71169,12 +71371,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-query-optimization:0.1.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-query-optimization:0.1.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/elasticsearch/elasticsearch-query-optimization"
           }
         ]
@@ -71199,12 +71401,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-search-relevance:0.1.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-search-relevance:0.1.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/elastic/agent-skills",
-            "ref": "09d879dfe23436684e11391a5e5a74a2aedd6b04",
+            "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
             "subfolder": "skills/elasticsearch/elasticsearch-search-relevance"
           }
         ]
@@ -71379,12 +71581,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-data-fetching:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-data-fetching:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-data-fetching"
           }
         ]
@@ -71409,12 +71611,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-dev-client:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-dev-client:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-dev-client"
           }
         ]
@@ -71439,12 +71641,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-native-ui:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-native-ui:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-native-ui"
           }
         ]
@@ -71469,12 +71671,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-project-structure:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-project-structure:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-project-structure"
           }
         ]
@@ -71499,12 +71701,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-router:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-router:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-router"
           }
         ]
@@ -71529,12 +71731,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-upgrade:0.1.4"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/expo-upgrade:0.2.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/expo/skills",
-            "ref": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+            "ref": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
             "subfolder": "plugins/expo/skills/expo-upgrade"
           }
         ]
@@ -72238,12 +72440,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/git-guardrails-claude-code:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/git-guardrails-claude-code:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/misc/git-guardrails-claude-code"
           }
         ]
@@ -72268,12 +72470,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/grill-me:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/grill-me:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/grill-me"
           }
         ]
@@ -72298,12 +72500,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/grill-with-docs:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/grill-with-docs:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/grill-with-docs"
           }
         ]
@@ -72328,12 +72530,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/grilling:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/grilling:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/grilling"
           }
         ]
@@ -72358,12 +72560,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/handoff:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/handoff:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/handoff"
           }
         ]
@@ -73329,12 +73531,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/implement:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/implement:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/implement"
           }
         ]
@@ -73359,12 +73561,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/improve-codebase-architecture:0.5.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/improve-codebase-architecture:0.5.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/improve-codebase-architecture"
           }
         ]
@@ -73543,12 +73745,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/matt-pocock-code-review:0.4.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/matt-pocock-code-review:0.4.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/code-review"
           }
         ]
@@ -73783,12 +73985,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/migrate-to-shoehorn:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/migrate-to-shoehorn:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/misc/migrate-to-shoehorn"
           }
         ]
@@ -73813,12 +74015,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-atlas-stream-processing:0.6.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-atlas-stream-processing:0.7.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-atlas-stream-processing"
           }
         ]
@@ -73844,12 +74046,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-connection:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-connection:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-connection"
           }
         ]
@@ -73875,12 +74077,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-mcp-setup:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-mcp-setup:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-mcp-setup"
           }
         ]
@@ -73913,12 +74115,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-natural-language-querying:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-natural-language-querying:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-natural-language-querying"
           }
         ]
@@ -73944,12 +74146,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-query-optimizer:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-query-optimizer:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-query-optimizer"
           }
         ]
@@ -73975,12 +74177,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-schema-design:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-schema-design:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-schema-design"
           }
         ]
@@ -74006,12 +74208,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-search-and-ai:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-search-and-ai:0.8.0"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mongodb/agent-skills",
-            "ref": "b021341da88746ce2ebe8e89a58eed12bd73257e",
+            "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
             "subfolder": "skills/mongodb-search-and-ai"
           }
         ]
@@ -74036,12 +74238,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/neon:0.1.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/neon:0.1.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/neondatabase/agent-skills",
-            "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+            "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
             "subfolder": "skills/neon"
           }
         ]
@@ -74066,12 +74268,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-ai-gateway:0.1.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-ai-gateway:0.1.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/neondatabase/agent-skills",
-            "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+            "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
             "subfolder": "skills/neon-ai-gateway"
           }
         ]
@@ -74096,12 +74298,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-auth:0.1.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-auth:0.1.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/neondatabase/agent-skills",
-            "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+            "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
             "subfolder": "skills/neon-auth"
           }
         ]
@@ -74126,12 +74328,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-object-storage:0.1.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-object-storage:0.1.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/neondatabase/agent-skills",
-            "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+            "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
             "subfolder": "skills/neon-object-storage"
           }
         ]
@@ -74157,12 +74359,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-postgres:0.1.14"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/neon-postgres:0.1.15"
           },
           {
             "registryType": "git",
             "url": "https://github.com/neondatabase/agent-skills",
-            "ref": "2b0e2b6f56d2b41c5363049e30e6ab72aa260cce",
+            "ref": "d3601d9e1f9398b96a1ee25047bafba5f04199eb",
             "subfolder": "skills/neon-postgres"
           }
         ]
@@ -74248,12 +74450,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-adoption:0.6.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-adoption:0.6.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/vercel/next.js",
-            "ref": "9f632df7a7a15d832a1f4924da5a13ab3479b732",
+            "ref": "14884b3cbe697d0f2b7fbe63033913974d771ea5",
             "subfolder": "skills/next-cache-components-adoption"
           }
         ]
@@ -74278,12 +74480,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-optimizer:0.7.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-optimizer:0.7.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/vercel/next.js",
-            "ref": "9f632df7a7a15d832a1f4924da5a13ab3479b732",
+            "ref": "14884b3cbe697d0f2b7fbe63033913974d771ea5",
             "subfolder": "skills/next-cache-components-optimizer"
           }
         ]
@@ -74308,12 +74510,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/next-dev-loop:0.6.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/next-dev-loop:0.6.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/vercel/next.js",
-            "ref": "9f632df7a7a15d832a1f4924da5a13ab3479b732",
+            "ref": "14884b3cbe697d0f2b7fbe63033913974d771ea5",
             "subfolder": "skills/next-dev-loop"
           }
         ]
@@ -74338,12 +74540,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/next-partial-prefetching-adoption:0.6.0"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/next-partial-prefetching-adoption:0.6.1"
           },
           {
             "registryType": "git",
             "url": "https://github.com/vercel/next.js",
-            "ref": "9f632df7a7a15d832a1f4924da5a13ab3479b732",
+            "ref": "14884b3cbe697d0f2b7fbe63033913974d771ea5",
             "subfolder": "skills/next-partial-prefetching-adoption"
           }
         ]
@@ -74799,12 +75001,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/prototype:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/prototype:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/prototype"
           }
         ]
@@ -75015,12 +75217,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/research:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/research:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/research"
           }
         ]
@@ -75075,12 +75277,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-migrate-to-next:0.2.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-migrate-to-next:0.2.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/sandbox-migrate-to-next"
           }
         ]
@@ -75105,12 +75307,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-next:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-next:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/sandbox-next"
           }
         ]
@@ -75166,12 +75368,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-stable:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-stable:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/sandbox-stable"
           }
         ]
@@ -75227,12 +75429,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/scaffold-exercises:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/scaffold-exercises:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/misc/scaffold-exercises"
           }
         ]
@@ -75381,12 +75583,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/setup-matt-pocock-skills:0.6.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/setup-matt-pocock-skills:0.6.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/setup-matt-pocock-skills"
           }
         ]
@@ -75411,12 +75613,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/setup-pre-commit:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/setup-pre-commit:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/misc/setup-pre-commit"
           }
         ]
@@ -75964,12 +76166,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/tdd:0.5.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/tdd:0.5.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/tdd"
           }
         ]
@@ -75994,12 +76196,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/teach:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/teach:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/teach"
           }
         ]
@@ -76024,12 +76226,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/to-questionnaire:0.3.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/to-questionnaire:0.3.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/to-questionnaire"
           }
         ]
@@ -76054,12 +76256,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/to-spec:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/to-spec:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/to-spec"
           }
         ]
@@ -76084,12 +76286,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/to-tickets:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/to-tickets:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/to-tickets"
           }
         ]
@@ -76176,12 +76378,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/triage:0.5.5"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/triage:0.5.6"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/triage"
           }
         ]
@@ -76206,12 +76408,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/turnstile-spin:0.2.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/turnstile-spin:0.2.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/turnstile-spin"
           }
         ]
@@ -76510,12 +76712,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/wait-what:0.2.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/wait-what:0.2.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/wait-what"
           }
         ]
@@ -76540,12 +76742,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/wayfinder:0.4.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/wayfinder:0.4.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/wayfinder"
           }
         ]
@@ -76571,12 +76773,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/weaviate/agent-skills",
-            "ref": "111248bd20565122bfc3d03c7ba3ad3c00b044b4",
+            "ref": "85ce1de6659e1b865b71593137a8b3a26137b04b",
             "subfolder": "skills/weaviate"
           }
         ]
@@ -76602,12 +76804,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate-cookbooks:0.1.3"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate-cookbooks:0.1.4"
           },
           {
             "registryType": "git",
             "url": "https://github.com/weaviate/agent-skills",
-            "ref": "111248bd20565122bfc3d03c7ba3ad3c00b044b4",
+            "ref": "85ce1de6659e1b865b71593137a8b3a26137b04b",
             "subfolder": "skills/weaviate-cookbooks"
           }
         ]
@@ -76633,12 +76835,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/web-perf:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/web-perf:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/web-perf"
           }
         ]
@@ -76663,12 +76865,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/wizard:0.3.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/wizard:0.3.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/engineering/wizard"
           }
         ]
@@ -76694,12 +76896,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/workers-best-practices:0.3.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/workers-best-practices:0.3.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/workers-best-practices"
           }
         ]
@@ -76725,12 +76927,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/wrangler:0.4.1"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/wrangler:0.4.2"
           },
           {
             "registryType": "git",
             "url": "https://github.com/cloudflare/skills",
-            "ref": "5108325ecceabc899c761e07aa617b09c02445ee",
+            "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
             "subfolder": "skills/wrangler"
           }
         ]
@@ -76785,12 +76987,12 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/skills/writing-for-agents:0.3.6"
+            "identifier": "ghcr.io/stacklok/dockyard/skills/writing-for-agents:0.3.7"
           },
           {
             "registryType": "git",
             "url": "https://github.com/mattpocock/skills",
-            "ref": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+            "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
             "subfolder": "skills/productivity/writing-for-agents"
           }
         ]
