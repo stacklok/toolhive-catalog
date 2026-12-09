@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tkachenko/andro-mcp",
+  "description": "Read-only search and analysis of the Google Play Android app catalog: apps, category top charts and developer rankings.",
+  "title": "andro-mcp",
+  "repository": {
+    "url": "https://github.com/androio/andro-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.andro.io/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.andro.io/mcp": {
+          "tier": "Community",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "android",
+            "google-play",
+            "app-catalog",
+            "search"
+          ],
+          "tools": [
+            "search_apps",
+            "get_app",
+            "list_categories",
+            "get_category_apps",
+            "get_top_developers",
+            "get_developer"
+          ]
+        }
+      }
+    }
+  }
+}
