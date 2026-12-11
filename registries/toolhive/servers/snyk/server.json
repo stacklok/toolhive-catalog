@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "docker.io/snyk/snyk:alpine@sha256:49242680ec80b34a7e459c7ba736527984fbe720c89cd718f8fbee63bd1dc7d3": {
+        "docker.io/snyk/snyk:alpine@sha256:ac78bda67afdfd4965adf4bf35ef408d75d9c8950627216f7823cd0ae679a778": {
           "args": [
             "snyk",
             "mcp",
@@ -798,7 +798,7 @@
           "name": "SNYK_API"
         }
       ],
-      "identifier": "docker.io/snyk/snyk:alpine@sha256:49242680ec80b34a7e459c7ba736527984fbe720c89cd718f8fbee63bd1dc7d3",
+      "identifier": "docker.io/snyk/snyk:alpine@sha256:ac78bda67afdfd4965adf4bf35ef408d75d9c8950627216f7823cd0ae679a778",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
