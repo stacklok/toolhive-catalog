@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/nirmata/kyverno-mcp:v0.2.2": {
           "metadata": {
-            "last_updated": "2026-06-26T21:53:05Z",
+            "last_updated": "2026-12-11T02:20:26Z",
             "stars": 19
           },
           "overview": "## Kyverno MCP Server\n\nThe kyverno MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Kyverno, the Kubernetes-native policy engine. It facilitates AI-driven workflows for inspecting policies, validating resources, analyzing policy outcomes, and reasoning about compliance. The server is especially useful for platform engineering, security, and compliance workflows where understanding policy enforcement decisions is critical. Key capabilities include policy visibility, compliance analysis, security governance insight, troubleshooting support, and platform decision support.",
