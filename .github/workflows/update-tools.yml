@@ -183,7 +183,7 @@ jobs:
       - name: Install ToolHive
         uses: StacklokLabs/toolhive-actions/install@2a20e956503d8878c219b2d2b7d91bdf89d731b4 # v0.0.9
         with:
-          version: 'v0.74.0'
+          version: 'v0.78.1'
 
       - name: Build catalog
         run: |
