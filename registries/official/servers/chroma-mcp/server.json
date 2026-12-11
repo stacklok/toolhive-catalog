@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/uvx/chroma-mcp:0.2.6": {
           "metadata": {
-            "last_updated": "2026-06-26T21:53:58Z",
-            "stars": 534
+            "last_updated": "2026-12-11T23:30:04Z",
+            "stars": 605
           },
           "overview": "## Chroma MCP Server\n\nThe chroma-mcp server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Chroma, an open-source vector database designed for embeddings and similarity search. It allows AI workflows to store, retrieve, and query vector embeddings alongside metadata, making it easy to build retrieval-augmented generation (RAG), semantic search, and memory-driven applications without custom database integration. It's particularly valuable for AI systems that need long-term memory, document retrieval, or semantic similarity capabilities as part of their reasoning loop.",
           "permissions": {

@@ -9,7 +9,7 @@
             "homepage": "https://docs.box.com/en/box-mcp/about-box-mcp-server"
           },
           "metadata": {
-            "last_updated": "2026-07-17T03:11:26Z"
+            "last_updated": "2026-12-11T23:30:04Z"
           },
           "overview": "## Box (Remote)\n\nThe box-remote MCP server is Box's official hosted Model Context Protocol server, letting AI assistants and agents work with Box content without running a local MCP process. It provides secure, permission-aware access through OAuth, so users sign in with their Box credentials and the server respects existing access controls. Capabilities span searching files and folders, reading and managing content, setting metadata, managing collaborations and shared links, organizing Box Hubs, querying and extracting data with Box AI, and generating documents from Box Doc Gen templates. Administrators enable access and configure scopes for supported AI platforms in the Box Admin Console.",
           "status": "Active",

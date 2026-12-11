@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "docker.io/mcp/firecrawl:latest": {
           "metadata": {
-            "last_updated": "2026-06-26T21:53:43Z",
-            "stars": 6109
+            "last_updated": "2026-12-11T23:30:04Z",
+            "stars": 8044
           },
           "overview": "## Firecrawl MCP Server\n\nThe firecrawl-mcp-server is a Model Context Protocol (MCP) server that enables AI assistants to crawl, scrape, and extract content from websites at scale using Firecrawl. This tool transforms entire websites — including documentation, blogs, and knowledge bases — into clean, structured, machine-readable data without requiring custom crawlers. It is particularly suited for research, content ingestion, documentation analysis, and RAG workflows needing high-quality web content.",
           "permissions": {

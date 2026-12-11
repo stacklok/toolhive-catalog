@@ -9,8 +9,8 @@
             "0.0.0.0"
           ],
           "metadata": {
-            "last_updated": "2026-08-07T03:07:37Z",
-            "stars": 16127
+            "last_updated": "2026-12-11T23:30:07Z",
+            "stars": 17204
           },
           "overview": "## Database Toolbox MCP Server\n\nThe database-toolbox-mcp-server is a Model Context Protocol (MCP) server that provides AI assistants with a unified, database-agnostic interface for interacting with multiple relational databases. It exposes common database operations as standardized MCP tools, allowing AI-driven workflows to query data, inspect schemas, and manage connections across different database engines without bespoke integrations for each one. This server is especially useful for data analysis, reporting, debugging, and operational workflows that span multiple databases.",
           "permissions": {

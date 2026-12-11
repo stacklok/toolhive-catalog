@@ -8,8 +8,8 @@
             "--tools=all"
           ],
           "metadata": {
-            "last_updated": "2026-07-17T03:11:27Z",
-            "stars": 1682
+            "last_updated": "2026-12-11T23:30:05Z",
+            "stars": 2133
           },
           "overview": "## Stripe MCP Server\n\nThe stripe MCP server allows you to integrate with Stripe APIs through the Stripe Agent Toolkit. The server facilitates payment processing and customer management through several functional areas: payment operations, subscription handling, invoice management, and refund processing. It provides official Stripe Agent Toolkit integration with comprehensive API coverage for payment, customer, and subscription operations.",
           "permissions": {

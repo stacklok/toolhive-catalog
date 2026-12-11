@@ -10,8 +10,8 @@
             "license": "Apache-2.0"
           },
           "metadata": {
-            "last_updated": "2026-07-17T03:11:26Z",
-            "stars": 51
+            "last_updated": "2026-12-11T23:30:05Z",
+            "stars": 83
           },
           "overview": "## Okta MCP Server\n\nThe Okta MCP Server is Okta's official Model Context Protocol server, giving AI assistants and agents natural-language access to Okta's identity and access management platform. It exposes tools for managing users, groups, applications, authentication and access policies, and device assurance, alongside org configuration such as branding, custom sign-in and error pages, email templates, and custom/email domains, plus read access to system logs for auditing. Tools are dynamically enabled or hidden at startup based on the OAuth scopes granted to the configured Okta application, so the model only ever sees operations it's authorized to perform. Authentication uses OAuth 2.0, either an interactive device-authorization flow or Private Key JWT for browserless, server-to-server use.",
           "permissions": {

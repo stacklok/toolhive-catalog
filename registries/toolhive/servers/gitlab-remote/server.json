@@ -9,7 +9,7 @@
             "homepage": "https://gitlab.com/"
           },
           "metadata": {
-            "last_updated": "2026-07-31T20:52:33Z"
+            "last_updated": "2026-12-11T23:30:06Z"
           },
           "overview": "## GitLab MCP Server\n\nThe official hosted GitLab MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with GitLab projects and resources through a structured, AI-friendly interface. It allows AI-driven workflows to work with repositories, issues, merge requests, and project metadata without switching tools or manually navigating the GitLab UI. It is ideal for development, code review, CI/CD visibility, and project management workflows that rely on GitLab as the system of record.",
           "status": "Active",

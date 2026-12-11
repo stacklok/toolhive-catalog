@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "public.ecr.aws/awslabs-mcp/awslabs/aws-api-mcp-server:1.6.1": {
           "metadata": {
-            "last_updated": "2026-07-24T02:54:33Z",
-            "stars": 8859
+            "last_updated": "2026-12-11T23:30:06Z",
+            "stars": 10020
           },
           "overview": "## AWS API MCP Server\n\nThe aws-api MCP server is an MCP (Model Context Protocol) server that enables AI assistants and agents to interact directly and securely with AWS services and APIs through a standardized, protocol-driven interface. It acts as a bridge between your MCP-compatible AI workflows and the breadth of AWS's cloud API surface, allowing natural-language-orchestrated tasks — from exploring resources to managing infrastructure — without manual API coding.",
           "permissions": {
