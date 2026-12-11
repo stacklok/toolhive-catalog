@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0": {
+        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.16.0": {
           "metadata": {
-            "last_updated": "2026-12-04T01:09:06Z",
+            "last_updated": "2026-12-11T16:47:45Z",
             "stars": 34184
           },
           "overview": "## Chrome DevTools MCP Server\n\nThe chrome-devtools-mcp server is a Model Context Protocol (MCP) server that lets AI assistants interact directly with Chrome DevTools via the Chrome DevTools Protocol (CDP). It enables AI-driven workflows to inspect pages, observe network activity, debug JavaScript, analyze performance, and audit rendering behavior — all from within an MCP-compatible assistant, without manually opening DevTools. This server is ideal for frontend debugging, performance analysis, web automation diagnostics, and assisted web development.",
@@ -447,6 +447,38 @@
             {
               "annotations": {
                 "idempotentHint": false,
+                "readOnlyHint": true
+              },
+              "description": "Retrieve user comments from the DevTools window for the page. If no comment is pending, waits up to `timeout` ms for the user to send one, then returns. Call it again to keep waiting.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "includeTransmitted": {
+                    "description": "Also return open comment threads that an earlier call already returned. Threads returned again have \"Previously delivered: true\". Resolved threads are never returned. When such threads exist, the call returns immediately without waiting. Do not set it while polling for new comments.",
+                    "type": "boolean"
+                  },
+                  "pageId": {
+                    "description": "Targets a specific page by ID.",
+                    "type": "number"
+                  },
+                  "timeout": {
+                    "description": "Maximum time in milliseconds to wait for a new comment when none is pending. Defaults to 10000, maximum 30000. Set to 0 to return immediately without waiting.",
+                    "maximum": 30000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "pageId"
+                ],
+                "type": "object"
+              },
+              "name": "get_devtools_comments"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
                 "readOnlyHint": false
               },
               "description": "Gets a network request by an optional reqid, if omitted returns the currently selected request in the DevTools Network panel. Useful for inspecting request headers (including 'Cookie') and response headers (including 'Set-Cookie' and directives).",
@@ -841,6 +873,28 @@
                 "idempotentHint": false,
                 "readOnlyHint": true
               },
+              "description": "Open a DevTools window for the selected page.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "pageId": {
+                    "description": "Targets a specific page by ID.",
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "pageId"
+                ],
+                "type": "object"
+              },
+              "name": "open_devtools"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true
+              },
               "description": "Provides more detailed information on a specific Performance Insight of an insight set that was highlighted in the results of a trace recording.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1000,6 +1054,71 @@
                 "type": "object"
               },
               "name": "resize_page"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": false
+              },
+              "description": "Append an agent reply to a DevTools comment thread and mark it as resolved.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "pageId": {
+                    "description": "Targets a specific page by ID.",
+                    "type": "number"
+                  },
+                  "replyText": {
+                    "description": "Optional reply explanation from the AI agent to append to the resolved comment thread.",
+                    "type": "string"
+                  },
+                  "threadId": {
+                    "description": "The unique identifier of the comment thread to resolve (e.g. \"comment-1\").",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pageId",
+                  "threadId"
+                ],
+                "type": "object"
+              },
+              "name": "resolve_devtools_comment"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true
+              },
+              "description": "Navigate DevTools to a specified panel and highlight a target DOM node or network request. The parameters uid and reqid are mutually exclusive.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "pageId": {
+                    "description": "Targets a specific page by ID.",
+                    "type": "number"
+                  },
+                  "panelName": {
+                    "description": "The target DevTools panel (e.g. \"elements\", \"network\", \"sources\", \"console\").",
+                    "type": "string"
+                  },
+                  "reqid": {
+                    "description": "Optional network request ID to reveal in the Network panel.",
+                    "type": "number"
+                  },
+                  "uid": {
+                    "description": "Optional snapshot element UID to reveal in the Elements panel.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pageId"
+                ],
+                "type": "object"
+              },
+              "name": "reveal_in_devtools"
             },
             {
               "annotations": {
@@ -1204,6 +1323,11 @@
                     "description": "Targets a specific page by ID.",
                     "type": "number"
                   },
+                  "selector": {
+                    "description": "Return the accessibility subtree of the first main-frame element matching a Puppeteer selector (CSS, ::-p-text, ::-p-xpath, or \u003e\u003e\u003e). Omit for the whole page. Returns an error if the element or its accessibility content is missing.",
+                    "minLength": 1,
+                    "type": "string"
+                  },
                   "verbose": {
                     "description": "Whether to include all possible information available in the full a11y tree. Default is false.",
                     "type": "boolean"
@@ -1340,6 +1464,7 @@
             "fill_form",
             "get_console_message",
             "get_css_styles",
+            "get_devtools_comments",
             "get_network_request",
             "handle_dialog",
             "hover",
@@ -1349,11 +1474,14 @@
             "list_pages",
             "navigate_page",
             "new_page",
+            "open_devtools",
             "performance_analyze_insight",
             "performance_start_trace",
             "performance_stop_trace",
             "press_key",
             "resize_page",
+            "resolve_devtools_comment",
+            "reveal_in_devtools",
             "screencast_start",
             "screencast_stop",
             "select_page",
@@ -1382,7 +1510,7 @@
   "name": "io.github.stacklok/chrome-devtools-mcp",
   "packages": [
     {
-      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.14.0",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.16.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
