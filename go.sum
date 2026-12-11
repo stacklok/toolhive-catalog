@@ -221,8 +221,8 @@ github.com/mitchellh/mapstructure v1.5.0 h1:jeMsZIYE/09sWLaz43PL7Gy6RuMjD2eJVyua
 github.com/mitchellh/mapstructure v1.5.0/go.mod h1:bFUtVrKA4DC2yAKiSyO/QUcy7e+RRV2QTWOzhPopBRo=
 github.com/modelcontextprotocol/go-sdk v1.9.1 h1:rNIV7/c0NLIZpknHmxmdQsl8APoJOUpH/L+vf0NChvI=
 github.com/modelcontextprotocol/go-sdk v1.9.1/go.mod h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=
-github.com/modelcontextprotocol/registry v1.8.25 h1:HripOv+i2HgqTP5CTXTWwexDhlKF8PnKf+pnYMpi8pI=
-github.com/modelcontextprotocol/registry v1.8.25/go.mod h1:NPkextTq0VpPkSUk5iGM1prhwDEoDEnXYDWHa1MVBxI=
+github.com/modelcontextprotocol/registry v1.8.26 h1:pSrOFbsUQ83fNHw6K4CaDnlSBU/Ur0NcXGVWHThwrk0=
+github.com/modelcontextprotocol/registry v1.8.26/go.mod h1:NPkextTq0VpPkSUk5iGM1prhwDEoDEnXYDWHa1MVBxI=
 github.com/natefinch/atomic v1.0.1 h1:ZPYKxkqQOx3KZ+RsbnP/YsgvxWQPGxjC0oBt2AhwV0A=
 github.com/natefinch/atomic v1.0.1/go.mod h1:N/D/ELrljoqDyT3rZrsUmtsuzvHkeB/wWjHV22AZRbM=
 github.com/oklog/ulid/v2 v2.1.2 h1:IEclFb9JNvzYA6MW2SCxbLzcHTVsfqm3PrqGQJH5zec=
