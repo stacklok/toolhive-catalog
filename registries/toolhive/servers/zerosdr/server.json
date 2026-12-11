@@ -1,0 +1,107 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.zerosdr.ai/": {
+          "custom_metadata": {
+            "author": "New Odyssey Ltd",
+            "homepage": "https://zerosdr.ai",
+            "license": "MIT"
+          },
+          "metadata": {
+            "last_updated": "2026-12-11T13:10:59Z"
+          },
+          "overview": "## ZeroSDR\n\nZeroSDR's first-party hosted MCP server lets teams review saved outbound offers, research companies and buying signals, and prepare campaign drafts. Use workspace OAuth with dynamic client registration. Choose **Reading only** to review offers and workspace data. Campaign launches require approval in ZeroSDR. The [public README](https://github.com/NewOdysseyConsulting/zerosdr-mcp#business-contact-data-and-opt-outs) explains data sources, lawful basis, unsubscribe and removal requests.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "oauth",
+            "sales",
+            "research",
+            "marketing"
+          ],
+          "tier": "Official",
+          "tools": [
+            "list_offers",
+            "create_offer",
+            "get_offer",
+            "discuss_offer",
+            "measure_offer",
+            "get_assessment",
+            "list_assessments",
+            "list_lead_search",
+            "search_leads",
+            "search_companies",
+            "search_signals",
+            "lookup_company",
+            "get_company_signals",
+            "save_search_as_icp",
+            "stop_saved_search",
+            "list_campaigns",
+            "get_campaign",
+            "preview_campaign_copy",
+            "get_sending_plan",
+            "get_sending_capacity",
+            "get_outcomes",
+            "get_credits",
+            "get_onboarding",
+            "list_replies",
+            "list_deals",
+            "list_meetings",
+            "list_business_facts",
+            "list_suppressions",
+            "get_lead_list",
+            "create_lead_list",
+            "add_to_lead_list",
+            "add_suppressions",
+            "create_campaign_draft",
+            "pause_campaign",
+            "set_campaign_budget",
+            "set_campaign_schedule",
+            "edit_campaign_copy",
+            "update_deal",
+            "update_meeting_outcome",
+            "request_copy_approval",
+            "request_campaign_launch",
+            "request_reply_send",
+            "generate_campaign_copy",
+            "draft_reply",
+            "save_business_fact",
+            "get_verified_lead_supply"
+          ],
+          "oauth_config": {
+            "issuer": "https://mcp.zerosdr.ai/",
+            "resource": "https://mcp.zerosdr.ai/",
+            "scopes": [
+              "offers:read",
+              "operations:read"
+            ],
+            "use_pkce": true
+          }
+        }
+      }
+    }
+  },
+  "description": "Research companies, review outbound offers, and prepare campaign drafts in ZeroSDR.",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "src": "https://raw.githubusercontent.com/NewOdysseyConsulting/zerosdr-mcp/main/assets/zerosdr.png"
+    }
+  ],
+  "name": "ai.zerosdr/zerosdr",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.zerosdr.ai/"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/NewOdysseyConsulting/zerosdr-mcp"
+  },
+  "title": "ZeroSDR",
+  "version": "1.1.0",
+  "websiteUrl": "https://zerosdr.ai"
+}
