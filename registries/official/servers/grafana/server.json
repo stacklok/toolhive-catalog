@@ -9,7 +9,7 @@
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-12-04T01:03:33Z",
+            "last_updated": "2026-12-11T03:59:46Z",
             "stars": 3239
           },
           "overview": "## Grafana MCP Server\n\nThe grafana MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Grafana dashboards, data sources, and observability resources through a structured, AI-friendly interface. It allows AI-driven workflows to explore metrics, logs, alerts, and dashboards without switching tools or manually navigating the Grafana UI. This server is ideal for observability, incident response, performance analysis, and operational workflows where real-time telemetry and monitoring context are essential.\n\n**Note:** the upstream container's entrypoint defaults to the SSE transport, so this entry passes `--transport stdio` via its registry args to force stdio mode. If you run this server with your own custom arguments (`thv run ... -- \u003cyour args\u003e`), those arguments replace the registry defaults, so be sure to include `--transport stdio` yourself or the server will silently fall back to SSE.",
@@ -1372,6 +1372,36 @@
                 "type": "object"
               },
               "name": "get_assertions"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
+                "title": "Get chart options"
+              },
+              "description": "List the options of one chart: the paths that options and fieldConfig of query_datasource take. Look them up when needed.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "advanced": {
+                    "default": false,
+                    "description": "Also list the advanced options.",
+                    "type": "boolean"
+                  },
+                  "type": {
+                    "description": "A chart type of query_datasource.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "type": "object"
+              },
+              "name": "get_chart_options"
             },
             {
               "annotations": {
@@ -3191,10 +3221,10 @@
             },
             {
               "annotations": {
-                "destructiveHint": false,
+                "destructiveHint": true,
                 "idempotentHint": true,
                 "openWorldHint": false,
-                "readOnlyHint": true,
+                "readOnlyHint": false,
                 "title": "Show Grafana App"
               },
               "description": "Run a query tool and display its result in the interactive Grafana App. Use for an explicit visualization request; call the query tool directly for analysis. Supply the selected tool's inputs in arguments. The view is derived from the returned data.",
@@ -3274,16 +3304,21 @@
                         ],
                         "title": "get_tempo_trace",
                         "type": "object"
+                      },
+                      {
+                        "title": "query_datasource",
+                        "type": "object"
                       }
                     ],
                     "description": "Inputs for the selected query tool: the schema whose title is toolName",
                     "type": "object"
                   },
                   "toolName": {
-                    "description": "The query tool whose result to display",
+                    "description": "The query tool whose result to display. Grafana Beyond is query_datasource: it charts a query of any data source. Call it once with empty arguments to get its schema.",
                     "enum": [
                       "query_prometheus",
-                      "get_tempo_trace"
+                      "get_tempo_trace",
+                      "query_datasource"
                     ],
                     "type": "string"
                   }
@@ -3295,6 +3330,64 @@
                 "type": "object"
               },
               "name": "render_grafana_app"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": false,
+                "readOnlyHint": false,
+                "title": "Save a chart to a dashboard or notebook"
+              },
+              "description": "Save a chart of the Grafana App to a Grafana dashboard or notebook as a new panel.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "chart": {
+                    "properties": {
+                      "type": {
+                        "description": "The chart, as the type of query_datasource.",
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ],
+                    "type": "object"
+                  },
+                  "dashboardUid": {
+                    "description": "UID of the dashboard that gets the panel. Not with title.",
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "folderUid": {
+                    "description": "Optional UID of the folder of the new dashboard. With none, the root folder. Needs title.",
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "notebookTitle": {
+                    "description": "Title of a new notebook that gets the chart. Not with another target.",
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "notebookUid": {
+                    "description": "UID of the notebook that gets the chart at its end. Not with another target.",
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "description": "Title of a new dashboard that gets the panel. Not with dashboardUid.",
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "chart"
+                ],
+                "type": "object"
+              },
+              "name": "save_chart"
             },
             {
               "annotations": {
@@ -3595,7 +3688,7 @@
                 "readOnlyHint": false,
                 "title": "Create or update dashboard"
               },
-              "description": "Create or update a dashboard. Returns the saved dashboard UID and dashboard link in the 'url' field, using the instance public URL when available. Two modes: (1) Full JSON — provide 'dashboard' for new dashboards or complete replacements. (2) Patch — provide 'uid' + 'operations' to make targeted changes to an existing dashboard. One of these two modes is required; 'folderUid', 'message', and 'overwrite' are supplementary and do nothing on their own. Dashboard authoring guidance: if a saved query must support one, many, or All values from a multi-select variable inside a regex expression or matcher, save '${var:regex}' rather than plain '$var'. Saved dashboard annotation queries/definitions live in dashboard JSON under 'annotations.list'; annotation events are stored separately and are not part of the dashboard JSON. For stat panels over the current dashboard range, make the query return the range-level result the stat should display; panel-side reduction only reduces returned series and does not compute peak-over-range or ratio-of-peaks semantics for you. Patch operations support JSONPaths like '$.panels[0].targets[0].expr', '$.panels[1].title', '$.panels[2].targets[0].datasource', '$.templating.list/-', and '$.annotations.list/-'. Append to arrays with '/- ' syntax: '$.panels/- '. Remove by index: {\"op\": \"remove\", \"path\": \"$.panels[2]\"}. Multiple removes on the same array are automatically reordered to avoid index-shifting issues. Note: only numeric array indices are supported in patch paths; filter expressions like [?(@.id==2)] and wildcards like [*] are not supported. Schema: prefer v2 for new dashboards; if this Grafana lacks v2 the save fails saying so, then send v1. Keep an existing dashboard in its stored schema (indicated by 'isV2'/'apiVersion' on the fetched dashboard). A body with top-level 'elements'/'layout' is saved as v2. Send list fields as [] when empty; the server fills links, tags, variables and each panel's links and transformations if omitted. Minimal v2 body: {\"title\":\"T\",\"timeSettings\":{\"from\":\"now-6h\",\"to\":\"now\"},\"variables\":[],\"links\":[],\"elements\":{\"p1\":{\"kind\":\"Panel\",\"spec\":{\"id\":1,\"title\":\"Up\",\"vizConfig\":{\"kind\":\"VizConfig\",\"group\":\"timeseries\",\"spec\":{}},\"data\":{\"kind\":\"QueryGroup\",\"spec\":{\"queries\":[{\"kind\":\"PanelQuery\",\"spec\":{\"refId\":\"A\",\"query\":{\"kind\":\"DataQuery\",\"group\":\"prometheus\",\"datasource\":{\"name\":\"\u003cds uid\u003e\"},\"spec\":{\"expr\":\"up\"}}}}],\"transformations\":[]}}}}},\"layout\":{\"kind\":\"GridLayout\",\"spec\":{\"items\":[{\"kind\":\"GridLayoutItem\",\"spec\":{\"x\":0,\"y\":0,\"width\":24,\"height\":8,\"element\":{\"kind\":\"ElementReference\",\"name\":\"p1\"}}}]}}}. For tabs, layout is {\"kind\":\"TabsLayout\",\"spec\":{\"tabs\":[{\"kind\":\"TabsLayoutTab\",\"spec\":{\"title\":\"A\",\"layout\":\u003cGridLayout\u003e}}]}}.",
+              "description": "Create or update a dashboard. Returns the saved dashboard UID and dashboard link in the 'url' field, using the instance public URL when available. Two modes: (1) Full JSON — provide 'dashboard' for new dashboards or complete replacements. (2) Patch — provide 'uid' + 'operations' to make targeted changes to an existing dashboard. One of these two modes is required; 'folderUid', 'message', and 'overwrite' are supplementary and do nothing on their own. Dashboard authoring guidance: if a saved query must support one, many, or All values from a multi-select variable inside a regex expression or matcher, save '${var:regex}' rather than plain '$var'. Saved dashboard annotation queries/definitions live in dashboard JSON under 'annotations.list'; annotation events are stored separately and are not part of the dashboard JSON. For stat panels over the current dashboard range, make the query return the range-level result the stat should display; panel-side reduction only reduces returned series and does not compute peak-over-range or ratio-of-peaks semantics for you. Patch operations support JSONPaths like '$.panels[0].targets[0].expr', '$.panels[1].title', '$.panels[2].targets[0].datasource', '$.templating.list/-', and '$.annotations.list/-'. Append to arrays with '/- ' syntax: '$.panels/- '. Remove by index: {\"op\": \"remove\", \"path\": \"$.panels[2]\"}. Multiple removes on the same array are automatically reordered to avoid index-shifting issues. Git Sync: a dashboard in a repository-managed folder is saved by committing its file to the repository (pass 'ref' to commit to a review branch instead of the configured branch). A dashboard that already exists outside the repository cannot be saved into such a folder until it is deleted. Note: only numeric array indices are supported in patch paths; filter expressions like [?(@.id==2)] and wildcards like [*] are not supported. Schema: prefer v2 for new dashboards; if this Grafana lacks v2 the save fails saying so, then send v1. Keep an existing dashboard in its stored schema (indicated by 'isV2'/'apiVersion' on the fetched dashboard). A body with top-level 'elements'/'layout' is saved as v2. Send list fields as [] when empty; the server fills links, tags, variables and each panel's links and transformations if omitted. Minimal v2 body: {\"title\":\"T\",\"timeSettings\":{\"from\":\"now-6h\",\"to\":\"now\"},\"variables\":[],\"links\":[],\"elements\":{\"p1\":{\"kind\":\"Panel\",\"spec\":{\"id\":1,\"title\":\"Up\",\"vizConfig\":{\"kind\":\"VizConfig\",\"group\":\"timeseries\",\"spec\":{}},\"data\":{\"kind\":\"QueryGroup\",\"spec\":{\"queries\":[{\"kind\":\"PanelQuery\",\"spec\":{\"refId\":\"A\",\"query\":{\"kind\":\"DataQuery\",\"group\":\"prometheus\",\"datasource\":{\"name\":\"\u003cds uid\u003e\"},\"spec\":{\"expr\":\"up\"}}}}],\"transformations\":[]}}}}},\"layout\":{\"kind\":\"GridLayout\",\"spec\":{\"items\":[{\"kind\":\"GridLayoutItem\",\"spec\":{\"x\":0,\"y\":0,\"width\":24,\"height\":8,\"element\":{\"kind\":\"ElementReference\",\"name\":\"p1\"}}}]}}}. For tabs, layout is {\"kind\":\"TabsLayout\",\"spec\":{\"tabs\":[{\"kind\":\"TabsLayoutTab\",\"spec\":{\"title\":\"A\",\"layout\":\u003cGridLayout\u003e}}]}}.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -3647,6 +3740,10 @@
                   "overwrite": {
                     "description": "Overwrite the dashboard if it exists. Otherwise create one",
                     "type": "boolean"
+                  },
+                  "ref": {
+                    "description": "Git Sync only: branch to commit a repository-managed dashboard to. Omit to commit to the repository's configured branch, which Grafana applies at once. A new branch name opens a branch to review and merge.",
+                    "type": "string"
                   },
                   "uid": {
                     "description": "UID of existing dashboard to update. Must be used together with 'operations'. Providing 'uid' without 'operations' will fail.",
@@ -3855,6 +3952,7 @@
             "get_annotation_tags",
             "get_annotations",
             "get_assertions",
+            "get_chart_options",
             "get_current_oncall_users",
             "get_dashboard_by_uid",
             "get_dashboard_panel_queries",
@@ -3901,6 +3999,7 @@
             "query_tempo_exceptions",
             "query_tempo_metrics",
             "render_grafana_app",
+            "save_chart",
             "search_dashboards",
             "search_docs",
             "search_folders",
