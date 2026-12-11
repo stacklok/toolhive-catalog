@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.27": {
+        "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.12.5": {
           "metadata": {
             "last_updated": "2026-11-20T09:49:39Z",
             "stars": 84011
@@ -162,7 +162,7 @@
   "name": "io.github.stacklok/time",
   "packages": [
     {
-      "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.11.27",
+      "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-time:2026.12.5",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
