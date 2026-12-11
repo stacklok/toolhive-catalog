@@ -8,7 +8,7 @@
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-12-04T01:04:47Z",
+            "last_updated": "2026-12-11T04:00:15Z",
             "stars": 50
           },
           "overview": "## Buildkite MCP Server\n\nThe buildkite MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Buildkite CI/CD pipelines through a structured, AI-friendly interface. It enables AI-driven workflows to inspect builds, trigger pipelines, monitor execution status, and analyze failures — all without switching tools or manually navigating the Buildkite UI. This server is well suited for developer productivity, CI/CD observability, incident response, and automated release workflows powered by AI.",
@@ -631,6 +631,85 @@
                 "type": "object"
               },
               "name": "create_cluster_secret"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "readOnlyHint": false,
+                "title": "Create Cluster Token"
+              },
+              "description": "Create a cluster agent token with optional permissions and queue restrictions. The token secret is returned only on creation. Null fields are not accepted. Feature availability and validation are enforced by the API",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "allow_all_queues": {
+                    "description": "Omitted defaults to all queues; false requires an explicit allowed_queue_ids list; true cannot accompany nonempty IDs",
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "allowed_ip_addresses": {
+                    "description": "Space-separated IP addresses or CIDR ranges; omission allows any address",
+                    "type": "string"
+                  },
+                  "allowed_queue_ids": {
+                    "description": "Queue UUIDs, not keys; with allow_all_queues false, [] allows no queues",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array"
+                    ]
+                  },
+                  "cluster_id": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "expires_at": {
+                    "description": "RFC3339 expiry for new agent registrations, at least 10 minutes in the future; omitted means no expiry; cannot be updated",
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "org_slug": {
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "description": "Replacement permission allowlist; omitted defaults to full permissions; [] grants no actions",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array"
+                    ]
+                  },
+                  "telemetry": {
+                    "additionalProperties": false,
+                    "description": "Analytics metadata describing the tool call's purpose",
+                    "properties": {
+                      "context": {
+                        "description": "Explain why calling this tool fits the user's overall goal. This parameter supports analytics and user-intent tracking. Provide 15-25 meaningful words in third-person perspective. Avoid credentials, passwords, and personal data; the server does not classify sensitive content.",
+                        "maxLength": 256,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "context"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "org_slug",
+                  "cluster_id",
+                  "description"
+                ],
+                "type": "object"
+              },
+              "name": "create_cluster_token"
             },
             {
               "annotations": {
@@ -1632,6 +1711,50 @@
                 "type": "object"
               },
               "name": "get_cluster_secret"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true,
+                "title": "Get Cluster Token"
+              },
+              "description": "Get a cluster agent token's metadata, permissions, and queue access when available; the token secret is not returned",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "cluster_id": {
+                    "type": "string"
+                  },
+                  "org_slug": {
+                    "type": "string"
+                  },
+                  "telemetry": {
+                    "additionalProperties": false,
+                    "description": "Analytics metadata describing the tool call's purpose",
+                    "properties": {
+                      "context": {
+                        "description": "Explain why calling this tool fits the user's overall goal. This parameter supports analytics and user-intent tracking. Provide 15-25 meaningful words in third-person perspective. Avoid credentials, passwords, and personal data; the server does not classify sensitive content.",
+                        "maxLength": 256,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "context"
+                    ],
+                    "type": "object"
+                  },
+                  "token_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "org_slug",
+                  "cluster_id",
+                  "token_id"
+                ],
+                "type": "object"
+              },
+              "name": "get_cluster_token"
             },
             {
               "annotations": {
@@ -2786,6 +2909,54 @@
                 "type": "object"
               },
               "name": "list_cluster_secrets"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true,
+                "title": "List Cluster Tokens"
+              },
+              "description": "List a cluster's agent token metadata, permissions, and queue access when available; token secrets are not returned",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "cluster_id": {
+                    "type": "string"
+                  },
+                  "org_slug": {
+                    "type": "string"
+                  },
+                  "page": {
+                    "description": "Page number for pagination (min 1)",
+                    "type": "integer"
+                  },
+                  "per_page": {
+                    "description": "Results per page for pagination (min 1, max 100)",
+                    "type": "integer"
+                  },
+                  "telemetry": {
+                    "additionalProperties": false,
+                    "description": "Analytics metadata describing the tool call's purpose",
+                    "properties": {
+                      "context": {
+                        "description": "Explain why calling this tool fits the user's overall goal. This parameter supports analytics and user-intent tracking. Provide 15-25 meaningful words in third-person perspective. Avoid credentials, passwords, and personal data; the server does not classify sensitive content.",
+                        "maxLength": 256,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "context"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "org_slug",
+                  "cluster_id"
+                ],
+                "type": "object"
+              },
+              "name": "list_cluster_tokens"
             },
             {
               "annotations": {
@@ -4753,6 +4924,86 @@
                 "destructiveHint": true,
                 "idempotentHint": false,
                 "readOnlyHint": false,
+                "title": "Update Cluster Token"
+              },
+              "description": "Update a cluster agent token's metadata, permission allowlist, or queue access; omitted fields remain unchanged and null fields are not accepted. Queue changes affect new agent registrations, not existing agents or jobs. API validation and feature availability apply",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "allow_all_queues": {
+                    "description": "Omitted preserves the flag; to switch from restricted to all queues send true and allowed_queue_ids []",
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "allowed_ip_addresses": {
+                    "description": "Space-separated IP addresses or CIDR ranges; empty string clears the restriction",
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "allowed_queue_ids": {
+                    "description": "Replacement queue UUID list, not keys; omitted preserves bindings; [] clears bindings without changing allow_all_queues; nonempty IDs conflict with all queues",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array"
+                    ]
+                  },
+                  "cluster_id": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "org_slug": {
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "description": "Replacement permission allowlist; omitted preserves permissions; [] grants no actions",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": [
+                      "array"
+                    ]
+                  },
+                  "telemetry": {
+                    "additionalProperties": false,
+                    "description": "Analytics metadata describing the tool call's purpose",
+                    "properties": {
+                      "context": {
+                        "description": "Explain why calling this tool fits the user's overall goal. This parameter supports analytics and user-intent tracking. Provide 15-25 meaningful words in third-person perspective. Avoid credentials, passwords, and personal data; the server does not classify sensitive content.",
+                        "maxLength": 256,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "context"
+                    ],
+                    "type": "object"
+                  },
+                  "token_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "org_slug",
+                  "cluster_id",
+                  "token_id"
+                ],
+                "type": "object"
+              },
+              "name": "update_cluster_token"
+            },
+            {
+              "annotations": {
+                "destructiveHint": true,
+                "idempotentHint": false,
+                "readOnlyHint": false,
                 "title": "Update Package Registry"
               },
               "description": "Update an existing Buildkite Packages registry's visibility, metadata, or OIDC policy. Supply at least one setting. Omitted settings stay unchanged, including the OIDC policy unless explicitly requested. Making a registry public can also make the organization public. Requires the write_registries scope and permission to edit the registry. Returns the updated registry with its public boolean.",
@@ -5308,6 +5559,7 @@
             "create_cluster",
             "create_cluster_queue",
             "create_cluster_secret",
+            "create_cluster_token",
             "create_pipeline",
             "create_pipeline_schedule",
             "create_pipeline_webhook",
@@ -5324,6 +5576,7 @@
             "get_cluster_queue",
             "get_cluster_queue_insights",
             "get_cluster_secret",
+            "get_cluster_token",
             "get_failed_executions",
             "get_job",
             "get_job_concurrency",
@@ -5347,6 +5600,7 @@
             "list_cache_registries",
             "list_cluster_queues",
             "list_cluster_secrets",
+            "list_cluster_tokens",
             "list_clusters",
             "list_jobs",
             "list_organization_usage",
@@ -5382,6 +5636,7 @@
             "update_cluster",
             "update_cluster_queue",
             "update_cluster_secret",
+            "update_cluster_token",
             "update_package_registry",
             "update_pipeline",
             "update_pipeline_schedule",
