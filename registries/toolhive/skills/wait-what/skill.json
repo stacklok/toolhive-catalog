@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/wait-what:0.2.7"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/wait-what:0.2.8"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mattpocock/skills",
-      "ref": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "ref": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
       "subfolder": "skills/productivity/wait-what"
     }
   ]

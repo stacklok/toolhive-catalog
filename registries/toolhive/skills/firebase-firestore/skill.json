@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/firebase-firestore:0.7.3"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/firebase-firestore:0.8.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/firebase/agent-skills",
-      "ref": "99954a30898bb5ddc8152ee10e124dc3b4106bf7",
+      "ref": "2651897b88c2dd3313f4f1b348d46f42ec0b420f",
       "subfolder": "skills/firebase-firestore"
     }
   ]

@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate-cookbooks:0.1.4"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/weaviate-cookbooks:0.1.5"
     },
     {
       "registryType": "git",
       "url": "https://github.com/weaviate/agent-skills",
-      "ref": "85ce1de6659e1b865b71593137a8b3a26137b04b",
+      "ref": "469d94e85d5df8e8dfdcafe6ec3a896b0debe8e1",
       "subfolder": "skills/weaviate-cookbooks"
     }
   ]
