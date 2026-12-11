@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/npx/sentry-mcp-server:4.8.0": {
           "metadata": {
-            "last_updated": "2026-12-04T01:08:08Z",
+            "last_updated": "2026-12-11T20:35:24Z",
             "stars": 619
           },
           "overview": "## Sentry MCP Server\n\nThe sentry MCP server is a Model Context Protocol (MCP) service for human-in-the-loop coding agents and developer workflow debugging. The server enables comprehensive Sentry project and organization management, real-time error tracking with event search and issue monitoring, AI-powered issue analysis through Sentry Seer integration, and integrated documentation search for platform guidance.",
@@ -178,6 +178,46 @@
                 "type": "object"
               },
               "name": "analyze_issue_with_seer"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true,
+                "readOnlyHint": false
+              },
+              "description": "Approve a preprod snapshot's visual changes so its status check passes. Only call this when the user asks to approve a snapshot. Use get_snapshot first to check that approval.status is requires_approval.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "organizationSlug": {
+                    "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                    "type": "string"
+                  },
+                  "regionUrl": {
+                    "anyOf": [
+                      {
+                        "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  },
+                  "snapshotId": {
+                    "description": "Numeric snapshot artifact ID.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "snapshotId"
+                ],
+                "type": "object"
+              },
+              "name": "approve_snapshot"
             },
             {
               "annotations": {
@@ -1863,6 +1903,62 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
+              "description": "List the users and teams that can be assigned issues in a Sentry project, such as to look up a person's user ID by email. Returns each member's user ID, name, email, and assignee actor, and each team with access to the project.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "fresh": {
+                    "description": "Bypass cached reads.",
+                    "type": "boolean"
+                  },
+                  "organizationSlug": {
+                    "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                    "type": "string"
+                  },
+                  "projectSlug": {
+                    "description": "The project slug. In `org/project` notation, the part after the slash.",
+                    "type": "string"
+                  },
+                  "query": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Case-insensitive text to match against a member's name or email, or a team's slug or name."
+                  },
+                  "regionUrl": {
+                    "anyOf": [
+                      {
+                        "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "projectSlug"
+                ],
+                "type": "object"
+              },
+              "name": "find_project_members"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true,
+                "readOnlyHint": true
+              },
               "description": "List or search projects in a Sentry organization. Returns project slugs, 25 per page.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1924,7 +2020,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Find Sentry issues related to an issue: likely duplicates with a similar stack trace in the same project, other errors in the same trace, and the error issues behind a metric alert. Returns each related issue with its status and why it's related. Use it before resolving or ignoring an issue. It doesn't compare titles or error messages.",
+              "description": "Find Sentry issues related to an issue: likely duplicates with a similar stack trace or the same title in the same project, other errors in the same trace, issues Seer found to share a root cause, and the error issues behind a metric alert. Returns each related issue with its status and why it's related. Use it before resolving or ignoring an issue.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -1971,7 +2067,9 @@
                           "enum": [
                             "similar_stacktrace",
                             "same_trace",
-                            "contributing"
+                            "contributing",
+                            "same_title",
+                            "same_supergroup"
                           ],
                           "type": "string"
                         },
@@ -1982,7 +2080,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Relation types to return; all when omitted. similar_stacktrace: likely duplicates. same_trace: errors in the same trace, often the other side of a request. contributing: for a metric issue, the error issues behind it."
+                    "description": "Relation types; all when omitted. similar_stacktrace: likely duplicates. same_trace: errors in the same trace. contributing: errors behind a metric issue. same_title: errors with the same title, last 14 days. same_supergroup: same root cause per Seer."
                   }
                 },
                 "required": [],
@@ -2182,12 +2280,16 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Get the transcript of one Sentry agent conversation (formerly AI conversation): user and assistant messages and tool calls in order, with trace and span IDs for debugging. To find conversations, use search_agent_conversations.",
+              "description": "Get the transcript of one Sentry agent conversation (formerly AI conversation): user and assistant messages and tool calls in order, with trace and span IDs for debugging. Long transcripts come in pages of about 25k characters with content previews; asking for one span returns its full content. To find conversations, use search_agent_conversations.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "conversationId": {
                     "description": "The agent conversation ID from gen_ai.conversation.id.",
+                    "type": "string"
+                  },
+                  "cursor": {
+                    "description": "`nextCursor` from the previous page. Keep the other inputs the same.",
                     "type": "string"
                   },
                   "end": {
@@ -2208,6 +2310,10 @@
                   },
                   "regionUrl": {
                     "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                    "type": "string"
+                  },
+                  "spanId": {
+                    "description": "Span ID to jump to: returns the transcript page that holds this span, with that span's content in full. Not with `cursor`.",
                     "type": "string"
                   },
                   "start": {
@@ -4248,7 +4354,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page. Returns every bucket of both series, and MCP Apps hosts show it as an interactive chart.",
+              "description": "Chart a Sentry issue's events and affected users over time, like the graph on the issue page, or its events split by one attribute such as release into the 5 values with the most events. Returns every bucket of each series, and MCP Apps hosts show it as an interactive chart.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -4263,6 +4369,19 @@
                   "fresh": {
                     "description": "Bypass cached reads.",
                     "type": "boolean"
+                  },
+                  "groupBy": {
+                    "anyOf": [
+                      {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Attribute to split events by, such as `release` or `environment`; plots its 5 values with the most events, without the Users series. Error issues only."
                   },
                   "issueId": {
                     "description": "The issue short ID, e.g. `PROJECT-1Z43`.",
@@ -4466,7 +4585,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry agent conversations (formerly AI conversations): one summary row per LLM agent conversation with title, cost, tokens, call counts, and previews. For one conversation's transcript, use get_agent_conversation_details.",
+              "description": "Search Sentry agent conversations (formerly AI conversations): one summary row per LLM agent conversation with title, cost, tokens, call counts, issues, and previews. For one conversation's transcript, use get_agent_conversation_details.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -4511,7 +4630,7 @@
                   },
                   "period": {
                     "default": "30d",
-                    "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                    "description": "Relative time window, e.g. `24h` or `7d`. Conversations are searchable for the last 30 days.",
                     "pattern": "^\\d+[mhdw]$",
                     "type": "string"
                   },
@@ -4533,11 +4652,41 @@
                     "description": "Project slug or numeric project ID, or an array of projects."
                   },
                   "query": {
-                    "description": "Search filter for conversations.",
+                    "description": "Sentry search on spans. A conversation matches if any span does; AND terms can match different spans. Totals take comparisons: `conversation.toolErrors:\u003e0`. E.g. `user.email:a@b.co`, `gen_ai.conversation.id:\"c1\"`, `gen_ai.tool.name:x`, `app.tenant:acme`.",
                     "type": "string"
                   },
                   "regionUrl": {
                     "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                    "type": "string"
+                  },
+                  "sort": {
+                    "description": "Field to sort by; prefix `-` for descending. Omit for most recent first.",
+                    "enum": [
+                      "conversation.conversationId",
+                      "-conversation.conversationId",
+                      "conversation.age",
+                      "-conversation.age",
+                      "conversation.timeSpan",
+                      "-conversation.timeSpan",
+                      "conversation.errors",
+                      "-conversation.errors",
+                      "conversation.generationDuration",
+                      "-conversation.generationDuration",
+                      "conversation.inputTokens",
+                      "-conversation.inputTokens",
+                      "conversation.llmCalls",
+                      "-conversation.llmCalls",
+                      "conversation.outputTokens",
+                      "-conversation.outputTokens",
+                      "conversation.toolCalls",
+                      "-conversation.toolCalls",
+                      "conversation.toolErrors",
+                      "-conversation.toolErrors",
+                      "conversation.totalCost",
+                      "-conversation.totalCost",
+                      "conversation.totalTokens",
+                      "-conversation.totalTokens"
+                    ],
                     "type": "string"
                   },
                   "start": {
@@ -4549,6 +4698,82 @@
                 "type": "object"
               },
               "name": "search_agent_conversations"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true,
+                "readOnlyHint": true
+              },
+              "description": "Find span, log, or metric attribute keys in Sentry by meaning or partial name, with their types, descriptions, examples, and deprecation status. Alternatively, list the spans, logs, or metric attributes available. Use it to get information about attributes or find the exact key before searching traces, logs, or metrics. For attribute values, use search_traces, search_logs, or search_metrics; for issue tag values, use get_issue_tag_values.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "dataset": {
+                    "description": "Dataset to search: spans for requests, latency, DB, or AI calls; logs for log lines; metrics for counters, gauges, and distributions.",
+                    "enum": [
+                      "spans",
+                      "logs",
+                      "metrics"
+                    ],
+                    "type": "string"
+                  },
+                  "fresh": {
+                    "description": "Bypass cached reads.",
+                    "type": "boolean"
+                  },
+                  "limit": {
+                    "description": "Maximum attributes to return. Defaults to 10 with a query and 50 when listing.",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  "organizationSlug": {
+                    "description": "The organization slug, from `find_organizations`. In `org/project` notation, the part before the slash.",
+                    "type": "string"
+                  },
+                  "period": {
+                    "description": "Relative time window, e.g. `30m`, `24h`, `7d`, `90d`.",
+                    "pattern": "^\\d+[mhdw]$",
+                    "type": "string"
+                  },
+                  "projectSlug": {
+                    "anyOf": [
+                      {
+                        "description": "The project slug. In `org/project` notation, the part after the slash.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "The project slug. Omit to search all accessible projects. Set it to also look up additional details for the best match."
+                  },
+                  "query": {
+                    "description": "What attribute to find, in plain English or as part of a key. Omit to list the dataset's attributes.",
+                    "type": "string"
+                  },
+                  "regionUrl": {
+                    "anyOf": [
+                      {
+                        "description": "The organization's region URL from `find_organizations`, e.g. `https://us.sentry.io`. Omit for self-hosted Sentry.",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null
+                  }
+                },
+                "required": [
+                  "dataset"
+                ],
+                "type": "object"
+              },
+              "name": "search_attributes"
             },
             {
               "annotations": {
@@ -4721,7 +4946,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry error events: exceptions, crashes, and stack traces, including top errors and trends over time. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For log lines, including error-level logs, use search_logs.",
+              "description": "Search Sentry error events: exceptions, crashes, and stack traces, including top errors. Returns individual events, counts, aggregates, or a time series; for grouped issue lists, use search_issues. For log lines, including error-level logs, use search_logs. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -4741,11 +4966,6 @@
                   },
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -4777,7 +4997,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or Sentry search syntax. Put environment, release, and other filters here.",
+                    "description": "Sentry search syntax, run as written. Put environment, release, and other filters here.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -4798,6 +5018,41 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "timeSeries": {
+                    "additionalProperties": false,
+                    "description": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. Omit fields and sort.",
+                    "properties": {
+                      "axes": {
+                        "description": "Axes in request order.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "yAxis": {
+                              "description": "Aggregate such as count() or count_unique(user).",
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "yAxis"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "interval": {
+                        "description": "Bucket size such as 5m or 1h. Omit to let Sentry choose.",
+                        "pattern": "^[1-9]\\d*[smhdw]$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "axes"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [],
@@ -4812,17 +5067,12 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search and filter the individual events (occurrences) of one Sentry issue, newest first, by environment, release, user, trace, or time. Accepts natural language or Sentry event search syntax. Use search_issues to search across issues.",
+              "description": "Search and filter the individual events (occurrences) of one Sentry issue, newest first, by environment, release, user, trace, or time. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix. Use search_issues to search across issues.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Return how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "issueId": {
@@ -4870,10 +5120,10 @@
                       }
                     ],
                     "default": null,
-                    "description": "The project slug. Helps translate project-specific tags."
+                    "description": "The project slug. Helps suggest fixes that use project-specific tags."
                   },
                   "query": {
-                    "description": "Natural language or Sentry event search syntax, e.g. `environment:production release:1.0.0 user.email:alice@example.com trace:\u003cid\u003e`.",
+                    "description": "Sentry event search syntax, run as written, e.g. `environment:production release:1.0.0 user.email:alice@example.com`.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -4905,17 +5155,12 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry issues (grouped errors, crashes, and user feedback) and list them with status, occurrences, users impacted, assignee, and first and last seen. Accepts natural language or Sentry issue search syntax. For individual events, counts, or aggregates, use search_errors, search_logs, or search_traces.",
+              "description": "Search Sentry issues (grouped errors, crashes, and user feedback) and list them with status, occurrences, users impacted, assignee, and first and last seen. The query uses Sentry issue search syntax (https://docs.sentry.io/concepts/search/), with no OR or parentheses, and runs as written; a rejected search suggests a fix. For individual events, counts, or aggregates, use search_errors, search_logs, or search_traces.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Return how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -4952,7 +5197,7 @@
                   },
                   "query": {
                     "default": "is:unresolved",
-                    "description": "Natural language or Sentry issue search syntax, e.g. `is:unresolved level:error firstSeen:-24h assigned:me release:latest environment:production issue.priority:high issue.category:feedback userCount:\u003e100`.",
+                    "description": "Sentry issue search syntax, run as written, e.g. `is:unresolved level:error firstSeen:-24h assigned:me`.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -4992,7 +5237,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry logs: application log lines at any severity, including trends over time. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For exceptions and crashes, use search_errors; for requests whose trace has a matching log, use search_traces.",
+              "description": "Search Sentry logs: application log lines at any severity. Returns individual events, counts, aggregates, or a time series; for grouped issue lists, use search_issues. For exceptions and crashes, use search_errors. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix. Use severity, not level: `severity:[error,fatal]`.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -5012,11 +5257,6 @@
                   },
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -5048,7 +5288,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or Sentry search syntax. Put environment and release filters here. Regex filters are unquoted RE2: `message://timeout \\d+ms//`.",
+                    "description": "Sentry search syntax, run as written. Put environment, release, and other filters here.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -5069,6 +5309,50 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "timeSeries": {
+                    "additionalProperties": false,
+                    "description": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. Omit fields and sort.",
+                    "properties": {
+                      "axes": {
+                        "description": "Axes in request order. Repeat an aggregate to apply different transformations.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "transformations": {
+                              "description": "Ordered Sentry functions. Use at most one fill (e.g. fill(locf), fill(zero), fill(linear)) and one smooth (e.g. smooth(sma,5), smooth(ema,5,0.4), smooth(asap)).",
+                              "items": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 2,
+                              "type": "array"
+                            },
+                            "yAxis": {
+                              "description": "Aggregate such as count() or p95(span.duration).",
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "yAxis"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "interval": {
+                        "description": "Bucket size such as 5m or 1h. Omit to let Sentry choose.",
+                        "pattern": "^[1-9]\\d*[smhdw]$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "axes"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [],
@@ -5083,7 +5367,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry metrics: counters, gauges, and distributions, for values, percentiles, totals, and trends over time. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For latency recorded on spans, use search_traces.",
+              "description": "Search Sentry metrics: counters, gauges, and distributions, for values, percentiles, totals, and trends over time. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For latency recorded on spans, use search_traces. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -5103,11 +5387,6 @@
                   },
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -5139,7 +5418,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or Sentry search syntax. Put environment, release, and other filters here.",
+                    "description": "Sentry search syntax, run as written. Put environment, release, and other filters here.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -5160,6 +5439,50 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "timeSeries": {
+                    "additionalProperties": false,
+                    "description": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. Omit fields and sort.",
+                    "properties": {
+                      "axes": {
+                        "description": "Axes in request order. Repeat an aggregate to apply different transformations.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "transformations": {
+                              "description": "Ordered Sentry functions. Use at most one fill (e.g. fill(locf), fill(zero), fill(linear)) and one smooth (e.g. smooth(sma,5), smooth(ema,5,0.4), smooth(asap)).",
+                              "items": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 2,
+                              "type": "array"
+                            },
+                            "yAxis": {
+                              "description": "A single aggregate with the metric name, type, and unit. For example, use sum(value,request.count,counter,none) or sum_if(`region:us`,value,request.count,counter,none).",
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "yAxis"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "interval": {
+                        "description": "Bucket size such as 5m or 1h. Omit to let Sentry choose.",
+                        "pattern": "^[1-9]\\d*[smhdw]$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "axes"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [],
@@ -5174,7 +5497,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry profiles: transaction and continuous profiles, to find profile IDs and profiled transactions. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. Open a result with get_profile or get_profile_details for flamegraphs and hotspots.",
+              "description": "Search Sentry profiles: transaction and continuous profiles, to find profile IDs and profiled transactions. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. Open a result with get_profile or get_profile_details for flamegraphs and hotspots. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -5194,11 +5517,6 @@
                   },
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -5230,7 +5548,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or Sentry search syntax. Put environment, release, and other filters here.",
+                    "description": "Sentry search syntax, run as written. Put environment, release, and other filters here.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -5290,11 +5608,6 @@
                     "description": "Bypass cached reads.",
                     "type": "boolean"
                   },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
-                    "type": "boolean"
-                  },
                   "limit": {
                     "default": 10,
                     "description": "Maximum number of results to return.",
@@ -5324,7 +5637,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or replay search syntax such as count_errors:\u003e0 or url:*checkout*.",
+                    "description": "Replay search syntax, run as written, such as count_errors:\u003e0 or url:*checkout*. An empty search returns a suggested query.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -5359,10 +5672,32 @@
                 "openWorldHint": true,
                 "readOnlyHint": true
               },
-              "description": "Search Sentry traces and spans: requests, endpoints, HTTP and DB calls, and AI/LLM calls, for latency, throughput, and slowness over time. Also finds spans whose trace has a matching log, metric, or span. Returns individual events, counts, and aggregates; for grouped issue lists, use search_issues. For exceptions, use search_errors; for log lines, use search_logs.",
+              "description": "Search Sentry traces and spans: requests, endpoints, HTTP and DB calls, and AI/LLM calls, for latency and throughput. Returns events, counts, aggregates, or a time series, optionally only for traces with a matching log, metric, or span. For exceptions, use search_errors; for log lines, use search_logs. The query uses Sentry search syntax (https://docs.sentry.io/concepts/search/) and runs as written; a rejected or empty search suggests a fix.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
+                  "crossEventQueries": {
+                    "additionalProperties": false,
+                    "description": "Only return spans whose trace also has a matching span, log, or metric, such as logQuery `severity:error`. Applies to rows and timeSeries.",
+                    "properties": {
+                      "logQuery": {
+                        "description": "Log search syntax, run as written.",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "metricQuery": {
+                        "description": "Metric search syntax, run as written.",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "spanQuery": {
+                        "description": "Span search syntax, run as written.",
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "fields": {
                     "anyOf": [
                       {
@@ -5379,11 +5714,6 @@
                   },
                   "fresh": {
                     "description": "Bypass cached reads.",
-                    "type": "boolean"
-                  },
-                  "includeExplanation": {
-                    "default": false,
-                    "description": "Explain how the query was translated or repaired.",
                     "type": "boolean"
                   },
                   "limit": {
@@ -5415,7 +5745,7 @@
                     "default": null
                   },
                   "query": {
-                    "description": "What to find, in natural language or Sentry search syntax. Put environment, release, and other filters here.",
+                    "description": "Sentry search syntax, run as written. Put environment, release, and other filters here.",
                     "type": "string"
                   },
                   "regionUrl": {
@@ -5436,6 +5766,50 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "timeSeries": {
+                    "additionalProperties": false,
+                    "description": "Return an ungrouped time series of these aggregates over the time range instead of rows, run as written with the query. Omit fields and sort.",
+                    "properties": {
+                      "axes": {
+                        "description": "Axes in request order. Repeat an aggregate to apply different transformations.",
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "transformations": {
+                              "description": "Ordered Sentry functions. Use at most one fill (e.g. fill(locf), fill(zero), fill(linear)) and one smooth (e.g. smooth(sma,5), smooth(ema,5,0.4), smooth(asap)).",
+                              "items": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "maxItems": 2,
+                              "type": "array"
+                            },
+                            "yAxis": {
+                              "description": "Aggregate such as count() or p95(span.duration).",
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "yAxis"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 8,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "interval": {
+                        "description": "Bucket size such as 5m or 1h. Omit to let Sentry choose.",
+                        "pattern": "^[1-9]\\d*[smhdw]$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "axes"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [],
@@ -5952,7 +6326,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "`user:\u003cid\u003e`, `team:\u003cid\u003e`, or `team:\u003cslug\u003e`. `null` unassigns. `whoami` returns your user ID."
+                    "description": "`user:\u003cid\u003e`, `team:\u003cid\u003e`, or `team:\u003cslug\u003e`. `null` unassigns. `whoami` returns your user ID; `find_project_members` returns the users and teams the project allows."
                   },
                   "ignoreCount": {
                     "description": "Occurrences before the issue stops being ignored. Only with ignoreMode `untilOccurrenceCount`.",
@@ -6426,7 +6800,7 @@
                 "openWorldHint": true,
                 "readOnlyHint": false
               },
-              "description": "Update a Sentry uptime monitor: URL, interval, timeout, HTTP method, headers, body, status, owner, environment, or failure thresholds. Omitted fields stay unchanged.\nScheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors.",
+              "description": "Update a Sentry uptime monitor: URL, interval, timeout, HTTP method, headers, body, status, owner, environment, or failure thresholds. Omitted fields other than status stay unchanged.\nScheduled jobs (cron): find_monitors. Metric thresholds: find_metric_monitors.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
@@ -6534,7 +6908,7 @@
                     "type": "boolean"
                   },
                   "status": {
-                    "description": "Monitor status. `disabled` stops checks and does not count against quota.",
+                    "description": "`disabled` stops checks and frees its seat. Omitting it enables a disabled monitor; pass `disabled` to keep one off.",
                     "enum": [
                       "active",
                       "disabled"
@@ -6595,6 +6969,7 @@
             "add_issue_note",
             "add_team_to_project",
             "analyze_issue_with_seer",
+            "approve_snapshot",
             "create_alert_rule",
             "create_dsn",
             "create_metric_monitor",
@@ -6613,6 +6988,7 @@
             "find_metric_monitors",
             "find_monitors",
             "find_organizations",
+            "find_project_members",
             "find_projects",
             "find_related_issues",
             "find_releases",
@@ -6650,6 +7026,7 @@
             "render_issue_chart",
             "render_sentry_chart",
             "search_agent_conversations",
+            "search_attributes",
             "search_docs",
             "search_errors",
             "search_issue_events",
