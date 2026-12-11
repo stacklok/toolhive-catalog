@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/transformers-js:0.3.6"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/transformers-js:0.3.7"
     },
     {
       "registryType": "git",
       "url": "https://github.com/huggingface/skills",
-      "ref": "5291c2b9365e06b175dc04817610c778623f4836",
+      "ref": "aafb3adfb80951cc90836cc6fd17bb345aa49eef",
       "subfolder": "skills/transformers-js"
     }
   ]
