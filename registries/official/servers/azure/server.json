@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "mcr.microsoft.com/azure-sdk/azure-mcp:3.0.0": {
+        "mcr.microsoft.com/azure-sdk/azure-mcp:3.0.3": {
           "metadata": {
             "last_updated": "2026-10-27T01:51:11Z",
             "stars": 1206
@@ -2339,7 +2339,7 @@
           "name": "NO_PROXY"
         }
       ],
-      "identifier": "mcr.microsoft.com/azure-sdk/azure-mcp:3.0.0",
+      "identifier": "mcr.microsoft.com/azure-sdk/azure-mcp:3.0.3",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
