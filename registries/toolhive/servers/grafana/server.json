@@ -3,13 +3,13 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "docker.io/grafana/mcp-grafana:2.7.0": {
+        "docker.io/grafana/mcp-grafana:2.8.0": {
           "args": [
             "--transport",
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-12-11T03:59:45Z",
+            "last_updated": "2026-12-11T16:47:32Z",
             "stars": 3239
           },
           "overview": "## Grafana MCP Server\n\nThe grafana MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Grafana dashboards, data sources, and observability resources through a structured, AI-friendly interface. It allows AI-driven workflows to explore metrics, logs, alerts, and dashboards without switching tools or manually navigating the Grafana UI. This server is ideal for observability, incident response, performance analysis, and operational workflows where real-time telemetry and monitoring context are essential.\n\n**Note:** the upstream container's entrypoint defaults to the SSE transport, so this entry passes `--transport stdio` via its registry args to force stdio mode. If you run this server with your own custom arguments (`thv run ... -- \u003cyour args\u003e`), those arguments replace the registry defaults, so be sure to include `--transport stdio` yourself or the server will silently fall back to SSE.",
@@ -437,14 +437,37 @@
                 "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
-                "title": "Read alerting silences"
+                "title": "Read alerting silences and notification groups"
               },
-              "description": "List and inspect Grafana alerting silences. A silence temporarily suppresses notifications for alerts whose labels match a set of matchers.\n\nOperations:\n- 'list': list existing silences. Optionally filter by rule_uid (matches the __alert_rule_uid__ label) or by matchers.\n- 'get': retrieve a single silence by silence_id.\n\nWhen to use:\n- Inspecting which alerts are currently silenced and why\n\nRead-only: does not create, update, or delete silences, and does not show alert rules or notification routing.",
+              "description": "List and inspect Grafana alerting silences and notification groups from the built-in Alertmanager. A silence temporarily suppresses notifications for alerts whose labels match a set of matchers.\n\nOperations:\n- 'list_notification_groups': list notification groups (the /alerting/groups view). Supports filtering by alert state, label matchers, and receiver name; the state, filter, receiver, group_limit and limit_alerts parameters apply only to this operation.\n- 'list': list existing silences. Optionally filter by rule_uid (matches the __alert_rule_uid__ label) or by matchers.\n- 'get': retrieve a single silence by silence_id.\n\nWhen to use:\n- Inspecting which alerts are currently silenced and why\n- Seeing which notification groups are firing and how they reach their receivers\n\nRead-only: does not create, update, or delete silences, and does not change alert rule configuration or notification routing.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
+                  "active": {
+                    "description": "Include active alerts. The API defaults to true when omitted; set false to exclude them.",
+                    "type": "boolean"
+                  },
+                  "filter": {
+                    "description": "Label matchers to filter groups by (e.g. 'severity=critical').",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "group_limit": {
+                    "description": "Maximum number of notification groups to return (default 200, max 200).",
+                    "type": "integer"
+                  },
+                  "inhibited": {
+                    "description": "Include inhibited alerts. The API defaults to true when omitted; set false to exclude them.",
+                    "type": "boolean"
+                  },
+                  "limit_alerts": {
+                    "description": "Maximum alert instances to keep per group (max 200). Zero omits alerts.",
+                    "type": "integer"
+                  },
                   "matchers": {
-                    "description": "Optional label matchers used to filter listed silences. Only used with 'list'.",
+                    "description": "Optional label matchers used to filter listed silences. For 'list' only.",
                     "items": {
                       "properties": {
                         "isEqual": {
@@ -473,20 +496,29 @@
                     "type": "array"
                   },
                   "operation": {
-                    "description": "The operation to perform: 'list' to list silences, 'get' to retrieve a silence by id",
+                    "description": "The operation to perform: 'list_notification_groups' to list notification groups, 'list' to list silences, 'get' to retrieve a silence by id",
                     "enum": [
+                      "list_notification_groups",
                       "list",
                       "get"
                     ],
                     "type": "string"
                   },
+                  "receiver": {
+                    "description": "Receiver name regular expression to filter groups by.",
+                    "type": "string"
+                  },
                   "rule_uid": {
-                    "description": "Optional: filter listed silences to those scoped to this alert rule UID (matches the __alert_rule_uid__ label). Only used with 'list'.",
+                    "description": "Optional: filter listed silences to those scoped to this alert rule UID (matches the __alert_rule_uid__ label). For 'list' only.",
                     "type": "string"
                   },
                   "silence_id": {
                     "description": "The silence id (required for 'get')",
                     "type": "string"
+                  },
+                  "silenced": {
+                    "description": "Include silenced alerts. The API defaults to true when omitted; set false to exclude them.",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -1772,7 +1804,7 @@
                         }
                       ]
                     },
-                    "description": "Dashboard variables to apply. Values can be a single string or an array of strings for multi-value variables (e.g., {\"var-datasource\": \"prometheus\", \"var-instance\": [\"server1\", \"server2\"]})",
+                    "description": "Dashboard variables keyed by var-\u003cname\u003e. Values can be a single string or an array of strings for multi-value variables (e.g., {\"var-datasource\": \"prometheus\", \"var-instance\": [\"server1\", \"server2\"]})",
                     "type": "object"
                   },
                   "width": {
@@ -3227,7 +3259,7 @@
                 "readOnlyHint": false,
                 "title": "Show Grafana App"
               },
-              "description": "Run a query tool and display its result in the interactive Grafana App. Use for an explicit visualization request; call the query tool directly for analysis. Supply the selected tool's inputs in arguments. The view is derived from the returned data.",
+              "description": "Grafana Beyond is this tool with toolName query_datasource. Run a query tool and display its result in the interactive Grafana App. Use for an explicit visualization request; call the query tool directly for analysis. Supply the selected tool's inputs in arguments. The view is derived from the returned data.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -4053,7 +4085,7 @@
           "name": "GRAFANA_USAGE_STATS"
         }
       ],
-      "identifier": "docker.io/grafana/mcp-grafana:2.7.0",
+      "identifier": "docker.io/grafana/mcp-grafana:2.8.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
