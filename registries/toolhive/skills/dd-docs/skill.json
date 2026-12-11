@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/dd-docs:0.7.2"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/dd-docs:0.7.3"
     },
     {
       "registryType": "git",
       "url": "https://github.com/datadog-labs/agent-skills",
-      "ref": "08f698841e0dfbba09832296f20f13faa44680eb",
+      "ref": "e5308c3cb99c8b3fefb7bbf44d49174acf16f8f7",
       "subfolder": "dd-docs"
     }
   ]

@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/claude-api:0.8.2"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/claude-api:0.9.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/anthropics/skills",
-      "ref": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "subfolder": "skills/claude-api"
     }
   ]

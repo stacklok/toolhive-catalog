@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-next:0.3.2"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/sandbox-next:0.3.3"
     },
     {
       "registryType": "git",
       "url": "https://github.com/cloudflare/skills",
-      "ref": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "ref": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
       "subfolder": "skills/sandbox-next"
     }
   ]
