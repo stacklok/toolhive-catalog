@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/uvx/chroma-mcp:0.2.6": {
           "metadata": {
-            "last_updated": "2026-12-11T02:20:26Z",
+            "last_updated": "2026-12-11T02:21:54Z",
             "stars": 605
           },
           "overview": "## Chroma MCP Server\n\nThe chroma-mcp server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Chroma, an open-source vector database designed for embeddings and similarity search. It allows AI workflows to store, retrieve, and query vector embeddings alongside metadata, making it easy to build retrieval-augmented generation (RAG), semantic search, and memory-driven applications without custom database integration. It's particularly valuable for AI systems that need long-term memory, document retrieval, or semantic similarity capabilities as part of their reasoning loop.",
@@ -78,6 +78,7 @@
                   "documents",
                   "ids"
                 ],
+                "title": "chroma_add_documentsArguments",
                 "type": "object"
               },
               "name": "chroma_add_documents"
@@ -113,6 +114,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_create_collectionArguments",
                 "type": "object"
               },
               "name": "chroma_create_collection"
@@ -130,6 +132,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_delete_collectionArguments",
                 "type": "object"
               },
               "name": "chroma_delete_collection"
@@ -155,6 +158,7 @@
                   "collection_name",
                   "ids"
                 ],
+                "title": "chroma_delete_documentsArguments",
                 "type": "object"
               },
               "name": "chroma_delete_documents"
@@ -177,6 +181,7 @@
                   "collection_name",
                   "new_collection_name"
                 ],
+                "title": "chroma_fork_collectionArguments",
                 "type": "object"
               },
               "name": "chroma_fork_collection"
@@ -194,6 +199,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_get_collection_countArguments",
                 "type": "object"
               },
               "name": "chroma_get_collection_count"
@@ -211,6 +217,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_get_collection_infoArguments",
                 "type": "object"
               },
               "name": "chroma_get_collection_info"
@@ -304,6 +311,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_get_documentsArguments",
                 "type": "object"
               },
               "name": "chroma_get_documents"
@@ -339,6 +347,7 @@
                   }
                 },
                 "required": [],
+                "title": "chroma_list_collectionsArguments",
                 "type": "object"
               },
               "name": "chroma_list_collections"
@@ -381,6 +390,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_modify_collectionArguments",
                 "type": "object"
               },
               "name": "chroma_modify_collection"
@@ -403,6 +413,7 @@
                 "required": [
                   "collection_name"
                 ],
+                "title": "chroma_peek_collectionArguments",
                 "type": "object"
               },
               "name": "chroma_peek_collection"
@@ -471,6 +482,7 @@
                   "collection_name",
                   "query_texts"
                 ],
+                "title": "chroma_query_documentsArguments",
                 "type": "object"
               },
               "name": "chroma_query_documents"
@@ -545,6 +557,7 @@
                   "collection_name",
                   "ids"
                 ],
+                "title": "chroma_update_documentsArguments",
                 "type": "object"
               },
               "name": "chroma_update_documents"
