@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/uvx/adb-mysql-mcp-server:2.0.0": {
           "metadata": {
-            "last_updated": "2026-12-11T23:30:06Z",
+            "last_updated": "2026-12-11T23:31:23Z",
             "stars": 32
           },
           "overview": "## AnalyticDB for MySQL MCP Server\n\nThe adb-mysql-mcp-server provides a standardized interface that lets AI assistants interact directly with Alibaba Cloud AnalyticDB for MySQL databases through the Model Context Protocol (MCP). It enables seamless access to database metadata and SQL operations so AI workflows can query, analyze, and manage data without needing to embed database-specific logic directly in the assistant.",
@@ -83,12 +83,14 @@
                 "required": [
                   "query"
                 ],
+                "title": "execute_sqlArguments",
                 "type": "object"
               },
               "name": "execute_sql"
             },
             {
               "annotations": {
+                "idempotentHint": false,
                 "readOnlyHint": true
               },
               "description": "Get the EXPLAIN ANALYZE actual execution plan with runtime statistics.\n\nConnection modes are the same as execute_sql.\n\nArgs:\n    query: The SQL statement to analyze.\n    region_id: Alibaba Cloud region ID, optional in direct mode.\n    db_cluster_id: Cluster ID, optional in direct mode.\n    database: Target database name (optional).\n",
@@ -138,12 +140,14 @@
                 "required": [
                   "query"
                 ],
+                "title": "get_execution_planArguments",
                 "type": "object"
               },
               "name": "get_execution_plan"
             },
             {
               "annotations": {
+                "idempotentHint": false,
                 "readOnlyHint": true
               },
               "description": "Get the EXPLAIN logical execution plan of a SQL query.\n\nConnection modes are the same as execute_sql.\n\nArgs:\n    query: The SQL statement to analyze.\n    region_id: Alibaba Cloud region ID, optional in direct mode.\n    db_cluster_id: Cluster ID, optional in direct mode.\n    database: Target database name (optional).\n",
@@ -193,6 +197,7 @@
                 "required": [
                   "query"
                 ],
+                "title": "get_query_planArguments",
                 "type": "object"
               },
               "name": "get_query_plan"
