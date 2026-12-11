@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.12.0": {
           "metadata": {
-            "last_updated": "2026-12-04T01:07:16Z",
+            "last_updated": "2026-12-11T16:47:43Z",
             "stars": 2551
           },
           "overview": "## Bright Data MCP Server\n\nThe brightdata-mcp server is a Model Context Protocol (MCP) server that enables AI assistants and agents to access real-time web data through Bright Data's global proxy and scraping infrastructure. It allows AI workflows to fetch live web content, extract structured data, and perform large-scale web data collection without building or maintaining custom scraping systems. This makes it ideal for research, market analysis, competitive intelligence, and any AI-driven workflow that depends on fresh, publicly available web data.",
@@ -77,7 +77,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Business Search"
@@ -96,8 +96,7 @@
                     "type": "string"
                   },
                   "limit": {
-                    "default": 10,
-                    "description": "Records per call, 1-10, default 10. With view full: 5 or less.",
+                    "description": "Records per call, 1-10. Default 10, or 5 with view full. With view full: 5 or less.",
                     "maximum": 10,
                     "minimum": 1,
                     "type": "integer"
@@ -122,7 +121,6 @@
                   "query": {
                     "anyOf": [
                       {
-                        "maxLength": 200,
                         "minLength": 1,
                         "type": "string"
                       },
@@ -134,7 +132,7 @@
                         "type": "object"
                       }
                     ],
-                    "description": "instant and smart: plain text, 1-200 characters, for example \"fintech startups in Berlin\". ludicrous: a JSON object.\nOperators: {\"and\": [..]}, {\"or\": [..]}, {\"not\": cond}, {\"equals\": {field: value}}, {\"in\": {field: [values]}}, {\"range\": {field: {\"\u003e=\": n, \"\u003c=\": n}}}, {\"text\": {field: \"words\"}} or {\"text\": {field: {\"value\": \"words\", \"mode\": \"all\"}}}.\nExample: {\"and\": [{\"text\": {\"industry\": \"software\"}}, {\"in\": {\"headquarters_country_code\": [\"US\", \"GB\"]}}]}\nCompany fields. text: name industry about slogan specialties headquarters_location. equals/in: headquarters_country_code funding_stage. equals: headquarters_city organization_type. in: offices_country_codes offices_cities. range: employees_in_linkedin company_size_from company_size_to funding_raised linkedin_followers. range/equals: founded_year.\nPeople fields. text: name current_title about location current_company_name current_company_industry past_job_titles past_company_names certification_names education_schools education_details all_text role company skill. equals/in: city country_code linkedin_person_id. range: current_tenure_months followers. range/equals/in: experience_years.\nEach field list belongs to one category."
+                    "description": "instant and smart: plain text, 1-200 characters, for example \"fintech startups in Berlin\". ludicrous: a JSON object.\nOperators: {\"and\": [..]}, {\"or\": [..]}, {\"not\": cond}, {\"equals\": {field: value}}, {\"in\": {field: [values]}}, {\"range\": {field: {\"\u003e=\": n, \"\u003c=\": n}}}, {\"text\": {field: \"words\"}} or {\"text\": {field: {\"value\": \"words\", \"mode\": \"all\"}}}.\nText modes: top-bm25 (default, ranked partial match), all (every word must match), all-or-top-bm25 (all words first, then partial matches). No phrase match.\nExample: {\"and\": [{\"text\": {\"industry\": \"software\"}}, {\"in\": {\"headquarters_country_code\": [\"US\", \"GB\"]}}]}\nCompany fields. text: name industry about slogan specialties headquarters_location. equals/in: headquarters_country_code funding_stage. equals: headquarters_city organization_type. in: offices_country_codes offices_cities. range: employees_in_linkedin company_size_from company_size_to funding_raised linkedin_followers. range/equals: founded_year.\nfunding_stage values: pre-seed seed angel series-a series-b series-c series-d series-e series-unknown grant debt convertible-note crowdfunding non-equity-assistance corporate-round private-equity undisclosed.\nPeople fields. text: name current_title about location current_company_name current_company_industry past_job_titles past_company_names certification_names education_schools education_details all_text role company skill. equals/in: city country_code linkedin_person_id. range: current_tenure_months followers. range/equals/in: experience_years.\nEach field list belongs to one category."
                   },
                   "view": {
                     "anyOf": [
@@ -200,7 +198,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Get Scraper Details"
@@ -229,7 +227,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Get Scraper Progress"
@@ -253,8 +251,8 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
-                "openWorldHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Get Scraper Results"
               },
@@ -277,7 +275,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "List Dataset Fields"
@@ -305,7 +303,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Refresh Scrapers"
@@ -370,7 +368,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Scrape Batch"
@@ -379,6 +377,11 @@
               "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "properties": {
+                  "country": {
+                    "description": "Fetch from this country: 2-letter ISO code, e.g. \"us\", \"de\"",
+                    "pattern": "^[A-Za-z]{2}$",
+                    "type": "string"
+                  },
                   "format": {
                     "default": "markdown",
                     "enum": [
@@ -421,6 +424,10 @@
                   "element": {
                     "description": "Description of the element being clicked for context",
                     "type": "string"
+                  },
+                  "force": {
+                    "description": "Skip the checks that the element is stable, enabled and not covered by another element. The click is still sent at the element's position, so an element covering it receives the click. Default false",
+                    "type": "boolean"
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
@@ -496,7 +503,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Get HTML"
@@ -518,7 +525,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Get Text"
@@ -569,7 +576,36 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
+                "openWorldHint": true,
+                "readOnlyHint": true,
+                "title": "Browser Hover Element"
+              },
+              "description": "Move the mouse over an element using its ref from the ARIA snapshot.\nUse it to open menus, tooltips and other content shown on hover, then take a new snapshot to see it.\nUse scraping_browser_snapshot first to get the correct ref values.",
+              "inputSchema": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "properties": {
+                  "element": {
+                    "description": "Description of the element to hover over",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ref",
+                  "element"
+                ],
+                "type": "object"
+              },
+              "name": "scraping_browser_hover_ref"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Navigate"
@@ -599,7 +635,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Network Requests"
@@ -616,7 +652,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Screenshot"
@@ -638,7 +674,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Scroll"
@@ -655,7 +691,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Scroll to Element"
@@ -684,7 +720,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Snapshot"
@@ -744,7 +780,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Browser Wait for Element"
@@ -777,7 +813,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Search Dataset"
@@ -1083,7 +1119,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Search Engine"
@@ -1142,7 +1178,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Search Engine Batch"
@@ -1214,7 +1250,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Search Scrapers"
@@ -1243,7 +1279,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Session Stats"
@@ -1260,7 +1296,7 @@
             {
               "annotations": {
                 "destructiveHint": false,
-                "idempotentHint": false,
+                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Web Fetch"
@@ -1269,6 +1305,11 @@
               "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "properties": {
+                  "country": {
+                    "description": "Fetch from this country: 2-letter ISO code, e.g. \"us\", \"de\"",
+                    "pattern": "^[A-Za-z]{2}$",
+                    "type": "string"
+                  },
                   "format": {
                     "default": "markdown",
                     "enum": [
@@ -1320,6 +1361,7 @@
             "scraping_browser_get_text",
             "scraping_browser_go_back",
             "scraping_browser_go_forward",
+            "scraping_browser_hover_ref",
             "scraping_browser_navigate",
             "scraping_browser_network_requests",
             "scraping_browser_screenshot",
