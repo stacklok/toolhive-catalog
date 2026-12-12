@@ -1,0 +1,72 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.stacklok/mcpmails",
+  "title": "mcpmails",
+  "description": "Remote Streamable HTTP MCP server (85+ tools) for sending real physical USPS mail (postcards, First-Class letters, Certified Mail + Electronic Return Receipt, checks, bulk CSV, EDDM drops) and managing custom-domain email fleets with Stripe Checkout or HTTP x402 Base Mainnet USDC.",
+  "version": "1.4.3",
+  "websiteUrl": "https://mcpmails.com",
+  "repository": {
+    "url": "https://github.com/FlicLabs/mcpmails-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcpmails.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for zero-auth physical quotes, USPS carrier routes, and $5 agent vouchers; Bearer token (or 1-click free 24h sandbox key at https://mcpmails.com/docs#mcp-sandbox) for full workspace operations.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcpmails.com/mcp": {
+          "tier": "Official",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "physical-mail",
+            "usps",
+            "postcards",
+            "certified-mail",
+            "eddm",
+            "email",
+            "x402"
+          ],
+          "tools": [
+            "physical_list_products",
+            "physical_estimate_postage",
+            "physical_estimate_route",
+            "physical_check_voucher",
+            "physical_send_with_voucher",
+            "physical_verify_address",
+            "physical_create_postcard",
+            "physical_create_letter",
+            "physical_create_check",
+            "physical_create_bulk_campaign",
+            "physical_lookup_eddm_routes",
+            "physical_create_eddm_plan",
+            "physical_create_crypto_payment",
+            "physical_settle_crypto_payment",
+            "physical_create_checkout",
+            "physical_create_qr_landing",
+            "physical_list_qr_scans",
+            "managed_provision_domain",
+            "managed_provision_mailbox",
+            "managed_verify_dns_activate"
+          ],
+          "custom_metadata": {
+            "author": "FlicLabs",
+            "homepage": "https://mcpmails.com/docs"
+          }
+        }
+      }
+    }
+  }
+}
