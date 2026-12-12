@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ApatheticMioz/clawguard",
+  "title": "clawguard",
+  "description": "Zero-dependency security scanner that audits AI agent infrastructure on disk: harness configs, MCP server definitions, and SKILL.md skills against 24 rules mapped to 2026 incidents.",
+  "version": "0.6.0",
+  "repository": {
+    "url": "https://github.com/ApatheticMioz/clawguard",
+    "source": "github"
+  },
+  "websiteUrl": "https://apatheticmioz.github.io/clawguard/",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/apatheticmioz/clawguard:0.6.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "scan",
+      "description": "Audit AI agent infrastructure on disk: harness configs, MCP server definitions, and SKILL.md skills. 24 rules mapped to 2026 incidents. Returns findings grouped by severity with fixes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Project directory to scan in addition to home defaults (default: cwd)"
+          }
+        }
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.ApatheticMioz": {
+        "ghcr.io/apatheticmioz/clawguard:0.6.0": {
+          "tier": "Community",
+          "status": "Active",
+          "tags": ["security", "audit", "mcp", "skills", "ci"],
+          "tools": ["scan"]
+        }
+      }
+    }
+  }
+}
