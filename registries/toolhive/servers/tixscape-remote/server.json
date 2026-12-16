@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://tixscape.com/mcp": {
+          "custom_metadata": {
+            "author": "TixScape (Spill Productions LLC)",
+            "homepage": "https://tixscape.com/mcp",
+            "license": "Proprietary"
+          },
+          "overview": "## TixScape (Remote)\n\nTixScape's hosted MCP server finds upcoming concerts, sports, theater and comedy events by performer, team, venue or city, and returns each event's date, venue, lowest all-in ticket price (fees included) across the retailers TixScape tracks, the number of retailers with tickets, and a link to the event page on tixscape.com. All tools are read-only. The service is free and requires no account, API key, OAuth application, or custom headers. Connect with `thv run tixscape-remote`; a direct browser visit to the MCP URL shows an information page because the endpoint expects MCP requests. See https://tixscape.com/mcp for details and the privacy policy.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "tickets",
+            "events",
+            "search",
+            "entertainment"
+          ],
+          "tier": "Community",
+          "tools": [
+            "fetch",
+            "get_city_events",
+            "get_event",
+            "get_performer_events",
+            "get_venue_events",
+            "search",
+            "search_events"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Find upcoming events and compare the lowest all-in ticket price across retailers",
+  "name": "io.github.stacklok/tixscape-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tixscape.com/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/TixScape/tixscape-mcp"
+  },
+  "title": "TixScape (Remote)",
+  "version": "1.0.0"
+}
