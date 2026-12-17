@@ -1,0 +1,66 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.postpen.ai": {
+          "custom_metadata": {
+            "author": "Sparx IT Solutions Private Limited",
+            "homepage": "https://postpen.ai",
+            "license": "MIT"
+          },
+          "overview": "## PostPen Remote MCP Server\n\nPostPen is social media scheduling built for AI agents. The agent drafts posts; PostPen holds the network connections, saves drafts, attaches images, video and PDF carousels, schedules posts and publishes them to LinkedIn, X, Facebook, Instagram, Threads and YouTube. It also reads post stats and account insights and offers a library of prompts and inspiration. Users sign in through OAuth in the browser, so the agent never sees network tokens, and every post lands on the PostPen calendar for review before it goes out. Publishing or deleting needs explicit confirmation. A free plan covers 10 posts a month on one network.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "social-media",
+            "scheduling",
+            "publishing",
+            "linkedin",
+            "x",
+            "facebook",
+            "instagram",
+            "threads",
+            "youtube",
+            "content-calendar",
+            "oauth",
+            "marketing"
+          ],
+          "tier": "Community",
+          "tools": [
+            "list_destinations",
+            "list_posts",
+            "get_post_stats",
+            "get_insights",
+            "save_draft",
+            "create_upload",
+            "schedule_post",
+            "unschedule_post",
+            "publish_now",
+            "delete_draft",
+            "list_comments",
+            "list_tags",
+            "list_prompts",
+            "get_prompt",
+            "list_inspiration",
+            "get_inspiration"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Schedule and publish posts to LinkedIn, X, Facebook, Instagram, Threads and YouTube from AI agents.",
+  "name": "io.github.stacklok/postpen-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.postpen.ai"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/vikashsparxit/postpen-mcp",
+    "source": "github"
+  },
+  "title": "PostPen (Remote)",
+  "version": "1.1.0"
+}
