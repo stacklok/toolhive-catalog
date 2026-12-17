@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://contextdog.com/mcp": {
+          "custom_metadata": {
+            "author": "ContextDog",
+            "homepage": "https://contextdog.com"
+          },
+          "metadata": {
+            "last_updated": "2026-12-17T00:00:00Z"
+          },
+          "overview": "## ContextDog\n\nContextDog is a hosted Model Context Protocol (MCP) server that answers one question before you wire an MCP server into anything: does it work? Every hosted MCP endpoint in its index is probed hourly with a real MCP handshake — connect, initialize, list tools — and ranked by uptime, latency, sign-in requirements and spec issues in tool names, descriptions and schemas. The search_tools tool searches that checked index by plain-language task; get_server returns the health report and tool list for one server; check_server runs the same live handshake against any hosted MCP endpoint you name and reports state, latency, auth and spec findings without calling its tools or storing anything. Aimed at people building with agents who have been burned by MCP servers that are listed but dead, auth-walled or half-implemented.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "search",
+            "discovery",
+            "tool-health",
+            "uptime",
+            "mcp-registry"
+          ],
+          "tier": "Official",
+          "tools": [
+            "check_server",
+            "get_server",
+            "search_tools"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Search engine for MCP tools that work: every hosted MCP server checked hourly, ranked by uptime.",
+  "name": "io.github.stacklok/contextdog",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://contextdog.com/mcp"
+    }
+  ],
+  "title": "ContextDog",
+  "version": "1.0.1"
+}
