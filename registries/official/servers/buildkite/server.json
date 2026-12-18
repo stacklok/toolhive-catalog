@@ -8,7 +8,7 @@
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-12-11T04:00:14Z",
+            "last_updated": "2026-12-18T01:03:19Z",
             "stars": 50
           },
           "overview": "## Buildkite MCP Server\n\nThe buildkite MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Buildkite CI/CD pipelines through a structured, AI-friendly interface. It enables AI-driven workflows to inspect builds, trigger pipelines, monitor execution status, and analyze failures — all without switching tools or manually navigating the Buildkite UI. This server is well suited for developer productivity, CI/CD observability, incident response, and automated release workflows powered by AI.",
@@ -1333,7 +1333,7 @@
                 "readOnlyHint": true,
                 "title": "Get Build Failure Summary"
               },
-              "description": "Diagnose a whole-build failure in one call. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. A test with failure_detail_status 'not_retrieved' had no execution fetched for its job; call get_failed_executions with its test_suite_slug and run_id (page past 100 if needed). When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
+              "description": "Diagnose a whole-build failure in one call. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason and failure_expanded (expected vs actual, backtrace) from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. Call get_failed_executions (test_suite_slug, run_id; page past 100 if needed) only for tests missing that detail: failure_detail_status 'not_retrieved', content_truncated, or include_failure_expanded false. When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -1403,7 +1403,7 @@
                     "type": "integer"
                   },
                   "max_jobs": {
-                    "description": "Maximum problem jobs to return (default 10, server may enforce a lower maximum, absolute max 50). Blocking failed, timed-out, and expired jobs fill the limit first, followed by canceled jobs, then soft-failed jobs. Unless include_never_ran_jobs is false, remaining slots are filled first by jobs stopped by a failed dependency (waiting_failed, blocked_failed, unblocked_failed), then by broken jobs excluded by pipeline configuration.",
+                    "description": "Default 10, max 50 or a lower server limit. Priority: blocking failures, timeouts and expired jobs, then canceled jobs, then soft failures. If include_never_ran_jobs is true, dependency failures precede broken jobs in the remaining slots.",
                     "type": "integer"
                   },
                   "max_test_runs": {
@@ -1656,6 +1656,14 @@
                   },
                   "time_period": {
                     "description": "1h (default), 24h or 7d. Requires history or history_comparison; does not affect hourly_changes.",
+                    "type": "string"
+                  },
+                  "view": {
+                    "description": "Initial chart for history or history_comparison: activity (default) for capacity and backlog, wait_times for percentiles. Does not change the data returned.",
+                    "enum": [
+                      "activity",
+                      "wait_times"
+                    ],
                     "type": "string"
                   }
                 },
@@ -1910,12 +1918,12 @@
                 "readOnlyHint": true,
                 "title": "Get Job Diagnostics"
               },
-              "description": "Get diagnostic evidence for a job UUID: lifecycle, timings, retry policy, concurrency and capacity requirements, with optional dependency expansion, recorded events, queue insights and server-provided findings and leads. Read each section's limitations and each finding's evidence, limits and next_check. Empty findings do not establish that the job is healthy. Null means evidence was not obtained, not an empty result. Context is current, not historical; queue insights do not establish why this job waited. Requires the Job Diagnostics feature enabled for the organization.",
+              "description": "Get diagnostic evidence for a job UUID: lifecycle, timings, retry policy, concurrency and capacity requirements, with optional dependency expansion, queue insights and server-provided findings and leads. To investigate a failed command, pass include='errors' for OSC error reports and up to 4 KiB of log output from the last report. For the job Timeline or to investigate hosted agent startup delays or failures, pass include='events'. In events.items, read details.message on entries with type 'hosted_agent' for VM provisioning, concurrency limits and container startup when available. Read each section's limitations and each finding's evidence, limits and next_check. Empty findings do not establish that the job is healthy. Null means evidence was not obtained, not an empty result. Context is current, not historical; queue insights do not establish why this job waited. Requires the Job Diagnostics feature enabled for the organization.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
                   "include": {
-                    "description": "Comma-separated: auto, dependencies, events, insights, guidance. Omit to leave optional reads and guidance off. auto selects evidence based on the job and availability; explicit evidence includes can extend it. guidance adds findings from returned evidence without extra reads. Availability depends on permissions and feature flags.",
+                    "description": "Comma-separated: auto, dependencies, errors, events, insights, guidance. Omit to skip optional reads and guidance. auto selects evidence based on the job and availability but never requests errors. Add errors explicitly for OSC reports and a log excerpt (requires read_build_logs). events requests recorded job events and, when available, hosted agent lifecycle events. guidance adds findings from returned evidence without extra reads. Availability depends on permissions and feature flags.",
                     "type": "string"
                   },
                   "job_id": {
@@ -2736,7 +2744,7 @@
                     "type": "string"
                   },
                   "state": {
-                    "description": "Filter builds by state (scheduled, running, passed, failed, canceled, skipped)",
+                    "description": "Filter builds by state (scheduled, running, passed, failed, canceled, skipped). Separate multiple states with commas, e.g. 'running,scheduled'.",
                     "type": "string"
                   },
                   "telemetry": {
@@ -4359,16 +4367,16 @@
                 "readOnlyHint": true,
                 "title": "Search Logs"
               },
-              "description": "Search log entries using regex patterns with optional context lines. For recent failures, try 'tail_logs' first, then use search_logs with patterns like 'error|failed|exception' and limit: 10-20. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
+              "description": "Search log entries using regex patterns with optional context lines. For recent failures, try 'tail_logs' first, then use search_logs with a pattern like 'error|failed|exception', reverse: true and limit: 10-20. Specific markers are less noisy, such as 'Failure/Error' (RSpec), '\\.go:\\d+:\\d+' (Go compiler errors) or 'exited with status'. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
                   "after_context": {
-                    "description": "Lines after each match; ignored when context is nonzero",
+                    "description": "Later lines in the log after each match, even with reverse; ignored when context is nonzero",
                     "type": "integer"
                   },
                   "before_context": {
-                    "description": "Lines before each match; ignored when context is nonzero",
+                    "description": "Earlier lines in the log before each match, even with reverse; ignored when context is nonzero",
                     "type": "integer"
                   },
                   "build_number": {
@@ -4380,6 +4388,7 @@
                     "type": "string"
                   },
                   "case_sensitive": {
+                    "description": "Match case; defaults to false",
                     "type": "boolean"
                   },
                   "context": {
@@ -4391,6 +4400,7 @@
                     "type": "boolean"
                   },
                   "invert_match": {
+                    "description": "Return entries that do not match; use with a narrow pattern and a limit",
                     "type": "boolean"
                   },
                   "job_id": {
@@ -4412,7 +4422,7 @@
                     "type": "string"
                   },
                   "reverse": {
-                    "description": "Search from the end of the log",
+                    "description": "Return matches last to first, applying limit in that order; context lines stay in file order",
                     "type": "boolean"
                   },
                   "seek_start": {
@@ -4543,7 +4553,7 @@
                 "readOnlyHint": true,
                 "title": "Tail Logs"
               },
-              "description": "Show the last N entries from the log file. RECOMMENDED for failure diagnosis - most build failures appear in the final log entries. More token-efficient than read_logs for recent issues. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
+              "description": "Show the last N entries from the log file. RECOMMENDED for failure diagnosis - most build failures appear in the final log entries. If the tail shows only cleanup (container teardown, hooks, artifact upload), use search_logs with reverse: true to find the failure, then read_logs from its rn. More token-efficient than read_logs for recent issues. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
