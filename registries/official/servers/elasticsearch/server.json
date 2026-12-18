@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "docker.elastic.co/mcp/elasticsearch:0.4.6": {
+        "docker.elastic.co/mcp/elasticsearch:0.4.7": {
           "args": [
             "http"
           ],
@@ -84,7 +84,7 @@
           "name": "ES_SSL_SKIP_VERIFY"
         }
       ],
-      "identifier": "docker.elastic.co/mcp/elasticsearch:0.4.6",
+      "identifier": "docker.elastic.co/mcp/elasticsearch:0.4.7",
       "registryType": "oci",
       "transport": {
         "type": "streamable-http",
