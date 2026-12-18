@@ -13,8 +13,8 @@
             "8000"
           ],
           "metadata": {
-            "last_updated": "2026-08-21T02:34:49Z",
-            "stars": 238
+            "last_updated": "2026-12-18T02:14:57Z",
+            "stars": 293
           },
           "overview": "## CrowdStrike Falcon MCP Server\n\nThe crowdstrike-falcon-mcp-server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with the CrowdStrike Falcon platform through a structured, AI-friendly interface. It allows AI-driven workflows to query security telemetry, investigate threats, manage detections, and inspect endpoint posture without switching tools or manually navigating the Falcon console. Beyond read-only investigation, it also exposes CrowdStrike's case management, policy management, exclusions, custom IOA, quarantine, firewall, and remote response (RTR) capabilities by default, so review the full tool list and scope the FALCON_MCP_MODULES env var before granting broad access. This server is particularly useful for security operations (SOC), incident response, threat hunting, and security analysis workflows augmented by AI.",
           "permissions": {

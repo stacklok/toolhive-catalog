@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "docker.io/mongodb/mongodb-mcp-server:3.5.0": {
           "metadata": {
-            "last_updated": "2026-08-14T03:00:19Z",
-            "stars": 1097
+            "last_updated": "2026-12-18T02:14:56Z",
+            "stars": 1173
           },
           "overview": "## MongoDB MCP Server\n\nThe mongodb MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with MongoDB databases through a structured, AI-friendly interface. It allows AI-driven workflows to inspect collections, query documents, and reason about schema-less data without switching tools or embedding MongoDB-specific drivers in the client. This server is especially useful for application development, data exploration, debugging, and analytics workflows where MongoDB is the primary data store.",
           "permissions": {
