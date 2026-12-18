@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/vercel-react-view-transitions:0.5.2"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/vercel-react-view-transitions:0.5.3"
     },
     {
       "registryType": "git",
       "url": "https://github.com/vercel-labs/agent-skills",
-      "ref": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "subfolder": "skills/react-view-transitions"
     }
   ]

@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.stacklok",
+  "name": "pstack-principle-guard-the-context-window",
+  "title": "Pstack Principle Guard The Context Window",
+  "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+  "version": "0.1.0",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/cursor/plugins",
+    "type": "git"
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-principle-guard-the-context-window:0.1.0"
+    },
+    {
+      "registryType": "git",
+      "url": "https://github.com/cursor/plugins",
+      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "subfolder": "pstack/skills/principle-guard-the-context-window"
+    }
+  ]
+}

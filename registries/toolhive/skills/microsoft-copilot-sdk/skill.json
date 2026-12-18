@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/microsoft-copilot-sdk:0.1.4"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/microsoft-copilot-sdk:0.1.5"
     },
     {
       "registryType": "git",
       "url": "https://github.com/microsoft/skills",
-      "ref": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "ref": "97ff865966d669c47be27703977f30df64d3533b",
       "subfolder": ".github/skills/copilot-sdk"
     }
   ]
