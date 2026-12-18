@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.stacklok",
+  "name": "pstack-maintain-verification-skill",
+  "title": "Pstack Maintain Verification Skill",
+  "description": "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or \"audit the verify skill\".",
+  "version": "0.1.0",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/cursor/plugins",
+    "type": "git"
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-maintain-verification-skill:0.1.0"
+    },
+    {
+      "registryType": "git",
+      "url": "https://github.com/cursor/plugins",
+      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "subfolder": "pstack/skills/maintain-verification-skill"
+    }
+  ]
+}

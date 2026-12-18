@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-best-practices:0.2.1"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/clickhouse-best-practices:0.2.2"
     },
     {
       "registryType": "git",
       "url": "https://github.com/ClickHouse/agent-skills",
-      "ref": "0d6915c5bfff79282e40e424394e9691cafd488d",
+      "ref": "0f0d2a01c3043888aeadefe98ade9c710a611d9c",
       "subfolder": "skills/clickhouse-best-practices"
     }
   ]

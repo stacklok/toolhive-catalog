@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare:0.7.3"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/cloudflare:0.8.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/cloudflare/skills",
-      "ref": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "ref": "a1a43d22585ad23bc4e51dc45dd70be030315939",
       "subfolder": "skills/cloudflare"
     }
   ]

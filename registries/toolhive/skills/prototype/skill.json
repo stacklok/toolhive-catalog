@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/prototype:0.4.8"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/prototype:0.4.10"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mattpocock/skills",
-      "ref": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+      "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
       "subfolder": "skills/engineering/prototype"
     }
   ]
