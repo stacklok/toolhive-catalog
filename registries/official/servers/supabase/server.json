@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.22.0": {
           "metadata": {
-            "last_updated": "2026-12-04T01:19:38Z",
+            "last_updated": "2026-12-18T01:03:33Z",
             "stars": 2612
           },
           "overview": "## Supabase MCP Server\n\nThe supabase MCP server connects Supabase projects to AI assistants for managing tables, fetching config, and querying data. The server enables MCP-based access to Supabase platform capabilities through the Management API, database operations, Edge Functions deployment, and branch management features, authenticated via environment variables.",
@@ -476,6 +476,7 @@
                     "description": "The region to create the project in.",
                     "enum": [
                       "us-west-1",
+                      "us-west-2",
                       "us-east-1",
                       "us-east-2",
                       "ca-central-1",
@@ -826,7 +827,7 @@
                 "readOnlyHint": true,
                 "title": "Get project issues"
               },
-              "description": "Gets current project issues grouped by check, with security, performance, and health check coverage. Start here when debugging or after DDL changes. IDs identify checks within this project, not persistent incidents. An unavailable check is not a clean assessment. Include docs_url as a clickable remediation link.",
+              "description": "Gets current project issues grouped by check, with security, performance, and health check coverage. Start here when debugging or after DDL changes. IDs identify checks within this project, not persistent incidents. An unavailable check is not a clean assessment, and an unsupported check means the platform does not offer that category. Include docs_url as a clickable remediation link.",
               "inputSchema": {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "additionalProperties": false,
