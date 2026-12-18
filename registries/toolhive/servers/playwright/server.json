@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "mcr.microsoft.com/playwright/mcp:v0.0.87": {
+        "mcr.microsoft.com/playwright/mcp:v0.0.88": {
           "metadata": {
             "last_updated": "2026-12-11T03:59:10Z",
             "stars": 28552
@@ -1218,7 +1218,7 @@
           "name": "PLAYWRIGHT_MCP_VIEWPORT_SIZE"
         }
       ],
-      "identifier": "mcr.microsoft.com/playwright/mcp:v0.0.87",
+      "identifier": "mcr.microsoft.com/playwright/mcp:v0.0.88",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
