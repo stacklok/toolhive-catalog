@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "mcr.microsoft.com/playwright/mcp:v0.0.88": {
           "metadata": {
-            "last_updated": "2026-12-11T03:59:02Z",
+            "last_updated": "2026-12-18T01:01:54Z",
             "stars": 28552
           },
           "overview": "## Playwright MCP Server\n\nThe playwright MCP server provides browser automation capabilities using Playwright. The server enables comprehensive browser automation supporting Chromium, Firefox, and WebKit, with full control over page interactions including clicks, typing, navigation, and screenshots. Additional capabilities include network request monitoring, console message capture for debugging, form filling, file uploads, and dialog handling for complete workflow automation.",
@@ -644,13 +644,13 @@
                 "readOnlyHint": true,
                 "title": "List network requests"
               },
-              "description": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
+              "description": "Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
                 "properties": {
                   "all": {
-                    "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false.",
+                    "description": "Include retained network requests from earlier navigations, not just since the last navigation. Defaults to false.",
                     "type": "boolean"
                   },
                   "filename": {
