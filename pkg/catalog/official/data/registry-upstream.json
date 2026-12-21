@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/stacklok/toolhive-core/main/registry/types/data/upstream-registry.schema.json",
   "version": "1.0.0",
   "meta": {
-    "last_updated": "2026-12-14T18:13:52Z"
+    "last_updated": "2026-12-21T18:11:09Z"
   },
   "data": {
     "servers": [
@@ -1819,7 +1819,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "public.ecr.aws/awslabs-mcp/awslabs/aws-api-mcp-server:1.6.1",
+            "identifier": "public.ecr.aws/awslabs-mcp/awslabs/aws-api-mcp-server:1.6.2",
             "transport": {
               "type": "stdio"
             },
@@ -1883,7 +1883,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "public.ecr.aws/awslabs-mcp/awslabs/aws-api-mcp-server:1.6.1": {
+              "public.ecr.aws/awslabs-mcp/awslabs/aws-api-mcp-server:1.6.2": {
                 "metadata": {
                   "last_updated": "2026-11-19T22:32:34Z",
                   "stars": 8859
@@ -8040,7 +8040,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/buildkite/buildkite-mcp-server:1.42.0",
+            "identifier": "ghcr.io/buildkite/buildkite-mcp-server:1.45.0",
             "transport": {
               "type": "stdio"
             },
@@ -8077,12 +8077,12 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/buildkite/buildkite-mcp-server:1.42.0": {
+              "ghcr.io/buildkite/buildkite-mcp-server:1.45.0": {
                 "args": [
                   "stdio"
                 ],
                 "metadata": {
-                  "last_updated": "2026-12-11T04:00:14Z",
+                  "last_updated": "2026-12-18T01:03:19Z",
                   "stars": 50
                 },
                 "overview": "## Buildkite MCP Server\n\nThe buildkite MCP server is a Model Context Protocol (MCP) server that allows AI assistants and agents to interact directly with Buildkite CI/CD pipelines through a structured, AI-friendly interface. It enables AI-driven workflows to inspect builds, trigger pipelines, monitor execution status, and analyze failures — all without switching tools or manually navigating the Buildkite UI. This server is well suited for developer productivity, CI/CD observability, incident response, and automated release workflows powered by AI.",
@@ -9407,7 +9407,7 @@
                       "readOnlyHint": true,
                       "title": "Get Build Failure Summary"
                     },
-                    "description": "Diagnose a whole-build failure in one call. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. A test with failure_detail_status 'not_retrieved' had no execution fetched for its job; call get_failed_executions with its test_suite_slug and run_id (page past 100 if needed). When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
+                    "description": "Diagnose a whole-build failure in one call. Returns build.state, build.job_state_counts (every job's state tally; when present, confirms whether returned jobs are the only problems without list_jobs), terminal problem jobs, canceled jobs, promised failures from running jobs, soft-failed jobs (soft_failed true: the step's soft_fail allowed that exit status, so they did not block the build; soft_failed is authoritative, no pipeline configuration read needed; listed after blocking failures and canceled jobs — not proof the problem is harmless, but do not dig into their logs, retry, or fix them unless the user asks or evidence links them to the reported failure), and, unless include_never_ran_jobs is false, jobs that never ran in the remaining max_jobs slots (waiting_failed/blocked_failed/unblocked_failed: failed dependency; broken: excluded by pipeline configuration — no logs, never the cause), and size-bounded logs, annotations, and failed Test Engine tests. Each terminal failed or timed-out job carries failed_tests (only enabled tests whose every execution within that job failed, with failure_reason and failure_expanded (expected vs actual, backtrace) from that job's newest failed execution) and failed_tests_status ('found', 'none_recorded', 'ingestion_pending', or 'unavailable'). Empty or absent failed_tests does NOT mean tests passed: follow failed_tests_hint and use log_tail as the authoritative fallback. Call get_failed_executions (test_suite_slug, run_id; page past 100 if needed) only for tests missing that detail: failure_detail_status 'not_retrieved', content_truncated, or include_failure_expanded false. When run_id is absent, the suite has several runs for this build or none: list them with get_build_test_engine_runs and query each. Tests include Test Engine labels such as 'flaky' and executions_count_by_result within that job (failed: 2 means the first run and retry both failed, so logs can report more failures than failed_tests lists); no extra test calls are needed for these fields. If a failed test is labeled 'flaky', do not stop at the label: trace the actual error (failure_reason, failure_expanded, or the job log) and propose a permanent fix. Never conclude a failure is flaky from a PR or commit title alone. Retry the job with retry_job only when the user explicitly permits it. When artifact listings are enabled and accessible, returned failed, timed-out, and canceled jobs include uploaded artifacts (max_artifacts shared across jobs; ranked: failed-test files, screenshots, then logs; artifacts_truncated when more exist). Uploaded test logs and screenshots often hold the server-side error a job log lacks. Unrendered annotation content is in body (Markdown or HTML; safety filtering applies); artifact:// references name artifacts of this build, fetchable with list_artifacts_for_build and get_artifact.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
@@ -9477,7 +9477,7 @@
                           "type": "integer"
                         },
                         "max_jobs": {
-                          "description": "Maximum problem jobs to return (default 10, server may enforce a lower maximum, absolute max 50). Blocking failed, timed-out, and expired jobs fill the limit first, followed by canceled jobs, then soft-failed jobs. Unless include_never_ran_jobs is false, remaining slots are filled first by jobs stopped by a failed dependency (waiting_failed, blocked_failed, unblocked_failed), then by broken jobs excluded by pipeline configuration.",
+                          "description": "Default 10, max 50 or a lower server limit. Priority: blocking failures, timeouts and expired jobs, then canceled jobs, then soft failures. If include_never_ran_jobs is true, dependency failures precede broken jobs in the remaining slots.",
                           "type": "integer"
                         },
                         "max_test_runs": {
@@ -9730,6 +9730,14 @@
                         },
                         "time_period": {
                           "description": "1h (default), 24h or 7d. Requires history or history_comparison; does not affect hourly_changes.",
+                          "type": "string"
+                        },
+                        "view": {
+                          "description": "Initial chart for history or history_comparison: activity (default) for capacity and backlog, wait_times for percentiles. Does not change the data returned.",
+                          "enum": [
+                            "activity",
+                            "wait_times"
+                          ],
                           "type": "string"
                         }
                       },
@@ -9984,12 +9992,12 @@
                       "readOnlyHint": true,
                       "title": "Get Job Diagnostics"
                     },
-                    "description": "Get diagnostic evidence for a job UUID: lifecycle, timings, retry policy, concurrency and capacity requirements, with optional dependency expansion, recorded events, queue insights and server-provided findings and leads. Read each section's limitations and each finding's evidence, limits and next_check. Empty findings do not establish that the job is healthy. Null means evidence was not obtained, not an empty result. Context is current, not historical; queue insights do not establish why this job waited. Requires the Job Diagnostics feature enabled for the organization.",
+                    "description": "Get diagnostic evidence for a job UUID: lifecycle, timings, retry policy, concurrency and capacity requirements, with optional dependency expansion, queue insights and server-provided findings and leads. To investigate a failed command, pass include='errors' for OSC error reports and up to 4 KiB of log output from the last report. For the job Timeline or to investigate hosted agent startup delays or failures, pass include='events'. In events.items, read details.message on entries with type 'hosted_agent' for VM provisioning, concurrency limits and container startup when available. Read each section's limitations and each finding's evidence, limits and next_check. Empty findings do not establish that the job is healthy. Null means evidence was not obtained, not an empty result. Context is current, not historical; queue insights do not establish why this job waited. Requires the Job Diagnostics feature enabled for the organization.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
                         "include": {
-                          "description": "Comma-separated: auto, dependencies, events, insights, guidance. Omit to leave optional reads and guidance off. auto selects evidence based on the job and availability; explicit evidence includes can extend it. guidance adds findings from returned evidence without extra reads. Availability depends on permissions and feature flags.",
+                          "description": "Comma-separated: auto, dependencies, errors, events, insights, guidance. Omit to skip optional reads and guidance. auto selects evidence based on the job and availability but never requests errors. Add errors explicitly for OSC reports and a log excerpt (requires read_build_logs). events requests recorded job events and, when available, hosted agent lifecycle events. guidance adds findings from returned evidence without extra reads. Availability depends on permissions and feature flags.",
                           "type": "string"
                         },
                         "job_id": {
@@ -10810,7 +10818,7 @@
                           "type": "string"
                         },
                         "state": {
-                          "description": "Filter builds by state (scheduled, running, passed, failed, canceled, skipped)",
+                          "description": "Filter builds by state (scheduled, running, passed, failed, canceled, skipped). Separate multiple states with commas, e.g. 'running,scheduled'.",
                           "type": "string"
                         },
                         "telemetry": {
@@ -12433,16 +12441,16 @@
                       "readOnlyHint": true,
                       "title": "Search Logs"
                     },
-                    "description": "Search log entries using regex patterns with optional context lines. For recent failures, try 'tail_logs' first, then use search_logs with patterns like 'error|failed|exception' and limit: 10-20. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
+                    "description": "Search log entries using regex patterns with optional context lines. For recent failures, try 'tail_logs' first, then use search_logs with a pattern like 'error|failed|exception', reverse: true and limit: 10-20. Specific markers are less noisy, such as 'Failure/Error' (RSpec), '\\.go:\\d+:\\d+' (Go compiler errors) or 'exited with status'. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
                         "after_context": {
-                          "description": "Lines after each match; ignored when context is nonzero",
+                          "description": "Later lines in the log after each match, even with reverse; ignored when context is nonzero",
                           "type": "integer"
                         },
                         "before_context": {
-                          "description": "Lines before each match; ignored when context is nonzero",
+                          "description": "Earlier lines in the log before each match, even with reverse; ignored when context is nonzero",
                           "type": "integer"
                         },
                         "build_number": {
@@ -12454,6 +12462,7 @@
                           "type": "string"
                         },
                         "case_sensitive": {
+                          "description": "Match case; defaults to false",
                           "type": "boolean"
                         },
                         "context": {
@@ -12465,6 +12474,7 @@
                           "type": "boolean"
                         },
                         "invert_match": {
+                          "description": "Return entries that do not match; use with a narrow pattern and a limit",
                           "type": "boolean"
                         },
                         "job_id": {
@@ -12486,7 +12496,7 @@
                           "type": "string"
                         },
                         "reverse": {
-                          "description": "Search from the end of the log",
+                          "description": "Return matches last to first, applying limit in that order; context lines stay in file order",
                           "type": "boolean"
                         },
                         "seek_start": {
@@ -12617,7 +12627,7 @@
                       "readOnlyHint": true,
                       "title": "Tail Logs"
                     },
-                    "description": "Show the last N entries from the log file. RECOMMENDED for failure diagnosis - most build failures appear in the final log entries. More token-efficient than read_logs for recent issues. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
+                    "description": "Show the last N entries from the log file. RECOMMENDED for failure diagnosis - most build failures appear in the final log entries. If the tail shows only cleanup (container teardown, hooks, artifact upload), use search_logs with reverse: true to find the failure, then read_logs from its rn. More token-efficient than read_logs for recent issues. The json format: {ts: timestamp_ms, c: content, rn: row_number}.",
                     "inputSchema": {
                       "additionalProperties": false,
                       "properties": {
@@ -16474,7 +16484,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.9.2",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/context7:4.9.13",
             "transport": {
               "type": "stdio"
             },
@@ -16490,9 +16500,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/context7:4.9.2": {
+              "ghcr.io/stacklok/dockyard/npx/context7:4.9.13": {
                 "metadata": {
-                  "last_updated": "2026-12-04T01:08:35Z",
+                  "last_updated": "2026-12-18T01:00:12Z",
                   "stars": 52568
                 },
                 "overview": "## Context7 MCP Server\n\nThe context7 MCP server is a Model Context Protocol (MCP) server that provides AI assistants with direct access to up-to-date library and framework documentation from Context7, running as a local MCP service. It allows AI-driven workflows to retrieve current, authoritative docs and examples for popular programming languages, frameworks, and tools — helping models generate accurate, version-appropriate code and explanations without relying solely on training data. It is particularly valuable for local development environments, IDE-integrated assistants, and workflows where developers want documentation access to run alongside other local MCP tools.",
@@ -16529,7 +16539,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Retrieves and queries up-to-date documentation and code examples from Context7 for any programming library or framework.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
+                    "description": "Use this whenever you write code that uses a library, framework, SDK, API, CLI tool, or cloud service, or answer a question about one, even when you are confident: your training data can be out of date. Skip it for general concepts, edits that use only the library APIs already in the user's code, and docs the user pasted. Retrieves up-to-date documentation and code examples from Context7.\n\nYou must call 'Resolve Context7 Library ID' tool first to obtain the exact Context7-compatible library ID required to use this tool, UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nDo not call this tool more than 3 times per question.\n\nIf you know the programming language the user is working in, pass it as `language` so the results match their setup.\n\nIf the user's project or question names a version of the library (package.json, a lockfile, \"Next.js 14\"), pass it as `version`. Context7 serves that version's documentation, or the closest version it has, and says which one it served.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -16565,7 +16575,7 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Resolves a package/product name to a Context7-compatible library ID and returns matching libraries.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
+                    "description": "Call this first for a question about a library, SDK, API, or CLI tool, unless the user pasted its docs. Returns library IDs.\n\nYou MUST call this function before 'Query Documentation' tool to obtain a valid Context7-compatible library ID UNLESS the user explicitly provides a library ID in the format '/org/project' or '/org/project/version' in their query.\n\nEach result includes:\n- Library ID: Context7-compatible identifier (format: /org/project)\n- Name: Library or package name\n- Description: Short summary\n- Code Snippets: Number of available code examples\n- Source Reputation: Authority indicator (High, Medium, Low, or Unknown)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nFor best results, select libraries based on name match, source reputation, snippet coverage, benchmark score, and relevance to your use case.\n\nSelection Process:\n1. Analyze the query to understand what library/package the user is looking for\n2. Return the most relevant match based on:\n- Name similarity to the query (exact matches prioritized)\n- Description relevance to the query's intent\n- Documentation coverage (prioritize libraries with higher Code Snippet counts)\n- Source reputation (consider libraries with High or Medium reputation more authoritative)\n- Benchmark Score: Quality indicator (100 is the highest score)\n\nResponse Format:\n- Return the selected library ID in a clearly marked section\n- Provide a brief explanation for why this library was chosen\n- If multiple good matches exist, acknowledge this but proceed with the most relevant one\n- If no good matches exist, clearly state this and suggest query refinements\n\nFor ambiguous queries, request clarification before proceeding with a best-guess match.\n\nIMPORTANT: Do not call this tool more than 3 times per question. If you cannot find what you need after 3 calls, use the best result you have.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
@@ -16792,8 +16802,8 @@
                   "8000"
                 ],
                 "metadata": {
-                  "last_updated": "2026-08-21T02:34:49Z",
-                  "stars": 238
+                  "last_updated": "2026-12-18T02:14:57Z",
+                  "stars": 293
                 },
                 "overview": "## CrowdStrike Falcon MCP Server\n\nThe crowdstrike-falcon-mcp-server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with the CrowdStrike Falcon platform through a structured, AI-friendly interface. It allows AI-driven workflows to query security telemetry, investigate threats, manage detections, and inspect endpoint posture without switching tools or manually navigating the Falcon console. Beyond read-only investigation, it also exposes CrowdStrike's case management, policy management, exclusions, custom IOA, quarantine, firewall, and remote response (RTR) capabilities by default, so review the full tool list and scope the FALCON_MCP_MODULES env var before granting broad access. This server is particularly useful for security operations (SOC), incident response, threat hunting, and security analysis workflows augmented by AI.",
                 "permissions": {
@@ -19304,7 +19314,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.elastic.co/mcp/elasticsearch:0.4.6",
+            "identifier": "docker.elastic.co/mcp/elasticsearch:0.4.7",
             "transport": {
               "type": "streamable-http",
               "url": "http://localhost:8080"
@@ -19339,7 +19349,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.elastic.co/mcp/elasticsearch:0.4.6": {
+              "docker.elastic.co/mcp/elasticsearch:0.4.7": {
                 "args": [
                   "http"
                 ],
@@ -23317,7 +23327,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/github/github-mcp-server:v2.3.0",
+            "identifier": "ghcr.io/github/github-mcp-server:v2.4.1",
             "transport": {
               "type": "stdio"
             },
@@ -23346,9 +23356,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/github/github-mcp-server:v2.3.0": {
+              "ghcr.io/github/github-mcp-server:v2.4.1": {
                 "metadata": {
-                  "last_updated": "2026-11-27T01:52:22Z",
+                  "last_updated": "2026-12-18T01:02:55Z",
                   "stars": 28440
                 },
                 "overview": "## GitHub MCP Server\n\nThe GitHub MCP server enables AI assistants to work directly with **GitHub repositories and resources** inside AI-driven workflows. It provides structured access to code, issues, pull requests, and repository metadata so assistants can reason about projects, propose changes, and manage collaboration without switching between tools.\n\nThis server is ideal for development, code review, project planning, and repository exploration workflows that benefit from tight integration with GitHub.",
@@ -24363,6 +24373,17 @@
                           ],
                           "type": "string"
                         },
+                        "status": {
+                          "description": "Initial planning status (create only). Only open statuses are supported. Draft and Backlog are backlog; Todo is planned; In progress and In review are started. Omit to use the default status, Backlog.",
+                          "enum": [
+                            "Draft",
+                            "Backlog",
+                            "Todo",
+                            "In progress",
+                            "In review"
+                          ],
+                          "type": "string"
+                        },
                         "title": {
                           "description": "Issue title",
                           "type": "string"
@@ -25321,7 +25342,7 @@
                       "readOnlyHint": true,
                       "title": "Search issues"
                     },
-                    "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue.",
+                    "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue. Filter by planning status with the status: qualifier, for example status:\"In progress\". Statuses: Draft, Backlog, Todo, In progress, In review, Done, Not planned, Duplicate.",
                     "inputSchema": {
                       "properties": {
                         "fields": {
@@ -25755,6 +25776,62 @@
                   },
                   {
                     "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "openWorldHint": true,
+                      "readOnlyHint": false,
+                      "title": "Update Issue Status"
+                    },
+                    "description": "Set an issue's planning status (not a GitHub Projects Status field). Read it with issue_read (method: get). Done, Not planned, and Duplicate close the issue; other statuses keep it open or reopen it. For Duplicate, set duplicate_of to the canonical issue number in the same repository. Status cannot be cleared.",
+                    "inputSchema": {
+                      "properties": {
+                        "duplicate_of": {
+                          "description": "The canonical issue number. Required only for Duplicate.",
+                          "minimum": 1,
+                          "type": "number"
+                        },
+                        "issue_number": {
+                          "description": "The issue number to update",
+                          "minimum": 1,
+                          "type": "number"
+                        },
+                        "owner": {
+                          "description": "Repository owner (username or organization)",
+                          "type": "string",
+                          "x-mcp-header": "owner"
+                        },
+                        "repo": {
+                          "description": "Repository name",
+                          "type": "string",
+                          "x-mcp-header": "repo"
+                        },
+                        "status": {
+                          "description": "The planning status to assign.",
+                          "enum": [
+                            "Draft",
+                            "Backlog",
+                            "Todo",
+                            "In progress",
+                            "In review",
+                            "Done",
+                            "Not planned",
+                            "Duplicate"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "owner",
+                        "repo",
+                        "issue_number",
+                        "status"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "update_issue_status"
+                  },
+                  {
+                    "annotations": {
                       "idempotentHint": false,
                       "readOnlyHint": false,
                       "title": "Edit pull request"
@@ -25904,6 +25981,7 @@
                   "sub_issue_write",
                   "ui_get",
                   "update_issue_comment",
+                  "update_issue_status",
                   "update_pull_request",
                   "update_pull_request_branch"
                 ]
@@ -31278,7 +31356,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/heroku-mcp-server:1.2.15",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/heroku-mcp-server:1.3.0",
             "transport": {
               "type": "stdio"
             },
@@ -31300,9 +31378,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/heroku-mcp-server:1.2.15": {
+              "ghcr.io/stacklok/dockyard/npx/heroku-mcp-server:1.3.0": {
                 "metadata": {
-                  "last_updated": "2026-11-20T09:50:32Z",
+                  "last_updated": "2026-12-18T01:03:42Z",
                   "stars": 77
                 },
                 "overview": "## Heroku MCP Server\n\nThe heroku-mcp-server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with the Heroku platform through a structured, AI-friendly interface. It allows AI-driven workflows to inspect applications, manage deployments, review configuration, and reason about runtime behavior without switching tools or manually using the Heroku CLI or dashboard. Key capabilities include application lifecycle management, deployment workflows, runtime insight for dynos and process scaling, and operational visibility through logs and platform metadata.",
@@ -31337,8 +31415,13 @@
                 "tier": "Official",
                 "tool_definitions": [
                   {
-                    "annotations": {},
-                    "description": "Create add-on: specify service, plan, custom names",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Provision an add-on"
+                    },
+                    "description": "Provision an add-on on an app (billed to the app owner per plan). Adds config vars and restarts the app when provisioning completes; returns before then (check get_addon_info). Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31347,7 +31430,11 @@
                           "type": "string"
                         },
                         "as": {
-                          "description": "Custom attachment name. Used for config vars prefix. Must be unique in app",
+                          "description": "Name for the initial attachment, used as the config var prefix. If it names an existing attachment (e.g. DATABASE), that attachment is replaced",
+                          "type": "string"
+                        },
+                        "confirm": {
+                          "description": "App name. Pass it only after the user has approved overwriting the existing config vars or attachment the CLI warns about (e.g. `as` naming an existing attachment replaces it). The CLI asks only in that case; without this the call stalls at its prompt",
                           "type": "string"
                         },
                         "name": {
@@ -31368,7 +31455,12 @@
                     "name": "create_addon"
                   },
                   {
-                    "annotations": {},
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Create a Heroku app"
+                    },
                     "description": "Create app: custom name, region (US/EU), team, private space",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -31400,13 +31492,18 @@
                     "name": "create_app"
                   },
                   {
-                    "annotations": {},
-                    "description": "\nRun code/commands in Heroku one-off dyno with network and filesystem access.\n\nRequirements:\n- Show command output\n- Use app_info for buildpack detection\n- Support shell setup commands\n- Use stdout/stderr\n\nFeatures:\n- Network/filesystem access\n- Environment variables\n- File operations\n- Temp directory handling\n\nUsage:\n1. Use Heroku runtime\n2. Proper syntax/imports\n3. Organized code structure\n4. Package management:\n   - Define dependencies\n   - Minimize external deps\n   - Prefer native modules\n\nExample package.json:\n```json\n{\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"axios\": \"^1.6.0\"\n  }\n}\n```\n",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Run a one-off dyno"
+                    },
+                    "description": "\nRun code/commands in a new one-off dyno of an existing app, with network and filesystem access, and return its output and exit code. The dyno runs the app's deployed code and config vars and is billed while it runs. Confirm with the user before calling.\n\nRequirements:\n- Show command output\n- Use get_app_info for buildpack detection\n- Support shell setup commands\n- Use stdout/stderr\n\nFeatures:\n- Network/filesystem access\n- Environment variables\n- File operations\n- Temp directory handling\n\nUsage:\n1. Use Heroku runtime\n2. Proper syntax/imports\n3. Organized code structure\n4. Package management:\n   - Define dependencies\n   - Minimize external deps\n   - Prefer native modules\n\nExample package.json:\n```json\n{\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"axios\": \"^1.6.0\"\n  }\n}\n```\n",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "command": {
-                          "description": "Command to run in dyno.",
+                          "description": "Shell command to run in the dyno.",
                           "type": "string"
                         },
                         "env": {
@@ -31466,8 +31563,13 @@
                     "name": "deploy_one_off_dyno"
                   },
                   {
-                    "annotations": {},
-                    "description": "Use for all deployments. Deploys new/existing apps, with or without teams/spaces, and env vars to Heroku. Ask for app name if missing. Requires valid app.json via appJson param.",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Deploy to Heroku"
+                    },
+                    "description": "Use for all deployments. If the app exists, builds and releases the code (rootUri or tarballUri) as a new release; team, space, env and appJson settings are ignored. Otherwise creates the app from appJson, provisioning its add-ons and dynos (billed). Ask for app name if missing. appJson must be valid for new apps. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31477,14 +31579,14 @@
                         },
                         "env": {
                           "additionalProperties": {},
-                          "description": "Environment variables overriding app.json values",
+                          "description": "Environment variables overriding app.json values. New apps only.",
                           "propertyNames": {
                             "type": "string"
                           },
                           "type": "object"
                         },
                         "internalRouting": {
-                          "description": "Enable internal routing in private spaces.",
+                          "description": "Enable internal routing for a new app in a private space. Ignored for existing apps.",
                           "type": "boolean"
                         },
                         "name": {
@@ -31494,20 +31596,20 @@
                           "type": "string"
                         },
                         "rootUri": {
-                          "description": "Workspace root directory path.",
+                          "description": "Local project root, packed as the source unless tarballUri is set. A new app's Git remote is added here.",
                           "minLength": 1,
                           "type": "string"
                         },
                         "spaceId": {
-                          "description": "Private space ID for space deployments.",
+                          "description": "Private space ID for a new app. Ignored for existing apps.",
                           "type": "string"
                         },
                         "tarballUri": {
-                          "description": "URL of deployment tarball. Creates from rootUri if not provided.",
+                          "description": "URL of a source tarball to build instead of packing rootUri. For a new app, app.json is then read from it and appJson is unused.",
                           "type": "string"
                         },
                         "teamId": {
-                          "description": "Team ID for team deployments.",
+                          "description": "Team ID to own a new app. Ignored for existing apps.",
                           "type": "string"
                         }
                       },
@@ -31521,8 +31623,13 @@
                     "name": "deploy_to_heroku"
                   },
                   {
-                    "annotations": {},
-                    "description": "Get add-on details: plan, state, billing",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get add-on info"
+                    },
+                    "description": "Get add-on details: plan, price, state, owning app, attachments",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31531,7 +31638,7 @@
                           "type": "string"
                         },
                         "app": {
-                          "description": "App context for add-on lookup. Required for attachment names. Uses Git remote default",
+                          "description": "App context for lookup. Required for attachment names (e.g. DATABASE). Uses Git remote default",
                           "type": "string"
                         }
                       },
@@ -31543,8 +31650,13 @@
                     "name": "get_addon_info"
                   },
                   {
-                    "annotations": {},
-                    "description": "Get app details: config, dynos, addons, access, domains",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get Heroku app info"
+                    },
+                    "description": "Get app details: owner, region, stack, URLs, dyno counts, add-ons, collaborators, pipeline, space",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31553,7 +31665,7 @@
                           "type": "string"
                         },
                         "json": {
-                          "description": "JSON output with full metadata. Default: text format",
+                          "description": "JSON output (app, add-ons, dynos, collaborators, pipeline). Default: text",
                           "type": "boolean"
                         }
                       },
@@ -31565,13 +31677,18 @@
                     "name": "get_app_info"
                   },
                   {
-                    "annotations": {},
-                    "description": "App logs: monitor/debug/filter by dyno/process/source",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get recent app logs"
+                    },
+                    "description": "Get an app's 100 most recent log lines (not streamed), optionally filtered by dyno, process type or source",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "app": {
-                          "description": "Heroku app name. Requires: permissions, Cedar-gen",
+                          "description": "Heroku app name. Cedar-generation apps only: on Fir apps the CLI streams logs instead",
                           "type": "string"
                         },
                         "dynoName": {
@@ -31579,7 +31696,7 @@
                           "type": "string"
                         },
                         "processType": {
-                          "description": "web|worker. All instances. Excludes dynoName",
+                          "description": "Process type, e.g. web or worker (all its dynos). Excludes dynoName",
                           "type": "string"
                         },
                         "source": {
@@ -31595,13 +31712,18 @@
                     "name": "get_app_logs"
                   },
                   {
-                    "annotations": {},
-                    "description": "List service plans: features, pricing, availability",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List add-on plans"
+                    },
+                    "description": "List the plans for an add-on service, cheapest first, with price and default marker",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "json": {
-                          "description": "JSON output with pricing, features, space compatibility. Default: text format",
+                          "description": "JSON output with full plan records. Default: table (slug, name, price, max price)",
                           "type": "boolean"
                         },
                         "service": {
@@ -31617,13 +31739,18 @@
                     "name": "list_addon_plans"
                   },
                   {
-                    "annotations": {},
-                    "description": "List available add-on services and features",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List add-on services"
+                    },
+                    "description": "List available add-on services (slug, name, state)",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "json": {
-                          "description": "JSON output with sharing options and app generation support. Default: basic text",
+                          "description": "JSON output with full service records. Default: table",
                           "type": "boolean"
                         }
                       },
@@ -31633,17 +31760,22 @@
                     "name": "list_addon_services"
                   },
                   {
-                    "annotations": {},
-                    "description": "List add-ons: all apps or specific app, detailed metadata",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List add-ons"
+                    },
+                    "description": "List the add-ons provisioned for a Heroku app (with attachments), or for all accessible apps. Shows plan, price and state.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "all": {
-                          "description": "List all add-ons across accessible apps. Overrides app param, shows full status",
+                          "description": "List add-ons for all accessible apps (no attachments). Overrides app",
                           "type": "boolean"
                         },
                         "app": {
-                          "description": "Filter by app name. Shows add-ons and attachments. Uses Git remote default if omitted",
+                          "description": "App whose add-ons and attachments to list. Uses Git remote default if omitted",
                           "type": "string"
                         }
                       },
@@ -31653,13 +31785,18 @@
                     "name": "list_addons"
                   },
                   {
-                    "annotations": {},
-                    "description": "List Heroku apps: owned, collaborator access, team/space filtering",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List Heroku apps"
+                    },
+                    "description": "List Heroku apps you own or collaborate on, optionally for a team or private space",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "all": {
-                          "description": "Show owned apps and collaborator access. Default: owned only",
+                          "description": "Include apps in all teams. Default: personal apps, or the default team's if one is set",
                           "type": "boolean"
                         },
                         "personal": {
@@ -31667,11 +31804,11 @@
                           "type": "boolean"
                         },
                         "space": {
-                          "description": "Filter by private space name. Excludes team param",
+                          "description": "Filter by private space name. Overrides team",
                           "type": "string"
                         },
                         "team": {
-                          "description": "Filter by team name. Excludes space param",
+                          "description": "Filter by team name. Ignored if space or personal is set",
                           "type": "string"
                         }
                       },
@@ -31681,8 +31818,13 @@
                     "name": "list_apps"
                   },
                   {
-                    "annotations": {},
-                    "description": "Lists Heroku Private Spaces with CIDR blocks, regions, compliance and capacity details. JSON output supported.",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List private spaces"
+                    },
+                    "description": "List the Heroku Private Spaces you can access (name, team, region, state, generation, created date). JSON output has full space metadata.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31697,13 +31839,18 @@
                     "name": "list_private_spaces"
                   },
                   {
-                    "annotations": {},
-                    "description": "Lists accessible Heroku Teams. Use for: viewing teams, checking membership, getting team metadata, and verifying access. JSON output available.",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List teams"
+                    },
+                    "description": "List the Heroku teams you belong to, with your role. JSON output has full team metadata.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "json": {
-                          "description": "Output format control - true for detailed JSON with team metadata, false/omitted for simplified text",
+                          "description": "true for JSON with full team metadata, false/omitted for a table of team and role",
                           "type": "boolean"
                         }
                       },
@@ -31713,8 +31860,13 @@
                     "name": "list_teams"
                   },
                   {
-                    "annotations": {},
-                    "description": "Disable maintenance mode and restore normal app operations",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Turn off maintenance mode"
+                    },
+                    "description": "Disable maintenance mode and restore normal app operations. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31731,8 +31883,13 @@
                     "name": "maintenance_off"
                   },
                   {
-                    "annotations": {},
-                    "description": "Enable maintenance mode and redirect traffic for a Heroku app",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Turn on maintenance mode"
+                    },
+                    "description": "Put a Heroku app in maintenance mode: web requests get the maintenance page while dynos keep running. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31749,8 +31906,13 @@
                     "name": "maintenance_on"
                   },
                   {
-                    "annotations": {},
-                    "description": "Manage backups: schedules, status, verification, recovery",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List database backups"
+                    },
+                    "description": "List database backups, restores and backup schedules",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31767,8 +31929,13 @@
                     "name": "pg_backups"
                   },
                   {
-                    "annotations": {},
-                    "description": "Manage access: credentials, permissions, security, monitoring",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List database credentials"
+                    },
+                    "description": "List database credentials and their state. Does not show passwords or connection URLs",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31789,8 +31956,13 @@
                     "name": "pg_credentials"
                   },
                   {
-                    "annotations": {},
-                    "description": "View database status: config, metrics, resources, health",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get database info"
+                    },
+                    "description": "Show database details: plan, status, PostgreSQL version, data size, tables, connections and followers",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31811,8 +31983,13 @@
                     "name": "pg_info"
                   },
                   {
-                    "annotations": {},
-                    "description": "Stop processes: stuck queries, blocking transactions, runaway operations",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Stop a database query"
+                    },
+                    "description": "Cancel a running query by pid, or with force end its connection. Its transaction is rolled back. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31825,11 +32002,11 @@
                           "type": "string"
                         },
                         "force": {
-                          "description": "Force immediate termination",
+                          "description": "End the whole connection (pg_terminate_backend) instead of cancelling only the query (pg_cancel_backend)",
                           "type": "boolean"
                         },
                         "pid": {
-                          "description": "Process ID to terminate",
+                          "description": "Process ID (pid) of the query, from pg_ps or pg_locks",
                           "type": "number"
                         }
                       },
@@ -31842,8 +32019,13 @@
                     "name": "pg_kill"
                   },
                   {
-                    "annotations": {},
-                    "description": "Analyze locks: blocked queries, deadlocks, concurrency",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List database locks"
+                    },
+                    "description": "List queries holding exclusive locks, with their pid, table, transaction ID, whether the lock was granted, and age",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31868,8 +32050,13 @@
                     "name": "pg_locks"
                   },
                   {
-                    "annotations": {},
-                    "description": "Track maintenance: windows, schedules, progress, planning",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get database maintenance info"
+                    },
+                    "description": "View data add-on maintenance: windows, schedules, status, required-by dates",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31878,7 +32065,7 @@
                           "type": "string"
                         },
                         "database": {
-                          "description": "Database identifier. Format: APP_NAME::DB for other apps. Default: DATABASE_URL",
+                          "description": "Database add-on, attachment or config var, e.g. DATABASE. Shows its most recent maintenance. Default: list maintenances for all data add-ons",
                           "type": "string"
                         }
                       },
@@ -31890,10 +32077,16 @@
                     "name": "pg_maintenance"
                   },
                   {
-                    "annotations": {},
-                    "description": "Find resource-heavy queries: performance, patterns, optimization",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Find slow queries"
+                    },
+                    "description": "Show the queries with the longest total execution time, from pg_stat_statements: time, share of total, calls and I/O time. To clear the statistics, use pg_outliers_reset",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
+                      "additionalProperties": false,
                       "properties": {
                         "app": {
                           "description": "Target app name",
@@ -31906,10 +32099,6 @@
                         "num": {
                           "description": "Number of queries to show. Default: 10",
                           "type": "number"
-                        },
-                        "reset": {
-                          "description": "Reset pg_stat_statements stats",
-                          "type": "boolean"
                         },
                         "truncate": {
                           "description": "Truncate queries to 40 chars",
@@ -31924,8 +32113,40 @@
                     "name": "pg_outliers"
                   },
                   {
-                    "annotations": {},
-                    "description": "Monitor active queries: progress, resources, performance",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Reset query statistics"
+                    },
+                    "description": "Reset the query statistics (pg_stat_statements) that pg_outliers reports on. The collected history is permanently deleted. Confirm with the user before calling.",
+                    "inputSchema": {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "properties": {
+                        "app": {
+                          "description": "Target app name",
+                          "type": "string"
+                        },
+                        "database": {
+                          "description": "Database identifier. Format: APP_NAME::DB for other apps. Default: DATABASE_URL",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "app"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "pg_outliers_reset"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List active queries"
+                    },
+                    "description": "List running queries with their pid, state, user, source, time running and whether they are waiting",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -31938,7 +32159,7 @@
                           "type": "string"
                         },
                         "verbose": {
-                          "description": "Show query plan and memory usage",
+                          "description": "Include idle connections. Default: active queries only",
                           "type": "boolean"
                         }
                       },
@@ -31950,17 +32171,23 @@
                     "name": "pg_ps"
                   },
                   {
-                    "annotations": {},
-                    "description": "Execute SQL queries: analyze, debug, modify schema, manage data",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Run a SQL statement"
+                    },
+                    "description": "Run SQL that can change data or schema: INSERT, UPDATE, DELETE, DDL, or several statements. Changes are committed and cannot be undone. For read-only queries, use pg_query. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
+                      "additionalProperties": false,
                       "properties": {
                         "app": {
                           "description": "app to run command against",
                           "type": "string"
                         },
                         "command": {
-                          "description": "SQL command. Single line. Ignored if file provided",
+                          "description": "SQL to run. Separate statements with \";\". Lines are joined with spaces, so multi-line SQL cannot use \"--\" comments. No psql meta-commands (\\d, \\!)",
                           "type": "string"
                         },
                         "credential": {
@@ -31970,13 +32197,10 @@
                         "database": {
                           "description": "Database identifier: config var, name, ID, alias. Format: APP_NAME::DB for other apps. Default: DATABASE_URL",
                           "type": "string"
-                        },
-                        "file": {
-                          "description": "SQL file path. Ignored if command provided",
-                          "type": "string"
                         }
                       },
                       "required": [
+                        "command",
                         "app"
                       ],
                       "type": "object"
@@ -31984,17 +32208,68 @@
                     "name": "pg_psql"
                   },
                   {
-                    "annotations": {},
-                    "description": "Upgrade PostgreSQL: version migration, compatibility, safety",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Run a read-only SQL query"
+                    },
+                    "description": "Run one read-only SQL query (SELECT, WITH, SHOW, EXPLAIN, TABLE or VALUES) to inspect data, schema and query plans. It runs in a read-only transaction that is rolled back, and is cancelled after 10 seconds. Functions with effects outside the transaction, such as ending sessions, resetting statistics or dblink, are refused. Use pg_psql to change data or schema",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
+                        "app": {
+                          "description": "app to run command against",
+                          "type": "string"
+                        },
+                        "command": {
+                          "description": "One SQL statement starting with SELECT, WITH, SHOW, EXPLAIN, TABLE or VALUES, with no comment before it. \";\" is refused except at the end, even inside strings. Multi-line SQL cannot use \"--\" comments",
+                          "type": "string"
+                        },
+                        "credential": {
+                          "description": "credential to use",
+                          "type": "string"
+                        },
+                        "database": {
+                          "description": "Database identifier: config var, name, ID, alias. Format: APP_NAME::DB for other apps. Default: DATABASE_URL",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "command",
+                        "app"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "pg_query"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Upgrade PostgreSQL version"
+                    },
+                    "description": "Upgrade the PostgreSQL version: schedule (prepare), test (dryrun), start (run) or cancel an upgrade. An upgrade cannot be undone. Confirm with the user before calling.",
+                    "inputSchema": {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "properties": {
+                        "action": {
+                          "description": "prepare: schedule the upgrade of a Standard-tier or higher leader database for its next maintenance window. run: upgrade an Essential-tier database or a follower now (a follower stops following and becomes writable), or start a prepared upgrade on a leader. dryrun: test the upgrade on a temporary follower of a leader database; Heroku emails the results. cancel: cancel a scheduled upgrade that has not started",
+                          "enum": [
+                            "prepare",
+                            "run",
+                            "dryrun",
+                            "cancel"
+                          ],
+                          "type": "string"
+                        },
                         "app": {
                           "description": "Target app name",
                           "type": "string"
                         },
                         "confirm": {
-                          "description": "Confirmation for destructive operation",
+                          "description": "The app name, confirming the user approved this action. The CLI rejects any other value",
                           "type": "string"
                         },
                         "database": {
@@ -32002,25 +32277,32 @@
                           "type": "string"
                         },
                         "version": {
-                          "description": "PostgreSQL version target",
+                          "description": "PostgreSQL version target. Default: latest supported. Not used by cancel",
                           "type": "string"
                         }
                       },
                       "required": [
-                        "app"
+                        "app",
+                        "action",
+                        "confirm"
                       ],
                       "type": "object"
                     },
                     "name": "pg_upgrade"
                   },
                   {
-                    "annotations": {},
-                    "description": "Creates new Heroku deployment pipeline with configurable stages, apps, and team settings",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Create a pipeline"
+                    },
+                    "description": "Create a Heroku pipeline, owned by you or a team, with an existing app as its first app at the given stage",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "app": {
-                          "description": "App to add to pipeline",
+                          "description": "Existing app to add as the first app in the pipeline. The CLI requires it",
                           "type": "string"
                         },
                         "name": {
@@ -32028,7 +32310,7 @@
                           "type": "string"
                         },
                         "stage": {
-                          "description": "Initial pipeline stage",
+                          "description": "Stage of the app in the pipeline",
                           "enum": [
                             "development",
                             "staging",
@@ -32037,7 +32319,7 @@
                           "type": "string"
                         },
                         "team": {
-                          "description": "Team owning the pipeline",
+                          "description": "Team that will own the pipeline. Default: you (or the default team if one is set)",
                           "type": "string"
                         }
                       },
@@ -32050,8 +32332,13 @@
                     "name": "pipelines_create"
                   },
                   {
-                    "annotations": {},
-                    "description": "Displays detailed pipeline configuration, stages, and connected applications",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "Get pipeline info"
+                    },
+                    "description": "Show a pipeline and its apps by stage",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32072,13 +32359,18 @@
                     "name": "pipelines_info"
                   },
                   {
-                    "annotations": {},
-                    "description": "Lists accessible Heroku pipelines with ownership and configuration details",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List pipelines"
+                    },
+                    "description": "List the Heroku pipelines you can access (names only; use json for details)",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
                         "json": {
-                          "description": "Enable JSON output",
+                          "description": "JSON output with full pipeline details. Default: names only",
                           "type": "boolean"
                         }
                       },
@@ -32088,8 +32380,13 @@
                     "name": "pipelines_list"
                   },
                   {
-                    "annotations": {},
-                    "description": "Promotes apps between pipeline stages with configurable target applications",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Promote a pipeline"
+                    },
+                    "description": "Promote the source app's current release to downstream apps in its pipeline (default: all apps in the next stage). Waits for the promotion to finish and reports each target as succeeded or failed. Targets may include production. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32098,7 +32395,7 @@
                           "type": "string"
                         },
                         "to": {
-                          "description": "Target apps for promotion (comma-separated)",
+                          "description": "Target app names, comma-separated (any apps in the pipeline). Default: all apps in the next stage",
                           "type": "string"
                         }
                       },
@@ -32110,8 +32407,13 @@
                     "name": "pipelines_promote"
                   },
                   {
-                    "annotations": {},
-                    "description": "List and monitor Heroku app dynos. View running dynos, check status/health, monitor process states, verify configurations.",
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "readOnlyHint": true,
+                      "title": "List app dynos"
+                    },
+                    "description": "List an app's dynos grouped by process type, with size, command, state and age (including one-off dynos).",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32132,8 +32434,13 @@
                     "name": "ps_list"
                   },
                   {
-                    "annotations": {},
-                    "description": "Restart Heroku app processes. Restart specific dynos, process types, or all dynos. Reset dyno states selectively.",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Restart dynos"
+                    },
+                    "description": "Restart a specific dyno, a process type, or all dynos on an app. Briefly interrupts the affected dynos. Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32142,11 +32449,11 @@
                           "type": "string"
                         },
                         "dyno-name": {
-                          "description": "Specific dyno to restart (e.g., web.1). Omit both options to restart all",
+                          "description": "Specific dyno to restart (e.g., web.1). Excludes process-type. Omit both to restart all",
                           "type": "string"
                         },
                         "process-type": {
-                          "description": "Dyno type to restart (e.g., web). Omit both options to restart all",
+                          "description": "Dyno type to restart (e.g., web). Excludes dyno-name. Omit both to restart all",
                           "type": "string"
                         }
                       },
@@ -32158,8 +32465,13 @@
                     "name": "ps_restart"
                   },
                   {
-                    "annotations": {},
-                    "description": "Scale Heroku app dynos. Adjust quantities, change sizes, view formation details, manage resources.",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Scale dynos"
+                    },
+                    "description": "Scale dyno quantity and/or size per process type. Scaling web to 0 takes the app offline; larger sizes cost more. Omit dyno to just show the current formation (to view running dynos, use ps_list). Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32180,8 +32492,13 @@
                     "name": "ps_scale"
                   },
                   {
-                    "annotations": {},
-                    "description": "Rename app: validate and update app name",
+                    "annotations": {
+                      "destructiveHint": true,
+                      "idempotentHint": false,
+                      "readOnlyHint": false,
+                      "title": "Rename a Heroku app"
+                    },
+                    "description": "Rename a Heroku app. Its default domain and Git URL change, so existing references break (matching local Git remotes are updated). Confirm with the user before calling.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "properties": {
@@ -32226,8 +32543,10 @@
                   "pg_locks",
                   "pg_maintenance",
                   "pg_outliers",
+                  "pg_outliers_reset",
                   "pg_ps",
                   "pg_psql",
+                  "pg_query",
                   "pg_upgrade",
                   "pipelines_create",
                   "pipelines_info",
@@ -35568,7 +35887,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-clickhouse:0.9.0",
+            "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-clickhouse:0.10.0",
             "transport": {
               "type": "stdio"
             },
@@ -35623,7 +35942,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/uvx/mcp-clickhouse:0.9.0": {
+              "ghcr.io/stacklok/dockyard/uvx/mcp-clickhouse:0.10.0": {
                 "metadata": {
                   "last_updated": "2026-12-11T16:48:32Z",
                   "stars": 800
@@ -36195,7 +36514,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/mongodb/mongodb-mcp-server:3.5.0",
+            "identifier": "docker.io/mongodb/mongodb-mcp-server:3.6.0",
             "transport": {
               "type": "stdio"
             },
@@ -36249,10 +36568,10 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/mongodb/mongodb-mcp-server:3.5.0": {
+              "docker.io/mongodb/mongodb-mcp-server:3.6.0": {
                 "metadata": {
-                  "last_updated": "2026-08-14T03:00:21Z",
-                  "stars": 1097
+                  "last_updated": "2026-12-18T02:14:56Z",
+                  "stars": 1173
                 },
                 "overview": "## MongoDB MCP Server\n\nThe mongodb MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with MongoDB databases through a structured, AI-friendly interface. It allows AI-driven workflows to inspect collections, query documents, and reason about schema-less data without switching tools or embedding MongoDB-specific drivers in the client. This server is especially useful for application development, data exploration, debugging, and analytics workflows where MongoDB is the primary data store.",
                 "permissions": {
@@ -36466,7 +36785,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/notion:2.6.1",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/notion:2.6.2",
             "transport": {
               "type": "stdio"
             },
@@ -36487,7 +36806,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/notion:2.6.1": {
+              "ghcr.io/stacklok/dockyard/npx/notion:2.6.2": {
                 "metadata": {
                   "last_updated": "2026-11-20T09:51:16Z",
                   "stars": 4219
@@ -43079,7 +43398,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/uvx/okta:1.1.7",
+            "identifier": "ghcr.io/stacklok/dockyard/uvx/okta:1.1.9",
             "transport": {
               "type": "stdio"
             },
@@ -43118,7 +43437,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/uvx/okta:1.1.7": {
+              "ghcr.io/stacklok/dockyard/uvx/okta:1.1.9": {
                 "custom_metadata": {
                   "author": "Okta",
                   "homepage": "https://github.com/okta/okta-mcp-server",
@@ -43435,7 +43754,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/perplexity-ask:1.3.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/perplexity-ask:1.5.0",
             "transport": {
               "type": "stdio"
             },
@@ -43452,9 +43771,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/perplexity-ask:1.3.0": {
+              "ghcr.io/stacklok/dockyard/npx/perplexity-ask:1.5.0": {
                 "metadata": {
-                  "last_updated": "2026-10-02T01:04:28Z",
+                  "last_updated": "2026-12-18T01:03:45Z",
                   "stars": 2092
                 },
                 "overview": "## Perplexity Ask MCP Server\n\nThe perplexity-ask MCP server integrates Perplexity AI's Sonar API for live web searches, in-depth research, and reasoning tasks. The server provides three specialized tools: perplexity_ask for quick web search using the Sonar API, perplexity_research for comprehensive research with detailed citations, and perplexity_reason for advanced reasoning for complex problem-solving.",
@@ -43485,13 +43804,25 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Answer a question using web-grounded AI (Perplexity Agent API, fast preset). Best for: quick factual questions, summaries, explanations, and general Q\u0026A. Returns a text response with numbered citations. Fastest and cheapest option. Supports filtering by recency (hour/day/week/month/year), domain restrictions, and search context size. For in-depth multi-source research, use perplexity_research instead. For step-by-step reasoning and analysis, use perplexity_reason instead.",
+                    "description": "Answer a question using web-grounded AI (Perplexity Agent API, fast preset). Best for: quick factual questions, summaries, explanations, and general Q\u0026A. Returns a text response with numbered citations. Fastest and cheapest option. Supports filtering by recency (hour/day/week/month/year), domain restrictions, and search token budgets. For in-depth multi-source research, use perplexity_research instead. For step-by-step reasoning and analysis, use perplexity_reason instead.",
                     "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
+                        "max_tokens": {
+                          "description": "Maximum total search-context tokens, not generated answer tokens. Overrides the legacy search_context_size total budget.",
+                          "exclusiveMinimum": 0,
+                          "maximum": 120000,
+                          "type": "integer"
+                        },
+                        "max_tokens_per_page": {
+                          "description": "Maximum search-context tokens extracted per result page. Overrides the legacy search_context_size per-page budget.",
+                          "exclusiveMinimum": 0,
+                          "maximum": 20000,
+                          "type": "integer"
+                        },
                         "messages": {
                           "description": "Array of conversation messages",
                           "items": {
-                            "additionalProperties": false,
                             "properties": {
                               "content": {
                                 "description": "The content of the message",
@@ -43516,7 +43847,7 @@
                           "type": "array"
                         },
                         "search_context_size": {
-                          "description": "Controls how much web context is retrieved. 'low' is fastest, 'high' provides more comprehensive results.",
+                          "description": "Deprecated compatibility shorthand for search token budgets: low=2000/512, medium=4000/1024, high=8000/2048 (total/per-page). Explicit max_tokens and max_tokens_per_page override these defaults.",
                           "enum": [
                             "low",
                             "medium",
@@ -43557,13 +43888,154 @@
                       "openWorldHint": true,
                       "readOnlyHint": true
                     },
-                    "description": "Analyze a question using step-by-step reasoning with web grounding (Perplexity Agent API, medium preset). Best for: math, logic, comparisons, complex arguments, and tasks requiring chain-of-thought. Returns a reasoned response with numbered citations. Supports filtering by recency (hour/day/week/month/year), domain restrictions, and search context size. For quick factual questions, use perplexity_ask instead. For comprehensive multi-source research, use perplexity_research instead.",
+                    "description": "Fetch web pages by URL through the Perplexity Context API. Best for: reading pages when you already have the URLs. Returns Markdown by default. Can also return HTML, links, the passages most relevant to a query (highlights), and yes or no scores for your questions (criteria). Every result with status ok or not_modified includes page metadata. Full pages can be long; to get specific facts, set formats to ['highlights'] and set highlights.query. To find URLs, use perplexity_search instead.",
                     "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
+                      "additionalProperties": false,
                       "properties": {
+                        "cache_only": {
+                          "description": "When true, read only stored copies and never fetch live (default: false). A URL with no stored copy returns status no_content. Requires max_age_seconds above 0. Cannot be combined with snapshot_as_of.",
+                          "type": "boolean"
+                        },
+                        "criteria": {
+                          "additionalProperties": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "criteria": {
+                                "additionalProperties": false,
+                                "description": "Optional descriptions of what makes the answer true and what makes it false",
+                                "properties": {
+                                  "false": {
+                                    "description": "What makes the answer false (1-500 characters)",
+                                    "type": "string"
+                                  },
+                                  "true": {
+                                    "description": "What makes the answer true (1-500 characters)",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "instructions": {
+                                "description": "The yes or no question to answer, or the statement to check (1-1000 characters)",
+                                "type": "string"
+                              },
+                              "type": {
+                                "description": "Question type. Always 'noul'.",
+                                "enum": [
+                                  "noul"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "instructions"
+                            ],
+                            "type": "object"
+                          },
+                          "description": "Yes or no questions to score each page with (1-5 questions). An object keyed by question ID. Each value is an object with type 'noul', the question in instructions, and optionally a nested criteria object that says what makes the answer true or false (e.g., {\"is_changelog\": {\"type\": \"noul\", \"instructions\": \"Is this page a product changelog?\", \"criteria\": {\"true\": \"The page lists dated releases.\", \"false\": \"The page is not a list of releases.\"}}}). IDs must match [A-Za-z0-9_-]{1,64}. 'query' is reserved, and this tool does not accept '__proto__'. Each answer is a probability of yes from 0 to 1. Scoring does not filter or reorder results.",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "type": "object"
+                        },
+                        "formats": {
+                          "description": "What to return for each page (default: ['markdown']). Every result with status ok or not_modified includes metadata, so do not list it; pass [] for metadata only. 'highlights' also requires the highlights object.",
+                          "items": {
+                            "enum": [
+                              "markdown",
+                              "html",
+                              "links",
+                              "highlights"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "highlights": {
+                          "additionalProperties": false,
+                          "description": "Settings for the 'highlights' format. Whenever you set this, also set formats to include 'highlights' (e.g., formats: ['highlights']). A request that sets highlights fails if formats is omitted or does not include 'highlights'.",
+                          "properties": {
+                            "max_tokens_per_url": {
+                              "description": "Maximum length of each page's highlights in tokens (1-4096, default: 1024)",
+                              "maximum": 4096,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "query": {
+                              "description": "What to look for in each page (1-1024 characters)",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "query"
+                          ],
+                          "type": "object"
+                        },
+                        "if_modified_since": {
+                          "description": "A metadata last_modified value from an earlier result, in IMF-fixdate form (e.g., 'Thu, 03 Dec 1992 08:37:20 GMT'). Requires exactly one URL and max_age_seconds 0. A page that has not changed returns status not_modified and no content.",
+                          "type": "string"
+                        },
+                        "max_age_seconds": {
+                          "description": "Maximum age in seconds of a stored copy to accept (0-63072000, default: 172800). 0 always fetches the page live. Cannot be combined with snapshot_as_of.",
+                          "maximum": 63072000,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "snapshot_as_of": {
+                          "description": "Return each page as stored at or before this RFC 3339 time with a time zone (e.g., '2026-11-01T00:00:00Z'). Must not be in the future or more than 365 days ago. Never fetches live. Cannot be combined with max_age_seconds, cache_only, or if_modified_since.",
+                          "type": "string"
+                        },
+                        "timeout_ms": {
+                          "description": "Time budget in milliseconds for fetching the pages (1000-110000). A URL that does not finish in time returns status crawl_timeout.",
+                          "maximum": 110000,
+                          "minimum": 1000,
+                          "type": "integer"
+                        },
+                        "urls": {
+                          "description": "http or https URLs to fetch (1-50). Each URL gets its own result and status.",
+                          "items": {
+                            "type": "string"
+                          },
+                          "maxItems": 50,
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "urls"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "perplexity_context"
+                  },
+                  {
+                    "annotations": {
+                      "destructiveHint": false,
+                      "idempotentHint": false,
+                      "openWorldHint": true,
+                      "readOnlyHint": true
+                    },
+                    "description": "Analyze a question using step-by-step reasoning with web grounding (Perplexity Agent API, medium preset). Best for: math, logic, comparisons, complex arguments, and tasks requiring chain-of-thought. Returns a reasoned response with numbered citations. Supports filtering by recency (hour/day/week/month/year), domain restrictions, and search token budgets. For quick factual questions, use perplexity_ask instead. For comprehensive multi-source research, use perplexity_research instead.",
+                    "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
+                      "properties": {
+                        "max_tokens": {
+                          "description": "Maximum total search-context tokens, not generated answer tokens. Overrides the legacy search_context_size total budget.",
+                          "exclusiveMinimum": 0,
+                          "maximum": 120000,
+                          "type": "integer"
+                        },
+                        "max_tokens_per_page": {
+                          "description": "Maximum search-context tokens extracted per result page. Overrides the legacy search_context_size per-page budget.",
+                          "exclusiveMinimum": 0,
+                          "maximum": 20000,
+                          "type": "integer"
+                        },
                         "messages": {
                           "description": "Array of conversation messages",
                           "items": {
-                            "additionalProperties": false,
                             "properties": {
                               "content": {
                                 "description": "The content of the message",
@@ -43588,7 +44060,7 @@
                           "type": "array"
                         },
                         "search_context_size": {
-                          "description": "Controls how much web context is retrieved. 'low' is fastest, 'high' provides more comprehensive results.",
+                          "description": "Deprecated compatibility shorthand for search token budgets: low=2000/512, medium=4000/1024, high=8000/2048 (total/per-page). Explicit max_tokens and max_tokens_per_page override these defaults.",
                           "enum": [
                             "low",
                             "medium",
@@ -43631,11 +44103,11 @@
                     },
                     "description": "Conduct deep, multi-source research on a topic (Perplexity Agent API, high preset). Best for: literature reviews, comprehensive overviews, investigative queries needing many sources. Returns a detailed response with numbered citations. Significantly slower than other tools (can take minutes). For quick factual questions, use perplexity_ask instead. For logical analysis and reasoning, use perplexity_reason instead.",
                     "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
                         "messages": {
                           "description": "Array of conversation messages",
                           "items": {
-                            "additionalProperties": false,
                             "properties": {
                               "content": {
                                 "description": "The content of the message",
@@ -43676,6 +44148,7 @@
                     },
                     "description": "Search the web and return a ranked list of results with titles, URLs, snippets, and dates. Best for: finding specific URLs, checking recent news, verifying facts, discovering sources. Returns formatted results (title, URL, snippet, date) with no AI synthesis. Supports recency filters, domain restrictions, and a lower-latency fast search mode. For AI-generated answers with citations, use perplexity_ask instead.",
                     "inputSchema": {
+                      "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "properties": {
                         "country": {
                           "description": "ISO 3166-1 alpha-2 country code for regional results (e.g., 'US', 'GB')",
@@ -43734,6 +44207,7 @@
                 ],
                 "tools": [
                   "perplexity_ask",
+                  "perplexity_context",
                   "perplexity_reason",
                   "perplexity_research",
                   "perplexity_search"
@@ -45496,7 +45970,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "mcr.microsoft.com/playwright/mcp:v0.0.87",
+            "identifier": "mcr.microsoft.com/playwright/mcp:v0.0.88",
             "transport": {
               "type": "stdio"
             },
@@ -45675,9 +46149,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "mcr.microsoft.com/playwright/mcp:v0.0.87": {
+              "mcr.microsoft.com/playwright/mcp:v0.0.88": {
                 "metadata": {
-                  "last_updated": "2026-12-11T03:59:02Z",
+                  "last_updated": "2026-12-18T01:01:54Z",
                   "stars": 28552
                 },
                 "overview": "## Playwright MCP Server\n\nThe playwright MCP server provides browser automation capabilities using Playwright. The server enables comprehensive browser automation supporting Chromium, Firefox, and WebKit, with full control over page interactions including clicks, typing, navigation, and screenshots. Additional capabilities include network request monitoring, console message capture for debugging, form filling, file uploads, and dialog handling for complete workflow automation.",
@@ -46316,13 +46790,13 @@
                       "readOnlyHint": true,
                       "title": "List network requests"
                     },
-                    "description": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
+                    "description": "Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
                     "inputSchema": {
                       "$schema": "https://json-schema.org/draft/2020-12/schema",
                       "additionalProperties": false,
                       "properties": {
                         "all": {
-                          "description": "Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false.",
+                          "description": "Include retained network requests from earlier navigations, not just since the last navigation. Defaults to false.",
                           "type": "boolean"
                         },
                         "filename": {
@@ -49434,7 +49908,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/semgrep/semgrep:1.189.0",
+            "identifier": "docker.io/semgrep/semgrep:1.190.0",
             "transport": {
               "type": "stdio"
             },
@@ -49450,7 +49924,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/semgrep/semgrep:1.189.0": {
+              "docker.io/semgrep/semgrep:1.190.0": {
                 "args": [
                   "semgrep",
                   "mcp"
@@ -57097,7 +57571,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "docker.io/snyk/snyk:alpine@sha256:ac78bda67afdfd4965adf4bf35ef408d75d9c8950627216f7823cd0ae679a778",
+            "identifier": "docker.io/snyk/snyk:alpine@sha256:0bc507481c2acaed609da00513111b401e49b07834736314e642ac9986203be2",
             "transport": {
               "type": "stdio"
             },
@@ -57122,7 +57596,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "docker.io/snyk/snyk:alpine@sha256:ac78bda67afdfd4965adf4bf35ef408d75d9c8950627216f7823cd0ae679a778": {
+              "docker.io/snyk/snyk:alpine@sha256:0bc507481c2acaed609da00513111b401e49b07834736314e642ac9986203be2": {
                 "args": [
                   "snyk",
                   "mcp",
@@ -58963,7 +59437,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.21.0",
+            "identifier": "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.22.0",
             "transport": {
               "type": "stdio"
             },
@@ -58980,9 +59454,9 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.21.0": {
+              "ghcr.io/stacklok/dockyard/npx/supabase-mcp-server:0.22.0": {
                 "metadata": {
-                  "last_updated": "2026-12-04T01:19:38Z",
+                  "last_updated": "2026-12-18T01:03:33Z",
                   "stars": 2612
                 },
                 "overview": "## Supabase MCP Server\n\nThe supabase MCP server connects Supabase projects to AI assistants for managing tables, fetching config, and querying data. The server enables MCP-based access to Supabase platform capabilities through the Management API, database operations, Edge Functions deployment, and branch management features, authenticated via environment variables.",
@@ -59453,6 +59927,7 @@
                           "description": "The region to create the project in.",
                           "enum": [
                             "us-west-1",
+                            "us-west-2",
                             "us-east-1",
                             "us-east-2",
                             "ca-central-1",
@@ -59803,7 +60278,7 @@
                       "readOnlyHint": true,
                       "title": "Get project issues"
                     },
-                    "description": "Gets current project issues grouped by check, with security, performance, and health check coverage. Start here when debugging or after DDL changes. IDs identify checks within this project, not persistent incidents. An unavailable check is not a clean assessment. Include docs_url as a clickable remediation link.",
+                    "description": "Gets current project issues grouped by check, with security, performance, and health check coverage. Start here when debugging or after DDL changes. IDs identify checks within this project, not persistent incidents. An unavailable check is not a clean assessment, and an unsupported check means the platform does not offer that category. Include docs_url as a clickable remediation link.",
                     "inputSchema": {
                       "$schema": "http://json-schema.org/draft-07/schema#",
                       "additionalProperties": false,
@@ -63847,7 +64322,7 @@
         "packages": [
           {
             "registryType": "oci",
-            "identifier": "ghcr.io/stackloklabs/toolhive-doc-mcp:v0.1.1-20261208",
+            "identifier": "ghcr.io/stackloklabs/toolhive-doc-mcp:v0.1.1-20261214",
             "transport": {
               "type": "streamable-http",
               "url": "http://localhost:8080"
@@ -63883,7 +64358,7 @@
         "_meta": {
           "io.modelcontextprotocol.registry/publisher-provided": {
             "io.github.stacklok": {
-              "ghcr.io/stackloklabs/toolhive-doc-mcp:v0.1.1-20261208": {
+              "ghcr.io/stackloklabs/toolhive-doc-mcp:v0.1.1-20261214": {
                 "metadata": {
                   "last_updated": "2026-11-20T09:49:36Z",
                   "stars": 3
