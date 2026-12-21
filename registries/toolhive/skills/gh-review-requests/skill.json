@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/gh-review-requests:0.6.1"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/gh-review-requests:0.7.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/getsentry/skills",
-      "ref": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "ref": "c6bfe453920f579a497019f3b03e8adbf182c32d",
       "subfolder": "skills/gh-review-requests"
     }
   ]

@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.stacklok",
+  "name": "pstack-blast-radius",
+  "title": "Pstack Blast Radius",
+  "description": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust.",
+  "version": "0.1.0",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/cursor/plugins",
+    "type": "git"
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-blast-radius:0.1.0"
+    },
+    {
+      "registryType": "git",
+      "url": "https://github.com/cursor/plugins",
+      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "subfolder": "pstack/skills/blast-radius"
+    }
+  ]
+}

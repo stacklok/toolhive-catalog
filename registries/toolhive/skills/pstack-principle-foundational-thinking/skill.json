@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.stacklok",
+  "name": "pstack-principle-foundational-thinking",
+  "title": "Pstack Principle Foundational Thinking",
+  "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+  "version": "0.1.0",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/cursor/plugins",
+    "type": "git"
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-principle-foundational-thinking:0.1.0"
+    },
+    {
+      "registryType": "git",
+      "url": "https://github.com/cursor/plugins",
+      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "subfolder": "pstack/skills/principle-foundational-thinking"
+    }
+  ]
+}

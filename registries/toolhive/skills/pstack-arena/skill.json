@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.stacklok",
+  "name": "pstack-arena",
+  "title": "Pstack Arena",
+  "description": "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape.",
+  "version": "0.1.0",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/cursor/plugins",
+    "type": "git"
+  },
+  "icons": [
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-arena:0.1.0"
+    },
+    {
+      "registryType": "git",
+      "url": "https://github.com/cursor/plugins",
+      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "subfolder": "pstack/skills/arena"
+    }
+  ]
+}

@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/neon-postgres:0.1.16"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/neon-postgres:0.1.17"
     },
     {
       "registryType": "git",
       "url": "https://github.com/neondatabase/agent-skills",
-      "ref": "c8a07aa24151d9bfec2013702360e84607be50e0",
+      "ref": "974866428f5ac6b479f35e6e8f876a067ae991b9",
       "subfolder": "skills/neon-postgres"
     }
   ]

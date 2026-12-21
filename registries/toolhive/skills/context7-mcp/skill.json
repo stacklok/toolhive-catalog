@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/context7-mcp:0.3.10"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/context7-mcp:0.3.11"
     },
     {
       "registryType": "git",
       "url": "https://github.com/upstash/context7",
-      "ref": "1a77754d9e40ecf82849bd55bd5917dc2116cf1c",
+      "ref": "bd79dd99ee929d0dacd0265d69255c8955529b11",
       "subfolder": "skills/context7-mcp"
     }
   ]
