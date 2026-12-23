@@ -61,6 +61,16 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "The ToolHive CLI that update-tools.yml installs stays with a person: no check on the PR runs the new version, so green CI says nothing about it",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDepNames": [
+        "stacklok/toolhive"
+      ],
+      "automerge": false
+    },
+    {
       "description": "Use regex versioning for date-suffixed image tags (semver+YYYYMMDD)",
       "matchPackageNames": [
         "ghcr.io/stackloklabs/toolhive-doc-mcp"
