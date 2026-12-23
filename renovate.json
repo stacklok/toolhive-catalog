@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigestsToSemver"
+    "helpers:pinGitHubActionDigestsToSemver",
+    "github>stacklok/.github//renovate/automerge"
   ],
   "timezone": "Etc/UTC",
   "schedule": [
@@ -43,15 +44,21 @@
   ],
   "packageRules": [
     {
-      "description": "Automerge patch and digest updates for registry images",
+      "description": "Registry images skip the release age of the automerge preset: many registries give Renovate no release date, so the 3-day wait would hold those updates back forever. A merge here does not publish: entries reach users with the weekly catalog data PR, which a person approves.",
       "matchFileNames": [
         "registries/**"
       ],
-      "matchUpdateTypes": [
-        "patch",
-        "digest"
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Our own modules skip the release age of the automerge preset, so fixes reach this repo right away",
+      "matchManagers": [
+        "gomod"
       ],
-      "automerge": true
+      "matchPackageNames": [
+        "github.com/stacklok/**"
+      ],
+      "minimumReleaseAge": null
     },
     {
       "description": "Use regex versioning for date-suffixed image tags (semver+YYYYMMDD)",
