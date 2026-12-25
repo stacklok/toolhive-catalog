@@ -3,7 +3,7 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.27": {
+        "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.12.18": {
           "metadata": {
             "last_updated": "2026-12-04T01:05:39Z",
             "stars": 84011
@@ -525,7 +525,7 @@
   "name": "io.github.stacklok/git",
   "packages": [
     {
-      "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.11.27",
+      "identifier": "ghcr.io/stacklok/dockyard/uvx/mcp-server-git:2026.12.18",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
