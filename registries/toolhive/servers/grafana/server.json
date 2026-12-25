@@ -3,13 +3,13 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "docker.io/grafana/mcp-grafana:2.8.0": {
+        "docker.io/grafana/mcp-grafana:2.10.0": {
           "args": [
             "--transport",
             "stdio"
           ],
           "metadata": {
-            "last_updated": "2026-12-11T16:47:32Z",
+            "last_updated": "2026-12-25T00:36:12Z",
             "stars": 3239
           },
           "overview": "## Grafana MCP Server\n\nThe grafana MCP server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Grafana dashboards, data sources, and observability resources through a structured, AI-friendly interface. It allows AI-driven workflows to explore metrics, logs, alerts, and dashboards without switching tools or manually navigating the Grafana UI. This server is ideal for observability, incident response, performance analysis, and operational workflows where real-time telemetry and monitoring context are essential.\n\n**Note:** the upstream container's entrypoint defaults to the SSE transport, so this entry passes `--transport stdio` via its registry args to force stdio mode. If you run this server with your own custom arguments (`thv run ... -- \u003cyour args\u003e`), those arguments replace the registry defaults, so be sure to include `--transport stdio` yourself or the server will silently fall back to SSE.",
@@ -1127,7 +1127,7 @@
                     "type": "string"
                   },
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "format": {
@@ -1142,7 +1142,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "base_trace_id",
                   "compare_trace_id"
                 ],
@@ -1209,9 +1208,19 @@
                   },
                   "queryParams": {
                     "additionalProperties": {
-                      "type": "string"
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      ]
                     },
-                    "description": "Additional URL query parameters (for dashboard/panel types)",
+                    "description": "Additional URL query parameters (for dashboard/panel types). Values can be a single string or an array of strings; an array repeats the parameter once per value, for multi-value variables (e.g. {\"var-instance\": [\"server1\", \"server2\"]})",
                     "type": "object"
                   },
                   "resourceType": {
@@ -1413,7 +1422,7 @@
                 "readOnlyHint": true,
                 "title": "Get chart options"
               },
-              "description": "List the options of one chart: the paths that options and fieldConfig of query_datasource take. Look them up when needed.",
+              "description": "List the options of one chart: the paths that chart options and fieldConfig take. Look them up when needed.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -1423,7 +1432,7 @@
                     "type": "boolean"
                   },
                   "type": {
-                    "description": "A chart type of query_datasource.",
+                    "description": "A datasource chart type.",
                     "minLength": 1,
                     "type": "string"
                   }
@@ -1706,7 +1715,7 @@
                 "readOnlyHint": true,
                 "title": "Get panel or dashboard image"
               },
-              "description": "Render a Grafana dashboard panel, full dashboard or Explore view as a PNG image. Returns the image as base64 encoded data. Requires the Grafana Image Renderer service to be installed. Exactly one of dashboardUid (for stored dashboards), provisioningPreview (for dashboards staged on a provisioning repository branch, e.g. a git-sync PR) or explore (an ad-hoc datasource query rendered in Explore, no saved dashboard needed) must be supplied. Defaults in CSS pixels: panel 1000x750, dashboard 1200x900, Explore 1000x1000. Scale defaults to 1 for all views and is clamped to 1-3. Use this for generating visual snapshots of dashboards for reports, alerts, or presentations.",
+              "description": "Export a static PNG of a Grafana dashboard panel, full dashboard or Explore view. Returns the image as base64 encoded data. Requires the Grafana Image Renderer service to be installed. Exactly one of dashboardUid (for stored dashboards), provisioningPreview (for dashboards staged on a provisioning repository branch, e.g. a git-sync PR) or explore (an ad-hoc datasource query rendered in Explore, no saved dashboard needed) must be supplied. Defaults in CSS pixels: panel 1000x750, dashboard 1200x900, Explore 1000x1000. Scale defaults to 1 for all views and is clamped to 1-3. Use this for generating visual snapshots of dashboards for reports, alerts, or presentations.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -1847,6 +1856,34 @@
                 "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
+                "title": "Get query schema"
+              },
+              "description": "Describe the query object that a data source takes in /api/ds/query, for a data source whose query fields you do not know. Returns the fields, read from the plugin's own source or its backend where possible, and up to three queries for it from dashboards on this Grafana. A field the data source does not know usually gives empty results rather than an error.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "datasourceUid": {
+                    "description": "UID of the data source to query.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "Optional name that an earlier result listed but did not show: a type or a query ID. Returns it in full.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "datasourceUid"
+                ],
+                "type": "object"
+              },
+              "name": "get_query_schema"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
                 "title": "Get snapshot"
               },
               "description": "Get a Grafana snapshot by key, including snapshot metadata and dashboard payload.",
@@ -1878,7 +1915,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -1899,7 +1936,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "trace_id"
                 ],
                 "type": "object"
@@ -2171,10 +2207,14 @@
                 "readOnlyHint": true,
                 "title": "List incidents"
               },
-              "description": "List Grafana incidents. Allows filtering by status ('active', 'resolved') and optionally including drill incidents. Returns a preview list with basic details, and custom field values if requested.",
+              "description": "List Grafana incidents. Allows filtering by status ('active', 'resolved') and optionally including drill incidents. Returns a preview list with basic details, and custom field values if requested. When hasMore is true, pass nextCursor as cursor to get the next page.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
+                  "cursor": {
+                    "description": "nextCursor from a previous call, to get the next page. Keep the other arguments the same",
+                    "type": "string"
+                  },
                   "drill": {
                     "description": "Whether to include drill incidents",
                     "type": "boolean"
@@ -2211,7 +2251,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Loki datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2227,9 +2267,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "list_loki_label_names"
@@ -2247,7 +2285,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Loki datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2268,12 +2306,97 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "labelName"
                 ],
                 "type": "object"
               },
               "name": "list_loki_label_values"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
+                "title": "List OnCall escalation chains"
+              },
+              "description": "List Grafana OnCall escalation chains, optionally filtered by name. Returns each chain's ID, name and team ID. If a chain ID is provided, returns only that chain with its ordered escalation policies (wait, notify users, notify schedule, notify team, trigger webhook, repeat and so on). Supports pagination.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "chainId": {
+                    "description": "The ID of the escalation chain to get details for. If provided, returns only that chain with its ordered escalation policies",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Filter escalation chains by name",
+                    "type": "string"
+                  },
+                  "page": {
+                    "description": "The page number to return (1-based)",
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "name": "list_oncall_escalation_chains"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
+                "title": "List OnCall integrations"
+              },
+              "description": "List Grafana OnCall integrations, optionally filtered by name. Returns each integration's ID, name, type, team ID and the escalation chain ID of its default route. If an integration ID is provided, returns only that integration with all its routes in the order they are tried: the filtering term and its type, and the ID and name of the escalation chain each route sends alerts to. Supports pagination.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "integrationId": {
+                    "description": "The ID of the integration to get details for. If provided, returns only that integration with all its routes",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Filter integrations by name",
+                    "type": "string"
+                  },
+                  "page": {
+                    "description": "The page number to return (1-based)",
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "name": "list_oncall_integrations"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
+                "title": "List OnCall outgoing webhooks"
+              },
+              "description": "List Grafana OnCall outgoing webhooks, optionally filtered by name. Returns each webhook's ID, name, team ID, trigger type, whether it is enabled, and the IDs of the integrations and schedules it is limited to, if any. Target URLs, headers and credentials are never returned. Supports pagination.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "description": "Filter outgoing webhooks by name",
+                    "type": "string"
+                  },
+                  "page": {
+                    "description": "The page number to return (1-based)",
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "name": "list_oncall_outgoing_webhooks"
             },
             {
               "annotations": {
@@ -2370,7 +2493,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2433,9 +2556,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "list_prometheus_label_names"
@@ -2453,7 +2574,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2521,7 +2642,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "labelName"
                 ],
                 "type": "object"
@@ -2541,7 +2661,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "limit": {
@@ -2562,9 +2682,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "list_prometheus_metric_metadata"
@@ -2582,7 +2700,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2612,9 +2730,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "list_prometheus_metric_names"
@@ -2784,7 +2900,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -2800,9 +2916,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "list_tempo_attribute_names"
@@ -2820,7 +2934,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -2841,12 +2955,65 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "name"
                 ],
                 "type": "object"
               },
               "name": "list_tempo_attribute_values"
+            },
+            {
+              "annotations": {
+                "destructiveHint": true,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": false,
+                "title": "Query datasource values"
+              },
+              "description": "Return Grafana datasource query values as frames, with field names, labels and samples, without opening a chart. Set maxDataPoints (default 20) or intervalMs in each query to control sampling.",
+              "inputSchema": {
+                "additionalProperties": false,
+                "properties": {
+                  "datasourceUid": {
+                    "description": "UID of the data source. All queries use this data source.",
+                    "type": "string"
+                  },
+                  "from": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ],
+                    "description": "Start of the time range, in a format that /api/ds/query accepts, for example now-6h or epoch milliseconds. Defaults to now-1h."
+                  },
+                  "queries": {
+                    "description": "The queries of /api/ds/query: a unique refId and the fields of the data source, for example expr and legendFormat for Prometheus.",
+                    "items": {
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "to": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ],
+                    "description": "End of the time range, in a format that /api/ds/query accepts, for example now or epoch milliseconds. Defaults to now."
+                  }
+                },
+                "required": [
+                  "datasourceUid",
+                  "queries"
+                ],
+                "type": "object"
+              },
+              "name": "query_datasource"
             },
             {
               "annotations": {
@@ -2861,7 +3028,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Loki datasource",
                     "type": "string"
                   },
                   "direction": {
@@ -2908,7 +3075,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "logql"
                 ],
                 "type": "object"
@@ -2928,7 +3094,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Loki datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2949,7 +3115,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "logql"
                 ],
                 "type": "object"
@@ -2969,7 +3134,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Loki datasource",
                     "type": "string"
                   },
                   "endRfc3339": {
@@ -2986,7 +3151,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "logql"
                 ],
                 "type": "object"
@@ -3006,7 +3170,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the datasource to query",
+                    "description": "The UID of the datasource to query. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "endTime": {
@@ -3035,7 +3199,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "expr"
                 ],
                 "type": "object"
@@ -3055,7 +3218,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "The UID of the Prometheus datasource",
+                    "description": "The UID of the Prometheus datasource. Omit to use the only or default Prometheus datasource",
                     "type": "string"
                   },
                   "endTime": {
@@ -3092,7 +3255,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "metric",
                   "percentile"
                 ],
@@ -3177,7 +3339,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -3198,9 +3360,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "datasourceUid"
-                ],
+                "required": [],
                 "type": "object"
               },
               "name": "query_tempo_exceptions"
@@ -3218,7 +3378,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -3233,6 +3393,10 @@
                     "description": "Start time (RFC3339 format). If not provided will search the past 1 hour.",
                     "type": "string"
                   },
+                  "step": {
+                    "description": "Range query resolution as a duration in whole milliseconds (e.g. '30s' or '5m'). Omit it to use Tempo's default resolution; range queries only.",
+                    "type": "string"
+                  },
                   "type": {
                     "default": "range",
                     "description": "Query type: 'instant' returns a single value at the end of the time range; 'range' returns a time series. Default is 'range'.",
@@ -3244,7 +3408,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "query"
                 ],
                 "type": "object"
@@ -3259,7 +3422,7 @@
                 "readOnlyHint": false,
                 "title": "Show Grafana App"
               },
-              "description": "Grafana Beyond is this tool with toolName query_datasource. Run a query tool and display its result in the interactive Grafana App. Use for an explicit visualization request; call the query tool directly for analysis. Supply the selected tool's inputs in arguments. The view is derived from the returned data.",
+              "description": "Run a query tool and display its result in the interactive Grafana App. Use for an explicit visualization request; call the query tool directly for analysis. Supply the selected tool's inputs in arguments. The view is derived from the returned data. Use toolName query_datasource for interactive Grafana datasource charts in Grafana Beyond.",
               "inputSchema": {
                 "additionalProperties": false,
                 "properties": {
@@ -3267,50 +3430,10 @@
                     "anyOf": [
                       {
                         "additionalProperties": false,
-                        "description": "Query a PromQL-compatible datasource (Prometheus, Thanos, Mimir, Cloud Monitoring, etc.) using a PromQL expression. Returns data without opening a chart. Supports instant and range queries. Time: RFC3339 or relative expressions like 'now', 'now-1h'.",
-                        "properties": {
-                          "datasourceUid": {
-                            "description": "The UID of the datasource to query",
-                            "type": "string"
-                          },
-                          "endTime": {
-                            "description": "The end time (default: now). Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
-                            "type": "string"
-                          },
-                          "expr": {
-                            "description": "The PromQL expression to query",
-                            "type": "string"
-                          },
-                          "projectName": {
-                            "description": "GCP project name to query (Cloud Monitoring datasources only). Overrides or substitutes the defaultProject configured on the datasource.",
-                            "type": "string"
-                          },
-                          "queryType": {
-                            "description": "The type of query to use. Either 'range' or 'instant'",
-                            "type": "string"
-                          },
-                          "startTime": {
-                            "description": "The start time. Required if queryType is 'range', ignored if queryType is 'instant' Supported formats are RFC3339 or relative to now (e.g. 'now', 'now-1.5h', 'now-2h45m'). Valid time units are 'ns', 'us' (or 'µs'), 'ms', 's', 'm', 'h', 'd'.",
-                            "type": "string"
-                          },
-                          "stepSeconds": {
-                            "description": "The time series step size in seconds. Required if queryType is 'range', ignored if queryType is 'instant'",
-                            "type": "integer"
-                          }
-                        },
-                        "required": [
-                          "datasourceUid",
-                          "expr"
-                        ],
-                        "title": "query_prometheus",
-                        "type": "object"
-                      },
-                      {
-                        "additionalProperties": false,
                         "description": "Retrieve a specific trace by ID. Returns its spans grouped by service and resource, with span attributes, events and links.",
                         "properties": {
                           "datasourceUid": {
-                            "description": "UID of the tempo datasource to query",
+                            "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                             "type": "string"
                           },
                           "end": {
@@ -3331,7 +3454,6 @@
                           }
                         },
                         "required": [
-                          "datasourceUid",
                           "trace_id"
                         ],
                         "title": "get_tempo_trace",
@@ -3346,9 +3468,8 @@
                     "type": "object"
                   },
                   "toolName": {
-                    "description": "The query tool whose result to display. Grafana Beyond is query_datasource: it charts a query of any data source. Call it once with empty arguments to get its schema.",
+                    "description": "The query tool whose result to display. For the datasource chart schema, use toolName query_datasource with empty arguments.",
                     "enum": [
-                      "query_prometheus",
                       "get_tempo_trace",
                       "query_datasource"
                     ],
@@ -3378,7 +3499,7 @@
                   "chart": {
                     "properties": {
                       "type": {
-                        "description": "The chart, as the type of query_datasource.",
+                        "description": "The chart type.",
                         "minLength": 1,
                         "type": "string"
                       }
@@ -3561,7 +3682,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "datasourceUid": {
-                    "description": "UID of the tempo datasource to query",
+                    "description": "UID of the tempo datasource to query. Omit to use the only or default Tempo datasource",
                     "type": "string"
                   },
                   "end": {
@@ -3588,7 +3709,6 @@
                   }
                 },
                 "required": [
-                  "datasourceUid",
                   "query"
                 ],
                 "type": "object"
@@ -3729,7 +3849,7 @@
                     "type": "object"
                   },
                   "folderUid": {
-                    "description": "The UID of the dashboard's folder",
+                    "description": "The UID of the dashboard's folder. Omit to keep an existing dashboard in its folder",
                     "type": "string"
                   },
                   "message": {
@@ -3996,6 +4116,7 @@
             "get_oncall_shift",
             "get_panel_image",
             "get_plugin",
+            "get_query_schema",
             "get_snapshot",
             "get_tempo_trace",
             "get_tempo_traceql_docs",
@@ -4008,6 +4129,9 @@
             "list_incidents",
             "list_loki_label_names",
             "list_loki_label_values",
+            "list_oncall_escalation_chains",
+            "list_oncall_integrations",
+            "list_oncall_outgoing_webhooks",
             "list_oncall_schedules",
             "list_oncall_teams",
             "list_oncall_users",
@@ -4022,6 +4146,7 @@
             "list_snapshots",
             "list_tempo_attribute_names",
             "list_tempo_attribute_values",
+            "query_datasource",
             "query_loki_logs",
             "query_loki_patterns",
             "query_loki_stats",
@@ -4085,7 +4210,7 @@
           "name": "GRAFANA_USAGE_STATS"
         }
       ],
-      "identifier": "docker.io/grafana/mcp-grafana:2.8.0",
+      "identifier": "docker.io/grafana/mcp-grafana:2.10.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
