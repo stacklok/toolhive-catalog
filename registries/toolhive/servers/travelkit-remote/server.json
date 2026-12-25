@@ -1,0 +1,70 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.stacklok/travelkit-remote",
+  "description": "Keyless read-only travel developer MCP server with 18 tools (catalog, airports, ACRISS, EU261/SHY-YOLCU, .ics) and 50 MIT skills",
+  "title": "TravelKit.dev (Remote)",
+  "repository": {
+    "url": "https://github.com/travelkitdev/mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.travelkit.dev/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/stacklok/toolhive-registry/main/registries/toolhive/servers/travelkit-remote/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.travelkit.dev/mcp": {
+          "tier": "Official",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "travel",
+            "airports",
+            "acriss",
+            "eu261",
+            "itinerary",
+            "keyless",
+            "developer-tools"
+          ],
+          "tools": [
+            "catalog_search",
+            "catalog_list",
+            "catalog_get",
+            "catalog_info",
+            "airport_lookup",
+            "airport_distance",
+            "airports_nearby",
+            "decode_acriss",
+            "lookup_travel_code",
+            "list_code_systems",
+            "evaluate_eu261",
+            "evaluate_shy_yolcu",
+            "passenger_rights_summary",
+            "validate_itinerary",
+            "itinerary_to_ics",
+            "skills_search",
+            "skills_get",
+            "skills_list_packs"
+          ],
+          "overview": "## TravelKit.dev (Remote)\n\nTravelKit.dev provides an open-source, keyless Streamable HTTP MCP server for travel software engineers and AI travel agents (not a booking broker or OTA). It exposes 18 deterministic, read-only tools covering a 545-record travel API and MCP catalog, global IATA/ICAO airport lookup and Haversine great-circle distances, 4-letter ACRISS car rental and board/meal code decoding, EU261/UK261/US DOT/SHY-YOLCU passenger rights calculators, and multi-segment RFC 5545 `.ics` itinerary validation and export. It also exposes 50 MIT-licensed travel engineering agent skills as MCP tools, resources, and prompts with zero authentication required.",
+          "custom_metadata": {
+            "author": "TravelKit.dev",
+            "homepage": "https://travelkit.dev/mcp",
+            "license": "MIT"
+          }
+        }
+      }
+    }
+  }
+}
