@@ -5,7 +5,7 @@
       "io.github.stacklok": {
         "ghcr.io/github/github-mcp-server:v2.4.2": {
           "metadata": {
-            "last_updated": "2026-12-18T01:02:56Z",
+            "last_updated": "2026-12-25T00:34:25Z",
             "stars": 28440
           },
           "overview": "## GitHub MCP Server\n\nThe GitHub MCP server enables AI assistants to work directly with **GitHub repositories and resources** inside AI-driven workflows. It provides structured access to code, issues, pull requests, and repository metadata so assistants can reason about projects, propose changes, and manage collaboration without switching between tools.\n\nThis server is ideal for development, code review, project planning, and repository exploration workflows that benefit from tight integration with GitHub.",
@@ -551,7 +551,7 @@
                 "readOnlyHint": true,
                 "title": "Get commit details"
               },
-              "description": "Get details for a commit from a GitHub repository",
+              "description": "Get details for a commit from a GitHub repository. Changed files are paginated: when has_more_files is true, call again with page set to next_files_page to get the rest.",
               "inputSchema": {
                 "properties": {
                   "detail": {
@@ -598,6 +598,63 @@
                 "type": "object"
               },
               "name": "get_commit"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true,
+                "title": "Get file blame information"
+              },
+              "description": "Get git blame information for a file, showing the commit that last modified each line. Ranges share commit metadata via the top-level 'commits' map keyed by SHA. Use 'start_line'/'end_line' to restrict the result to a window of the file, and 'perPage'/'after' to cursor-page through returned ranges. Matching ranges are capped at 1000; when the cap is hit 'truncated' is set to true and 'total_ranges' reports the pre-cap match count.",
+              "inputSchema": {
+                "properties": {
+                  "after": {
+                    "description": "Cursor for pagination. Use the cursor from the previous response.",
+                    "type": "string"
+                  },
+                  "end_line": {
+                    "description": "Optional 1-based ending line of the window of interest. Must be \u003e= start_line when both are provided.",
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  "owner": {
+                    "description": "Repository owner (username or organization)",
+                    "type": "string",
+                    "x-mcp-header": "owner"
+                  },
+                  "path": {
+                    "description": "Path to the file in the repository, relative to the repository root",
+                    "type": "string"
+                  },
+                  "perPage": {
+                    "description": "Results per page for pagination (min 1, max 100)",
+                    "maximum": 100,
+                    "minimum": 1,
+                    "type": "number"
+                  },
+                  "ref": {
+                    "description": "Git reference (branch, tag, or commit SHA). Defaults to the repository's default branch (HEAD).",
+                    "type": "string"
+                  },
+                  "repo": {
+                    "description": "Repository name",
+                    "type": "string",
+                    "x-mcp-header": "repo"
+                  },
+                  "start_line": {
+                    "description": "Optional 1-based starting line of the window of interest. Only ranges overlapping [start_line, end_line] are returned, clamped to the window.",
+                    "minimum": 1,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repo",
+                  "path"
+                ],
+                "type": "object"
+              },
+              "name": "get_file_blame"
             },
             {
               "annotations": {
@@ -2595,6 +2652,7 @@
             "delete_file",
             "fork_repository",
             "get_commit",
+            "get_file_blame",
             "get_file_contents",
             "get_label",
             "get_latest_release",
