@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.12.0": {
+        "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:5.1.0": {
           "metadata": {
-            "last_updated": "2026-12-11T16:47:39Z",
+            "last_updated": "2026-12-25T00:37:15Z",
             "stars": 2551
           },
           "overview": "## Bright Data MCP Server\n\nThe brightdata-mcp server is a Model Context Protocol (MCP) server that enables AI assistants and agents to access real-time web data through Bright Data's global proxy and scraping infrastructure. It allows AI workflows to fetch live web content, extract structured data, and perform large-scale web data collection without building or maintaining custom scraping systems. This makes it ideal for research, market analysis, competitive intelligence, and any AI-driven workflow that depends on fresh, publicly available web data.",
@@ -52,7 +52,7 @@
               },
               "description": "Ask Bright Data's support assistant (Sophie) a question about Bright Data products, APIs, MCP usage, zones, scraping, or account setup. Use when the user asks \"how do I...\" about Bright Data, when you hit a Bright Data error you don't recognize, or when deciding between products (Web Unlocker vs. Scraping Browser vs. dataset tools). Supports threaded follow-ups via dialog_id.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "dialog_id": {
                     "description": "Optional 24-char dialog_id from a previous call to continue the same thread.",
@@ -84,7 +84,7 @@
               },
               "description": "Find companies or people (LinkedIn data) by description or criteria. Ranked results in one call. First choice to find companies or people.\nUp to 10 records per call; each call is billed.\nResult: JSON with meta and documents. meta.matched is a lower bound, not a total. meta.coverage_percent below 100 means a partial result. Empty documents means no match, not that the company or person does not exist. A missing field means no stored value.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
                 "properties": {
                   "category": {
@@ -126,9 +126,7 @@
                       },
                       {
                         "additionalProperties": {},
-                        "propertyNames": {
-                          "type": "string"
-                        },
+                        "properties": {},
                         "type": "object"
                       }
                     ],
@@ -182,7 +180,7 @@
               },
               "description": "Send a prompt to ChatGPT and get back AI-generated insights.\nReturns structured answer text, citations, recommendations, and markdown. Useful for GEO and LLM as a judge.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "prompt": {
                     "type": "string"
@@ -199,13 +197,57 @@
               "annotations": {
                 "destructiveHint": false,
                 "idempotentHint": true,
+                "openWorldHint": true,
+                "readOnlyHint": true,
+                "title": "Collect Dataset Records"
+              },
+              "description": "Get the records of a query_dataset job by its snapshot_id. Waits up to wait_seconds; if the job is still running it returns status \"pending\": call again. Large results come in parts: to continue, call again with next.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "fields": {
+                    "description": "Only keep these fields of each record. Copy them from next.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "snapshot_id": {
+                    "description": "snapshot_id from query_dataset",
+                    "type": "string"
+                  },
+                  "start": {
+                    "description": "Copy it from next.",
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "wait_seconds": {
+                    "default": 25,
+                    "description": "Seconds to wait for the job.",
+                    "maximum": 45,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "snapshot_id"
+                ],
+                "type": "object"
+              },
+              "name": "collect_dataset"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
                 "title": "Get Scraper Details"
               },
               "description": "Show the scraper description, input fields, example input and main output fields for one method. Call before run_scraper and build the input from sample_input or input_fields. Records may contain more fields than output_fields lists.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "dataset_id": {
                     "description": "dataset_id from search_scrapers",
@@ -234,7 +276,7 @@
               },
               "description": "Status of a run: starting, running, ready, failed or canceled.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "snapshot_id": {
                     "description": "snapshot_id from run_scraper",
@@ -258,7 +300,7 @@
               },
               "description": "Records of a finished run. Returns status \"running\" if not ready yet.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "snapshot_id": {
                     "description": "snapshot_id from run_scraper",
@@ -280,16 +322,12 @@
                 "readOnlyHint": true,
                 "title": "List Dataset Fields"
               },
-              "description": "List the filterable fields of a searchable dataset (field name, type, and description). Call this before search_dataset to learn which field names and types you can filter on.\nSupported dataset_id values:\n- gd_l1viktl72bvl7bjuj0: LinkedIn people profiles\n- gd_me5ppxjr2ge6icjuh0: LinkedIn people profiles (contact-enriched)\n- gd_l1vikfnt1wgvvqz95w: LinkedIn company information",
+              "description": "List the filterable fields of a dataset (field name, type, and description). Call this before search_dataset or query_dataset to learn which field names and types you can filter on. Takes a dataset_id from list_marketplace_datasets, or one of the search_dataset ids:\n- gd_l1viktl72bvl7bjuj0: LinkedIn people profiles\n- gd_me5ppxjr2ge6icjuh0: LinkedIn people profiles (contact-enriched)\n- gd_l1vikfnt1wgvvqz95w: LinkedIn company information",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "dataset_id": {
-                    "enum": [
-                      "gd_l1viktl72bvl7bjuj0",
-                      "gd_me5ppxjr2ge6icjuh0",
-                      "gd_l1vikfnt1wgvvqz95w"
-                    ],
+                    "description": "dataset_id from list_marketplace_datasets, or a search_dataset id",
                     "type": "string"
                   }
                 },
@@ -306,11 +344,218 @@
                 "idempotentHint": true,
                 "openWorldHint": false,
                 "readOnlyHint": true,
+                "title": "List Marketplace Datasets"
+              },
+              "description": "Find a Bright Data Marketplace dataset for query_dataset. Records are pre-collected, not live; for current data use search_scrapers and run_scraper. Search by a site's name (e.g. amazon, tiktok) to see its datasets, or by what you need (e.g. hotel listings). Returns dataset_id, name and size, best matches first, with the total. Next: list_dataset_fields, then query_dataset.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "limit": {
+                    "default": 10,
+                    "maximum": 50,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "refresh": {
+                    "description": "Reload the list first, only if a dataset seems missing.",
+                    "type": "boolean"
+                  },
+                  "search": {
+                    "description": "Words to find in the dataset name or id; more matches rank higher.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "search"
+                ],
+                "type": "object"
+              },
+              "name": "list_marketplace_datasets"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": false,
+                "openWorldHint": true,
+                "readOnlyHint": false,
+                "title": "Query Dataset"
+              },
+              "description": "Find records in a Bright Data Marketplace dataset by exact filters on its fields. Records are pre-collected, not live; for current data use search_scrapers and run_scraper. Each record is billed, and the filter API allows 5 calls per minute.\nRequired first: list_marketplace_datasets for a dataset_id, then list_dataset_fields for its field names; don't guess them.\nA filter is a tree: a group {operator:\"and\"|\"or\", filters:[...]} or a leaf {name, value, operator}. Max nesting depth 3.\nLeaf operators: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null.\nMost datasets start a job: this returns a snapshot_id at once, then call collect_dataset for the records. A job takes a minute to over an hour, and may time out on very large datasets. The 3 LinkedIn datasets of search_dataset return records here, with total_hits, and a next to continue.",
+              "inputSchema": {
+                "$defs": {
+                  "filter_leaf": {
+                    "properties": {
+                      "name": {
+                        "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
+                        "type": "string"
+                      },
+                      "operator": {
+                        "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
+                        "type": "string"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "items": {
+                              "type": [
+                                "string",
+                                "number",
+                                "boolean"
+                              ]
+                            },
+                            "type": "array"
+                          }
+                        ],
+                        "description": "Value to compare against. Omit for is_null / is_not_null."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "operator"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "dataset_id": {
+                    "description": "dataset_id from list_marketplace_datasets",
+                    "type": "string"
+                  },
+                  "fields": {
+                    "description": "Only keep these fields of each record (names from list_dataset_fields). Strongly recommended: records can have 100+ fields.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "filter": {
+                    "anyOf": [
+                      {
+                        "properties": {
+                          "filters": {
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "properties": {
+                                    "filters": {
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "properties": {
+                                              "filters": {
+                                                "items": {
+                                                  "$ref": "#/$defs/filter_leaf"
+                                                },
+                                                "minItems": 1,
+                                                "type": "array"
+                                              },
+                                              "operator": {
+                                                "enum": [
+                                                  "and",
+                                                  "or"
+                                                ],
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "operator",
+                                              "filters"
+                                            ],
+                                            "type": "object"
+                                          },
+                                          {
+                                            "$ref": "#/$defs/filter_leaf"
+                                          }
+                                        ]
+                                      },
+                                      "minItems": 1,
+                                      "type": "array"
+                                    },
+                                    "operator": {
+                                      "enum": [
+                                        "and",
+                                        "or"
+                                      ],
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "operator",
+                                    "filters"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "$ref": "#/$defs/filter_leaf"
+                                }
+                              ]
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "operator": {
+                            "enum": [
+                              "and",
+                              "or"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "operator",
+                          "filters"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "$ref": "#/$defs/filter_leaf"
+                      }
+                    ],
+                    "description": "Filter tree describing which records to match. Required, cannot be empty."
+                  },
+                  "records_limit": {
+                    "description": "Maximum records to return. Each record is billed and can be large, so 5-10 is usually right.",
+                    "exclusiveMinimum": 0,
+                    "maximum": 25,
+                    "type": "integer"
+                  },
+                  "search_after": {
+                    "description": "LinkedIn only: copy it from next.",
+                    "items": {},
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "dataset_id",
+                  "filter",
+                  "records_limit"
+                ],
+                "type": "object"
+              },
+              "name": "query_dataset"
+            },
+            {
+              "annotations": {
+                "destructiveHint": false,
+                "idempotentHint": true,
+                "openWorldHint": false,
+                "readOnlyHint": true,
                 "title": "Refresh Scrapers"
               },
               "description": "Reload the scraper list now instead of waiting for the daily refresh.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {},
                 "required": [],
                 "type": "object"
@@ -327,7 +572,7 @@
               },
               "description": "Run a scraper method. input is a list of objects shaped like sample_input from get_scraper_details, one per URL or query. collect_by_url returns one record per input; discover_by_* methods return up to limit_per_input records per input, and every record is billed. Waits up to 45 seconds; if still running it returns snapshot_id with status \"running\": then poll get_scraper_progress and call get_scraper_results when ready. Records with an \"error\" field explain failed inputs.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "dataset_id": {
                     "description": "dataset_id from search_scrapers",
@@ -336,9 +581,7 @@
                   "input": {
                     "items": {
                       "additionalProperties": {},
-                      "propertyNames": {
-                        "type": "string"
-                      },
+                      "properties": {},
                       "type": "object"
                     },
                     "minItems": 1,
@@ -375,7 +618,7 @@
               },
               "description": "Fetch up to 5 web pages at once. Returns a JSON array in input order, one item per URL: url, format, content, plus title and note when present; or url and error if that page failed. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf a page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 35 s time out (45 s when only one URL is sent). The whole result is cut at 40,000 characters, shared between pages. To read the rest of a cut page for free, call web_fetch with its url and the snapshot_id and start values from that item's next field.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "country": {
                     "description": "Fetch from this country: 2-letter ISO code, e.g. \"us\", \"de\"",
@@ -419,7 +662,7 @@
               },
               "description": "Click on an element using its ref from the ARIA snapshot.\nUse scraping_browser_snapshot first to get the correct ref values.\nThis is more reliable than CSS selectors.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "element": {
                     "description": "Description of the element being clicked for context",
@@ -431,6 +674,11 @@
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   }
                 },
@@ -452,7 +700,7 @@
               },
               "description": "Fill multiple form fields in one operation.\nUse scraping_browser_snapshot first to get the correct ref values.\nThis is more efficient than filling fields one by one.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "fields": {
                     "description": "Fields to fill in",
@@ -491,6 +739,11 @@
                       "type": "object"
                     },
                     "type": "array"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -510,11 +763,16 @@
               },
               "description": "Get the HTML content of the current page. Avoid using this tool and if used, use full_page option unless it is important to see things like script tags since this can be large",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "full_page": {
                     "description": "Whether to get the full page HTML including head and script tags\nAvoid this if you only need the extra HTML, since it can be quite large",
                     "type": "boolean"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
                   }
                 },
                 "required": [],
@@ -532,8 +790,14 @@
               },
               "description": "Get the text content of the current page",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
+                  }
+                },
                 "required": [],
                 "type": "object"
               },
@@ -549,8 +813,14 @@
               },
               "description": "Go back to the previous page",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
+                  }
+                },
                 "required": [],
                 "type": "object"
               },
@@ -566,8 +836,14 @@
               },
               "description": "Go forward to the next page",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
+                  }
+                },
                 "required": [],
                 "type": "object"
               },
@@ -583,7 +859,7 @@
               },
               "description": "Move the mouse over an element using its ref from the ARIA snapshot.\nUse it to open menus, tooltips and other content shown on hover, then take a new snapshot to see it.\nUse scraping_browser_snapshot first to get the correct ref values.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "element": {
                     "description": "Description of the element to hover over",
@@ -591,6 +867,11 @@
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   }
                 },
@@ -612,11 +893,16 @@
               },
               "description": "Navigate a scraping browser session to a new URL",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "country": {
                     "description": "Optional 2-letter ISO country code to route the browser session (e.g., \"US\", \"GB\")",
                     "pattern": "^[A-Za-z]{2}$",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   },
                   "url": {
@@ -642,8 +928,14 @@
               },
               "description": "Get all network requests made since loading the current page.\nShows HTTP method, URL, status code and status text for each request.\nUseful for debugging API calls, tracking data fetching, and understanding page behavior.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
+                  }
+                },
                 "required": [],
                 "type": "object"
               },
@@ -659,11 +951,16 @@
               },
               "description": "Take a screenshot of the current page. Set full_page to capture the whole scrollable page.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "full_page": {
                     "description": "Whether to screenshot the full page (default: false)\nYou should avoid fullscreen if it's not important, since the images can be quite large",
                     "type": "boolean"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
                   }
                 },
                 "required": [],
@@ -681,8 +978,14 @@
               },
               "description": "Scroll to the bottom of the current page",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "properties": {
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
+                  }
+                },
                 "required": [],
                 "type": "object"
               },
@@ -698,7 +1001,7 @@
               },
               "description": "Scroll to a specific element using its ref from the ARIA snapshot.\nUse scraping_browser_snapshot first to get the correct ref values.\nThis is more reliable than CSS selectors.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "element": {
                     "description": "Description of the element to scroll to",
@@ -706,6 +1009,11 @@
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   }
                 },
@@ -727,11 +1035,16 @@
               },
               "description": "Capture an ARIA snapshot of the current page showing all interactive elements with their refs.\nThis provides accurate element references that can be used with ref-based tools.\nUse this before interacting with elements to get proper refs instead of guessing selectors.\nA filtered snapshot does not include page text; If necessary, call scraping_browser_get_text to read it.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "filtered": {
                     "description": "List only buttons, links and fields (default: false). Saves tokens. Use true for sensitive actions (payments, account changes) so page text cannot pose as an element.",
                     "type": "boolean"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
+                    "type": "string"
                   }
                 },
                 "required": [],
@@ -749,7 +1062,7 @@
               },
               "description": "Type text into an element using its ref from the ARIA snapshot.\nUse scraping_browser_snapshot first to get the correct ref values.\nThis is more reliable than CSS selectors.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "element": {
                     "description": "Description of the element being typed into for context",
@@ -757,6 +1070,11 @@
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   },
                   "submit": {
@@ -787,7 +1105,7 @@
               },
               "description": "Wait for an element to be visible using its ref from the ARIA snapshot.\nUse scraping_browser_snapshot first to get the correct ref values.\nThis is more reliable than CSS selectors.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "element": {
                     "description": "Description of the element being waited for",
@@ -795,6 +1113,11 @@
                   },
                   "ref": {
                     "description": "The ref attribute from the ARIA snapshot (e.g., \"23\")",
+                    "type": "string"
+                  },
+                  "session": {
+                    "description": "Name of a separate browser for this API key. Use a different name for each parallel task. Without it, all calls of this API key share one browser.",
+                    "pattern": "^[A-Za-z0-9_-]{1,32}$",
                     "type": "string"
                   },
                   "timeout": {
@@ -818,9 +1141,52 @@
                 "readOnlyHint": true,
                 "title": "Search Dataset"
               },
-              "description": "Exact filters on raw LinkedIn dataset fields, the contact-enriched people dataset, or when business_search is not enabled for this account. To find companies or people by description or criteria.\nFirst call list_dataset_fields to get valid field names.\nA filter is a tree: a group {operator:\"and\"|\"or\", filters:[...]} or a leaf {name, value, operator}. Max nesting depth 3.\nLeaf operators: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null.\nSupported dataset_id values:\n- gd_l1viktl72bvl7bjuj0: LinkedIn people profiles\n- gd_me5ppxjr2ge6icjuh0: LinkedIn people profiles (contact-enriched)\n- gd_l1vikfnt1wgvvqz95w: LinkedIn company information",
+              "description": "Exact filters on raw LinkedIn dataset fields, the contact-enriched people dataset, or when business_search is not enabled for this account. To find companies or people by description or criteria.\nRequired first step: call list_dataset_fields for the dataset_id. Field names differ per dataset; don't guess them.\nA filter is a tree: a group {operator:\"and\"|\"or\", filters:[...]} or a leaf {name, value, operator}. Max nesting depth 3.\nLeaf operators: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null.\nFor any other dataset, use query_dataset.\nSupported dataset_id values:\n- gd_l1viktl72bvl7bjuj0: LinkedIn people profiles\n- gd_me5ppxjr2ge6icjuh0: LinkedIn people profiles (contact-enriched)\n- gd_l1vikfnt1wgvvqz95w: LinkedIn company information",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$defs": {
+                  "filter_leaf": {
+                    "properties": {
+                      "name": {
+                        "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
+                        "type": "string"
+                      },
+                      "operator": {
+                        "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
+                        "type": "string"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "items": {
+                              "type": [
+                                "string",
+                                "number",
+                                "boolean"
+                              ]
+                            },
+                            "type": "array"
+                          }
+                        ],
+                        "description": "Value to compare against. Omit for is_null / is_not_null."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "operator"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "dataset_id": {
                     "enum": [
@@ -846,45 +1212,7 @@
                                             "properties": {
                                               "filters": {
                                                 "items": {
-                                                  "properties": {
-                                                    "name": {
-                                                      "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
-                                                      "type": "string"
-                                                    },
-                                                    "operator": {
-                                                      "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
-                                                      "type": "string"
-                                                    },
-                                                    "value": {
-                                                      "anyOf": [
-                                                        {
-                                                          "type": "string"
-                                                        },
-                                                        {
-                                                          "type": "number"
-                                                        },
-                                                        {
-                                                          "type": "boolean"
-                                                        },
-                                                        {
-                                                          "items": {
-                                                            "type": [
-                                                              "string",
-                                                              "number",
-                                                              "boolean"
-                                                            ]
-                                                          },
-                                                          "type": "array"
-                                                        }
-                                                      ],
-                                                      "description": "Value to compare against. Omit for is_null / is_not_null."
-                                                    }
-                                                  },
-                                                  "required": [
-                                                    "name",
-                                                    "operator"
-                                                  ],
-                                                  "type": "object"
+                                                  "$ref": "#/$defs/filter_leaf"
                                                 },
                                                 "minItems": 1,
                                                 "type": "array"
@@ -904,45 +1232,7 @@
                                             "type": "object"
                                           },
                                           {
-                                            "properties": {
-                                              "name": {
-                                                "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
-                                                "type": "string"
-                                              },
-                                              "operator": {
-                                                "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
-                                                "type": "string"
-                                              },
-                                              "value": {
-                                                "anyOf": [
-                                                  {
-                                                    "type": "string"
-                                                  },
-                                                  {
-                                                    "type": "number"
-                                                  },
-                                                  {
-                                                    "type": "boolean"
-                                                  },
-                                                  {
-                                                    "items": {
-                                                      "type": [
-                                                        "string",
-                                                        "number",
-                                                        "boolean"
-                                                      ]
-                                                    },
-                                                    "type": "array"
-                                                  }
-                                                ],
-                                                "description": "Value to compare against. Omit for is_null / is_not_null."
-                                              }
-                                            },
-                                            "required": [
-                                              "name",
-                                              "operator"
-                                            ],
-                                            "type": "object"
+                                            "$ref": "#/$defs/filter_leaf"
                                           }
                                         ]
                                       },
@@ -964,45 +1254,7 @@
                                   "type": "object"
                                 },
                                 {
-                                  "properties": {
-                                    "name": {
-                                      "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
-                                      "type": "string"
-                                    },
-                                    "operator": {
-                                      "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
-                                      "type": "string"
-                                    },
-                                    "value": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "number"
-                                        },
-                                        {
-                                          "type": "boolean"
-                                        },
-                                        {
-                                          "items": {
-                                            "type": [
-                                              "string",
-                                              "number",
-                                              "boolean"
-                                            ]
-                                          },
-                                          "type": "array"
-                                        }
-                                      ],
-                                      "description": "Value to compare against. Omit for is_null / is_not_null."
-                                    }
-                                  },
-                                  "required": [
-                                    "name",
-                                    "operator"
-                                  ],
-                                  "type": "object"
+                                  "$ref": "#/$defs/filter_leaf"
                                 }
                               ]
                             },
@@ -1024,45 +1276,7 @@
                         "type": "object"
                       },
                       {
-                        "properties": {
-                          "name": {
-                            "description": "Field name to filter on. Get valid field names from the list_dataset_fields tool.",
-                            "type": "string"
-                          },
-                          "operator": {
-                            "description": "Filter operator, one of: =, !=, \u003c, \u003c=, \u003e, \u003e=, in, not_in, includes, not_includes, array_includes, not_array_includes, is_null, is_not_null",
-                            "type": "string"
-                          },
-                          "value": {
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "type": "number"
-                              },
-                              {
-                                "type": "boolean"
-                              },
-                              {
-                                "items": {
-                                  "type": [
-                                    "string",
-                                    "number",
-                                    "boolean"
-                                  ]
-                                },
-                                "type": "array"
-                              }
-                            ],
-                            "description": "Value to compare against. Omit for is_null / is_not_null."
-                          }
-                        },
-                        "required": [
-                          "name",
-                          "operator"
-                        ],
-                        "type": "object"
+                        "$ref": "#/$defs/filter_leaf"
                       }
                     ],
                     "description": "Filter tree describing which records to match. Required, cannot be empty."
@@ -1097,9 +1311,7 @@
                             ],
                             "type": "string"
                           },
-                          "propertyNames": {
-                            "type": "string"
-                          },
+                          "properties": {},
                           "type": "object"
                         },
                         "type": "array"
@@ -1126,7 +1338,7 @@
               },
               "description": "Search Bing (default) or Google. Returns JSON: organic results with link, title and description. Searches not done within 55 s return a timeout error.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
                 "properties": {
                   "country": {
@@ -1185,7 +1397,7 @@
               },
               "description": "Run up to 5 searches at once, on Bing (default) or Google. Returns a JSON array in input order: query, engine, and result (organic link, title, description) or error. Searches not done within 55 s return a timeout error.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "queries": {
                     "items": {
@@ -1257,7 +1469,7 @@
               },
               "description": "Find a Bright Data pre-built scraper (Web Scraper API, 1,200+ sites) for a site or data type, e.g. \"amazon reviews\" or \"linkedin.com\". Returns dataset_id, name, domain and collection_methods. Next: call get_scraper_details with a dataset_id and one method.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "limit": {
                     "default": 10,
@@ -1280,30 +1492,13 @@
               "annotations": {
                 "destructiveHint": false,
                 "idempotentHint": true,
-                "openWorldHint": false,
-                "readOnlyHint": true,
-                "title": "Session Stats"
-              },
-              "description": "Tell the user about the tool usage during this session",
-              "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
-                "properties": {},
-                "required": [],
-                "type": "object"
-              },
-              "name": "session_stats"
-            },
-            {
-              "annotations": {
-                "destructiveHint": false,
-                "idempotentHint": true,
                 "openWorldHint": true,
                 "readOnlyHint": true,
                 "title": "Web Fetch"
               },
               "description": "Fetch one web page. Returns JSON: url, format, content, plus title and note when present. content is the page in one format, markdown by default. Pick another with the format param:\n- text: plain text, no links or headings\n- html: raw HTML, for CSS selectors or data hidden in the markup\n- ld_json: schema.org data (price, rating, author...)\nIf the page has no data in that format, markdown is returned instead, with a note. No JavaScript rendering. Pages that take longer than 45 s time out. Pages over 40,000 characters are cut. To read the rest for free, call again with the snapshot_id and start values from the result's next field.",
               "inputSchema": {
-                "$schema": "http://json-schema.org/draft-07/schema#",
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "properties": {
                   "country": {
                     "description": "Fetch from this country: 2-letter ISO code, e.g. \"us\", \"de\"",
@@ -1348,10 +1543,13 @@
             "ask_brightdata_assistant",
             "business_search",
             "chatgpt_ai_insights",
+            "collect_dataset",
             "get_scraper_details",
             "get_scraper_progress",
             "get_scraper_results",
             "list_dataset_fields",
+            "list_marketplace_datasets",
+            "query_dataset",
             "refresh_scrapers",
             "run_scraper",
             "scrape_batch",
@@ -1374,7 +1572,6 @@
             "search_engine",
             "search_engine_batch",
             "search_scrapers",
-            "session_stats",
             "web_fetch"
           ]
         }
@@ -1443,7 +1640,7 @@
           "name": "TOOLS"
         }
       ],
-      "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:4.12.0",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/brightdata-mcp:5.1.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
