@@ -8,8 +8,8 @@
             "http"
           ],
           "metadata": {
-            "last_updated": "2026-08-28T04:52:41Z",
-            "stars": 708
+            "last_updated": "2026-12-25T02:15:29Z",
+            "stars": 752
           },
           "overview": "## Elasticsearch MCP Server\n\nThe elasticsearch-mcp-server is a Model Context Protocol (MCP) server that enables AI assistants and agents to interact directly with Elasticsearch clusters through a structured, AI-friendly interface. It allows AI-driven workflows to search, index, analyze, and manage data stored in Elasticsearch without writing custom client code or switching to separate tooling. This server is well suited for search-driven applications, log analysis, observability workflows, and any AI use case that depends on fast, flexible querying over large datasets.",
           "permissions": {
