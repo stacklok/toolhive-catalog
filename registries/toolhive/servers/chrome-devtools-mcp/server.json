@@ -3,9 +3,9 @@
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "io.github.stacklok": {
-        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.16.0": {
+        "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.17.0": {
           "metadata": {
-            "last_updated": "2026-12-11T16:47:43Z",
+            "last_updated": "2026-12-25T00:36:35Z",
             "stars": 33303
           },
           "overview": "## Chrome DevTools MCP Server\n\nThe chrome-devtools-mcp server is a Model Context Protocol (MCP) server that lets AI assistants interact directly with Chrome DevTools via the Chrome DevTools Protocol (CDP). It enables AI-driven workflows to inspect pages, observe network activity, debug JavaScript, analyze performance, and audit rendering behavior — all from within an MCP-compatible assistant, without manually opening DevTools. This server is ideal for frontend debugging, performance analysis, web automation diagnostics, and assisted web development.",
@@ -895,6 +895,61 @@
                 "idempotentHint": false,
                 "readOnlyHint": true
               },
+              "description": "Analyzes a custom extensibility track (from console.timeStamp or performance.measure) in the most recently recorded performance trace, returning top entry inclusive durations and paginated individual entries. Applies only to custom tracks listed under \"# Custom tracks\" in the trace summary, not built-in tracks such as Main, Network, or Frames.",
+              "inputSchema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "additionalProperties": false,
+                "properties": {
+                  "max": {
+                    "description": "Optional end time in absolute trace-clock microseconds from Trace bounds.",
+                    "type": "number"
+                  },
+                  "min": {
+                    "description": "Optional start time in absolute trace-clock microseconds from Trace bounds.",
+                    "type": "number"
+                  },
+                  "pageId": {
+                    "description": "Targets a specific page by ID.",
+                    "type": "number"
+                  },
+                  "pageIdx": {
+                    "default": 0,
+                    "description": "Zero-based page index of entries to return. Defaults to 0.",
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "default": 50,
+                    "description": "Maximum number of entries to return per page (1-500). Defaults to 50.",
+                    "maximum": 500,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "trackGroup": {
+                    "description": "Optional track group name to disambiguate tracks with the same name.",
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "trackName": {
+                    "description": "Name of the custom track to inspect, as shown in the trace summary.",
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "pageId",
+                  "trackName"
+                ],
+                "type": "object"
+              },
+              "name": "performance_analyze_custom_track"
+            },
+            {
+              "annotations": {
+                "idempotentHint": false,
+                "readOnlyHint": true
+              },
               "description": "Provides more detailed information on a specific Performance Insight of an insight set that was highlighted in the results of a trace recording.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1125,11 +1180,15 @@
                 "idempotentHint": false,
                 "readOnlyHint": false
               },
-              "description": "Starts recording a screencast (video) of the target page.",
+              "description": "Starts recording a screencast (video) of the target page, or of its browser window when browserWindow is true.",
               "inputSchema": {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "additionalProperties": false,
                 "properties": {
+                  "browserWindow": {
+                    "description": "Set to true to record the browser window that shows the target page instead of only the page viewport, including browser UI and docked DevTools. Shows the active tab of the window. Requires Chrome 159 or later; older versions ignore this parameter and record only the page. Not supported in chrome-headless-shell or for undocked DevTools windows. Defaults to false.",
+                    "type": "boolean"
+                  },
                   "filePath": {
                     "description": "Output file path (.mp4). Uses mkdtemp to generate a unique path if not provided.",
                     "type": "string"
@@ -1323,11 +1382,6 @@
                     "description": "Targets a specific page by ID.",
                     "type": "number"
                   },
-                  "selector": {
-                    "description": "Return the accessibility subtree of the first main-frame element matching a Puppeteer selector (CSS, ::-p-text, ::-p-xpath, or \u003e\u003e\u003e). Omit for the whole page. Returns an error if the element or its accessibility content is missing.",
-                    "minLength": 1,
-                    "type": "string"
-                  },
                   "verbose": {
                     "description": "Whether to include all possible information available in the full a11y tree. Default is false.",
                     "type": "boolean"
@@ -1475,6 +1529,7 @@
             "navigate_page",
             "new_page",
             "open_devtools",
+            "performance_analyze_custom_track",
             "performance_analyze_insight",
             "performance_start_trace",
             "performance_stop_trace",
@@ -1510,7 +1565,7 @@
   "name": "io.github.stacklok/chrome-devtools-mcp",
   "packages": [
     {
-      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.16.0",
+      "identifier": "ghcr.io/stacklok/dockyard/npx/chrome-devtools-mcp:1.17.0",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
