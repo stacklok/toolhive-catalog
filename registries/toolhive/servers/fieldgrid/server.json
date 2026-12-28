@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://fg-api.viewcourier.com/mcp": {
+          "custom_metadata": {
+            "author": "FieldGrid",
+            "homepage": "https://fieldgrid-mcp.pages.dev",
+            "license": "MIT"
+          },
+          "overview": "## FieldGrid Remote MCP Server\n\nFieldGrid provides 18 read-only structured web data tools over Streamable HTTP MCP with no API key required (50 free calls/day per IP; optional Pro bearer token for higher volume).\n\nSupported sources include Apple App Store and Google Play apps, search, and reviews, Shopify store metadata, Shopify App Store apps/reviews/search, Chrome Web Store extensions and reviews, Greenhouse/Lever/Ashby ATS job boards, Y Combinator companies, Hacker News stories and Who is Hiring posts, and Bluesky search. All tools are read-only and idempotent.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "web-data",
+            "app-store",
+            "google-play",
+            "shopify",
+            "jobs",
+            "hacker-news",
+            "research"
+          ],
+          "tier": "Community",
+          "tools": [
+            "app_store_reviews",
+            "app_store_app",
+            "app_store_search",
+            "google_play_app",
+            "google_play_reviews",
+            "google_play_search",
+            "shopify_store",
+            "shopify_app_store_app",
+            "shopify_app_store_reviews",
+            "shopify_app_store_search",
+            "ats_jobs",
+            "yc_companies",
+            "yc_company",
+            "hn_hiring",
+            "hn_stories",
+            "chrome_extension",
+            "chrome_reviews",
+            "bluesky_search"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Key-free remote MCP server with 18 read-only web data tools for App Store, Google Play, Shopify, Chrome Web Store, ATS jobs, YC, HN, and Bluesky",
+  "name": "io.github.stacklok/fieldgrid",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fg-api.viewcourier.com/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/fieldgridapi/fieldgrid-mcp"
+  },
+  "title": "FieldGrid",
+  "version": "0.1.7"
+}
