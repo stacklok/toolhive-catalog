@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://altworthy.com/mcp": {
+          "custom_metadata": {
+            "author": "Altworthy",
+            "homepage": "https://altworthy.com/agents"
+          },
+          "overview": "## Altworthy (Remote)\n\nFind replacements for an app and check who owns each service. Compare up to four products and trace facts about pricing, licensing and ownership to dated sources. The ten lookup tools are free without an account or API key, up to 1,000 products per person or address per day. Submissions and corrections require OAuth.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "search",
+            "software",
+            "alternatives",
+            "ownership"
+          ],
+          "tier": "Community",
+          "tools": [
+            "find_alternatives",
+            "search_products",
+            "get_product",
+            "compare_products",
+            "get_owner",
+            "list_options",
+            "list_products",
+            "list_companies",
+            "get_company",
+            "submit_product",
+            "get_submission",
+            "list_work",
+            "propose_change"
+          ]
+        }
+      }
+    }
+  },
+  "description": "Find alternatives to Big Tech apps and verify software ownership with dated sources.",
+  "icons": [
+    {
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ],
+      "src": "https://raw.githubusercontent.com/stacklok/toolhive-catalog/main/registries/toolhive/servers/altworthy-remote/icon.svg"
+    }
+  ],
+  "name": "io.github.stacklok/altworthy-remote",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://altworthy.com/mcp"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/robertkeus/altworthy-mcp"
+  },
+  "title": "Altworthy (Remote)",
+  "version": "1.0.0"
+}
