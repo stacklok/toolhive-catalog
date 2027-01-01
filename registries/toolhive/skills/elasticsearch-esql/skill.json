@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-esql:0.2.1"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/elasticsearch-esql:0.2.2"
     },
     {
       "registryType": "git",
       "url": "https://github.com/elastic/agent-skills",
-      "ref": "c0a85e3f7d409db057fece802660627cecf7022c",
+      "ref": "de813e531355b243860a66a94565fd36a49012e2",
       "subfolder": "skills/elasticsearch/elasticsearch-esql"
     }
   ]

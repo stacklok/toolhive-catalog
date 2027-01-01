@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-optimizer:0.7.3"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/next-cache-components-optimizer:0.7.4"
     },
     {
       "registryType": "git",
       "url": "https://github.com/vercel/next.js",
-      "ref": "8556743b21c0b2125a98d677a08a0615a6edcf20",
+      "ref": "dd45957cf1aac970cfdbb7b88719c2fbf5a4c96c",
       "subfolder": "skills/next-cache-components-optimizer"
     }
   ]

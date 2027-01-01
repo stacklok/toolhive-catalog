@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/huggingface-trackio:0.3.8"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/huggingface-trackio:0.3.9"
     },
     {
       "registryType": "git",
       "url": "https://github.com/huggingface/skills",
-      "ref": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "ref": "a36995947892afcd42e27f168c9d9962f54ff273",
       "subfolder": "skills/huggingface-trackio"
     }
   ]

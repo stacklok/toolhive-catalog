@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-atlas-stream-processing:0.7.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/mongodb-atlas-stream-processing:0.8.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mongodb/agent-skills",
-      "ref": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "ref": "8ac2ad547e92e29c2c4e4ceb692088a214e14967",
       "subfolder": "skills/mongodb-atlas-stream-processing"
     }
   ]

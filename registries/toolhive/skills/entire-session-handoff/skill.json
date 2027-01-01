@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/entire-session-handoff:0.3.1"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/entire-session-handoff:0.3.2"
     },
     {
       "registryType": "git",
       "url": "https://github.com/entireio/skills",
-      "ref": "af6cd3fce1852a7214c43bbf64315900196ad4ee",
+      "ref": "e0cb36e41fca79d44a1a8a4dfa5b883530be5d7a",
       "subfolder": "skills/session-handoff"
     }
   ]

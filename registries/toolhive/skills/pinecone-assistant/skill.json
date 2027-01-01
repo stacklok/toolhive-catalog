@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/pinecone-assistant:0.2.4"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pinecone-assistant:0.2.5"
     },
     {
       "registryType": "git",
       "url": "https://github.com/pinecone-io/skills",
-      "ref": "0a66ba4e21400356a37b9b6a8c564582e20e00cc",
+      "ref": "1ff313d07ed727fc0f788b72850ba3d5c22c9ef0",
       "subfolder": "skills/pinecone-assistant"
     }
   ]
