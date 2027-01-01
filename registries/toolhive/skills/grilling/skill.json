@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/grilling:0.5.10"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/grilling:0.5.11"
     },
     {
       "registryType": "git",
       "url": "https://github.com/mattpocock/skills",
-      "ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "subfolder": "skills/productivity/grilling"
     }
   ]

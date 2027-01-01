@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-principle-explain-the-number:0.1.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/pstack-principle-explain-the-number:0.1.1"
     },
     {
       "registryType": "git",
       "url": "https://github.com/cursor/plugins",
-      "ref": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+      "ref": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
       "subfolder": "pstack/skills/principle-explain-the-number"
     }
   ]

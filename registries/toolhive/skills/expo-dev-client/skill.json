@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/expo-dev-client:0.2.2"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/expo-dev-client:0.2.3"
     },
     {
       "registryType": "git",
       "url": "https://github.com/expo/skills",
-      "ref": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "ref": "759923e0f388dbdab41d014a47fbf87a74bf6621",
       "subfolder": "plugins/expo/skills/expo-dev-client"
     }
   ]

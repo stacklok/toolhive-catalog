@@ -18,12 +18,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/archify:0.1.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/archify:0.2.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/tt-a1i/archify",
-      "ref": "9045d28304f325409b5170198633bb653fc203b9",
+      "ref": "35b223035dc0f99287838ed3d51f9ac373877ffe",
       "subfolder": "archify"
     }
   ]

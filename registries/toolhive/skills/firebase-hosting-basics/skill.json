@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/firebase-hosting-basics:0.6.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/firebase-hosting-basics:0.6.1"
     },
     {
       "registryType": "git",
       "url": "https://github.com/firebase/agent-skills",
-      "ref": "2b37ae267308d9d608b61ee04de775442c6e6560",
+      "ref": "6bacac67107360520b53232f54c1cd44e373a813",
       "subfolder": "skills/firebase-hosting-basics"
     }
   ]

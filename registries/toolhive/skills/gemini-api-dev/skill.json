@@ -19,12 +19,12 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/stacklok/dockyard/skills/gemini-api-dev:0.8.0"
+      "identifier": "ghcr.io/stacklok/dockyard/skills/gemini-api-dev:0.9.0"
     },
     {
       "registryType": "git",
       "url": "https://github.com/google-gemini/gemini-skills",
-      "ref": "a57b3f3be71379f7f64743a8b3a8a2ff69dfa204",
+      "ref": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
       "subfolder": "skills/gemini-api-dev"
     }
   ]
