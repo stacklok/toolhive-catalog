@@ -5,8 +5,8 @@
       "io.github.stacklok": {
         "ghcr.io/stacklok/dockyard/npx/server-sequential-thinking:2026.8.31": {
           "metadata": {
-            "last_updated": "2026-09-18T18:28:27Z",
-            "stars": 84056
+            "last_updated": "2027-01-01T02:15:29Z",
+            "stars": 93346
           },
           "overview": "## Sequential Thinking MCP Server\n\nThe sequentialthinking MCP server enables dynamic problem-solving with a structured, reflective approach that adapts as understanding deepens. Key capabilities include structured reflective problem-solving, dynamic adaptation during analysis, step-by-step chain-of-thought reasoning, and branching thought processes for comprehensive exploration.",
           "permissions": {

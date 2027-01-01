@@ -8,8 +8,8 @@
             "/projects"
           ],
           "metadata": {
-            "last_updated": "2026-08-28T04:52:41Z",
-            "stars": 89916
+            "last_updated": "2026-12-25T02:15:29Z",
+            "stars": 93153
           },
           "overview": "## Filesystem MCP Server\n\nThe filesystem-mcp-server is a Model Context Protocol (MCP) server that gives AI assistants direct, structured access to the local filesystem. It allows AI-driven workflows to read, write, and organize files and directories as part of a larger reasoning process, making persistent storage and file-based context a first-class capability inside MCP-compatible assistants. The server enables use cases including developer workflows, data preparation, note-taking, and artifact generation where AI systems need controlled access to local files.",
           "permissions": {
