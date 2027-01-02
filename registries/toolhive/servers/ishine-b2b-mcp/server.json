@@ -1,0 +1,60 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.iplmanufacturer/ishine-ipl-manufacturer-mcp",
+  "description": "B2B sourcing data for home-use IPL and LED light-therapy devices: specs, MOQ, policies and certification scope.",
+  "title": "iShine B2B MCP",
+  "repository": {
+    "url": "https://github.com/WHONOTDESIGNIT/ishine-b2b-mcp",
+    "source": "github"
+  },
+  "version": "0.2.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.iplmanufacturer.com/mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "io.github.stacklok": {
+        "https://mcp.iplmanufacturer.com/mcp": {
+          "custom_metadata": {
+            "author": "Shenzhen iShine Technology Co., Ltd.",
+            "homepage": "https://mcp.iplmanufacturer.com/"
+          },
+          "metadata": {
+            "last_updated": "2027-01-02T00:00:00Z"
+          },
+          "overview": "## iShine B2B MCP\n\nHosted Streamable HTTP MCP server from Shenzhen iShine Technology Co., Ltd. (OEM/ODM manufacturer of home-use IPL hair-removal devices and LED light-therapy beauty devices). It gives AI assistants and purchasing agents structured supplier data: product specifications, MOQ and order terms, return and warranty policy, certification scope, company profile and the factory-pricing application flow.\n\nTool tiers: 10 keyless read-only tools; 2 keyless tools that transmit buyer details (website, contact name, mobile, email) to the vendor and therefore need the buyer's explicit consent; 2 tools that need a vendor-issued key (custom project brief, mockup revision), plus factory EXW quotes through get_factory_pricing. Published prices are suggested retail. Public data is the vendor's own description of itself, not independent due diligence.",
+          "status": "Active",
+          "tags": [
+            "remote",
+            "b2b",
+            "sourcing",
+            "ipl",
+            "led",
+            "oem",
+            "catalog"
+          ],
+          "tier": "Community",
+          "tools": [
+            "list_products",
+            "get_product",
+            "get_order_terms",
+            "get_return_policy",
+            "get_certifications",
+            "get_company_profile",
+            "get_pricing_access_guide",
+            "check_application_status",
+            "get_custom_project_guide",
+            "get_factory_pricing",
+            "submit_pricing_application",
+            "submit_agent_feedback",
+            "submit_custom_project_brief",
+            "submit_mockup_revision"
+          ]
+        }
+      }
+    }
+  }
+}
